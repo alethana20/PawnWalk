@@ -476,6 +476,76 @@ body.gm .gl{box-shadow:inset 0 1px 0 #ffffff40,0 3px 0 #0006}
 .rn{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;color:#1a1206;background:var(--m);box-shadow:0 2px 0 #0007}
 #ov .wc .btns{padding:0 18px}
 #ov .wc #again{background:linear-gradient(#ffe88a,#e8a317);color:#3a2400;box-shadow:0 5px 0 #8a5a00,0 10px 18px #0008}
+
+/* ===== v7: menu di atas meja kayu (tanpa kotak), peta, panduan, popup menang polos ===== */
+.lamp{display:block!important}
+.bg{display:none!important}
+#menu>.gl{background:none!important;border:0!important;box-shadow:none!important;border-radius:0}
+#menu .lbl{color:#f3dfc0;text-shadow:0 2px 3px #000b}
+#menu .hint{color:#e6cfaa;text-shadow:0 1px 3px #000c}
+#menu .prow{background:#1c0f06b3;border-color:#ffffff1f}
+#menu .seg{background:#1c0f06b3}
+#menu .go.alt{background:#1c0f06b8;box-shadow:inset 0 1px 0 #ffffff33,0 3px 0 #0007}
+#menu #set2,#menu .lgs{background:#1c0f06b3}
+#menu .go:not(.alt){box-shadow:0 5px 0 #6c7380,0 10px 20px #000a,inset 0 1px 0 #fff}
+#mapsel{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mc{position:relative;display:flex;flex-direction:column;gap:9px;padding:10px;text-align:left;border-radius:18px;background:#1c0f06b3;border:2px solid #ffffff1f;color:#fff;transition:transform .15s}
+.mc:active{transform:scale(.97)}
+.mc.on{border-color:var(--acc);background:#2b1809d9;box-shadow:0 0 0 3px #ffd24a33}
+.mc .mp{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(7,1fr);gap:2px;aspect-ratio:6/7;width:62%;margin:0 auto;padding:4px;border-radius:8px;background:#0e3b2a;box-shadow:inset 0 0 0 2px #0008}
+.mc .mp b{border-radius:2px}
+.mc .mt b{display:block;font-size:14px;letter-spacing:.3px}
+.mc .mt small{display:block;margin-top:2px;font-size:11px;line-height:1.25;color:#d8c6a8}
+.mc.lock{filter:saturate(.45)}
+.mc.lock .mp{opacity:.4}
+.mc .lkk{position:absolute;left:50%;top:25%;translate:-50% -50%;width:34px;height:34px;color:#ffd24a;filter:drop-shadow(0 2px 3px #000)}
+#ov .cn.un{background:#ffd24a;color:#3a2400}
+/* panduan */
+#how{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:14px;background:radial-gradient(circle at 50% 40%,#2b180acc,#05030af0 80%)}
+.hw{position:relative;display:flex;flex-direction:column;width:min(480px,100%);max-height:min(92vh,760px);border-radius:28px;background:linear-gradient(180deg,#2e1d44,#161021 38%,#0f0a17);border:2px solid #e8b84a;box-shadow:0 0 0 6px #4a2a0f,0 0 0 8px #e8b84a55,0 26px 60px #000;overflow:hidden;animation:pop .5s cubic-bezier(.2,1.5,.4,1)}
+.hh{display:flex;align-items:center;gap:12px;padding:16px 62px 12px 18px;background:linear-gradient(#ffffff14,#0000);border-bottom:1px solid #ffffff14}
+.hk{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from 200deg,#fff2a8,#e0a81a,#8a5a00,#f8d964,#fff2a8);box-shadow:0 3px 0 #7a4a00}
+.hk .ic{width:30px;height:41px;color:#ff4d5e;background:#16181d;border-radius:50%;padding:6px 3px 3px;box-sizing:content-box;width:24px;height:33px}
+.hh h2{margin:0;font-size:21px;letter-spacing:3px;color:#ffe27a;text-shadow:0 2px 0 #5a3005}
+.hx{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#ffffff1c;color:#fff;box-shadow:inset 0 0 0 1px #ffffff2e;z-index:2}
+.hx .ic{width:20px;height:20px}
+#hwb{flex:1;overflow:auto;padding:14px 16px 6px;-webkit-overflow-scrolling:touch}
+.hs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hs li{display:flex;gap:12px;align-items:flex-start}
+.hn{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:#fff;background:linear-gradient(165deg,hsl(var(--h) 70% 56%),hsl(var(--h) 62% 34%));box-shadow:0 3px 0 hsl(var(--h) 60% 18%),inset 0 2px 0 #fff6}
+.hn .ic{width:24px;height:24px}
+.hs b{display:block;font-size:15px;color:#fff}
+.hs p{margin:2px 0 0;font-size:12.500px;line-height:1.4;color:#c9c2d6}
+.ht{margin:18px 0 8px;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#e8b84a}
+.hg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hq{display:flex;gap:9px;align-items:center;padding:7px 9px 7px 7px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff12}
+.hq .bd{width:34px;height:34px;border-radius:10px;background:linear-gradient(165deg,hsl(var(--h) 70% 56%),hsl(var(--h) 62% 34%));box-shadow:0 2px 0 hsl(var(--h) 60% 18%)}
+.hq .bd .ic{width:20px;height:20px}
+.hq b{display:block;font-size:12.500px;color:#fff}
+.hq small{display:block;font-size:10.500px;line-height:1.25;color:#b3abc3}
+.hf{padding:12px 16px 16px;display:grid;gap:12px;border-top:1px solid #ffffff14;background:#0000004d}
+.hc{display:flex;align-items:center;gap:10px;font-size:13px;color:#e4dff0;cursor:pointer}
+.hc input{position:absolute;opacity:0;pointer-events:none}
+.hc .bx{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;border:2px solid #e8b84a;background:#0006;color:transparent}
+.hc .bx svg{width:18px;height:18px}
+.hc input:checked+.bx{background:linear-gradient(#ffe88a,#e8a317);color:#3a2400}
+.hc input:focus-visible+.bx{outline:3px solid #fff8;outline-offset:2px}
+#hwo{margin:0;background:linear-gradient(#ffe88a,#e8a317);color:#3a2400;box-shadow:0 5px 0 #8a5a00,0 10px 18px #0008;padding:14px}
+@media(max-width:420px){.hg{grid-template-columns:1fr}}
+/* popup menang: tanpa kotak */
+#ov{background:radial-gradient(circle at 50% 38%,#2a1608d9,#05030ae6 75%);overflow:hidden}
+#ov .c.wc{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;overflow:visible;max-width:420px;padding:0 4px;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+#ov .wc .rays{top:130px}
+.rib{margin:0 auto;padding:0;background:none;clip-path:none;font-size:13px;letter-spacing:9px;padding-left:9px;color:#e8b84a;text-shadow:0 2px 0 #000a}
+.medal{margin:16px auto 6px}
+#ov .wc h1.wn{font-size:clamp(34px,10vw,46px);text-shadow:0 3px 0 #000a}
+#ov .wc ol{margin:14px 6px 20px;gap:0}
+#ov .wc li{background:none!important;border:0!important;border-bottom:1px solid #ffffff1c!important;border-radius:0;padding:8px 4px}
+#ov .wc li:last-child{border-bottom:0!important}
+#ov .wc li:first-child span{color:#ffe27a}
+#ov .wc .btns{padding:0;gap:12px}
+#ov .wc .btns .go{border-radius:999px;padding:15px}
+#ov .wc #m2{background:none;box-shadow:inset 0 0 0 2px #ffffff55;color:#fff}
 </style>
 </head>
 <body>
@@ -524,7 +594,7 @@ body.gm .gl{box-shadow:inset 0 1px 0 #ffffff40,0 3px 0 #0006}
 <symbol id="p9" viewBox="0 0 48 66"><use href="#bs"/><path d="M9 54c1-10 4-15 10-19h10c6 4 9 9 10 19z" fill="currentColor"/><path d="M9 54c1-10 4-15 10-19h10c6 4 9 9 10 19z" fill="url(#sh)"/><path d="M15 38l19 14" stroke="#fff" stroke-width="3.400" stroke-linecap="round" opacity=".9"/><circle cx="24" cy="27" r="9" fill="#f2cfa8"/><circle cx="24" cy="27" r="9" fill="url(#sh)"/><circle cx="20.500" cy="28" r="1.200" fill="#2a1a10"/><circle cx="27.500" cy="28" r="1.200" fill="#2a1a10"/><path d="M21 32q3 2 6 0" stroke="#8a3b2a" stroke-width="1.200" fill="none" stroke-linecap="round"/><path d="M14 28c-1-9 3-16 10-16s11 7 10 16c-3-3-6-5-10-5s-7 2-10 5z" fill="currentColor" stroke="#fff" stroke-opacity=".55"/><path d="M24 13l1.500 3.200 3.400.4-2.500 2.300.7 3.400L24 20.700l-3.100 1.600.7-3.400-2.500-2.300 3.400-.4z" fill="#fff"/><path d="M13 27l-3 4M35 27l3 4" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/></symbol>
 <symbol id="p10" viewBox="0 0 48 66"><use href="#bs"/><path d="M34 6L14 44M14 6l20 38" stroke="#cfd5df" stroke-width="2.400" stroke-linecap="round"/><circle cx="34" cy="6" r="2.200" fill="#ffd24a"/><circle cx="14" cy="6" r="2.200" fill="#ffd24a"/><path d="M9 54c1-10 4-15 10-19h10c6 4 9 9 10 19z" fill="currentColor"/><path d="M9 54c1-10 4-15 10-19h10c6 4 9 9 10 19z" fill="url(#sh)"/><path d="M16 46h16" stroke="#000" stroke-opacity=".4" stroke-width="2.400"/><circle cx="24" cy="27" r="10" fill="currentColor"/><circle cx="24" cy="27" r="10" fill="url(#sh)"/><path d="M15.500 24q4-3 7.500 2-1 5-6.500 4.500zM32.500 24q-4-3-7.500 2 1 5 6.500 4.500z" fill="#10131a" stroke="#fff" stroke-opacity=".75"/><path d="M19 17.500q5-2 10 0" stroke="#fff" stroke-opacity=".5" stroke-width="1.400" fill="none" stroke-linecap="round"/></symbol>
 <symbol id="p11" viewBox="0 0 48 66"><use href="#bs"/><path d="M9 54c0-11 4-16 9-20h12c5 4 9 9 9 20z" fill="#1c1e27"/><path d="M9 54c0-11 4-16 9-20h12c5 4 9 9 9 20z" fill="url(#sh)"/><rect x="19" y="40" width="10" height="6" rx="1.500" fill="#0c0d12" stroke="currentColor"/><circle cx="22" cy="43" r="1" fill="#ff4d5e"/><circle cx="26" cy="43" r="1" fill="#3ddc84"/><path d="M12 29c0-10 5-17 12-17s12 7 12 17v4c-2 3-5 5-12 5s-10-2-12-5z" fill="#2a2e3a"/><path d="M12 29c0-10 5-17 12-17s12 7 12 17v4c-2 3-5 5-12 5s-10-2-12-5z" fill="url(#sh)"/><path d="M14 27c2 4 6 5 10 5s8-1 10-5l-2-4c-3 2-5 2-8 2s-5 0-8-2z" fill="#0a0b0f" stroke="currentColor"/><path d="M18.500 27.500h3.500M26 27.500h3.500" stroke="#ff3b3b" stroke-width="2" stroke-linecap="round"/><path d="M21 35h6M21.500 37h5" stroke="#9aa3b2" stroke-linecap="round"/><path d="M41 12v28" stroke="#ff3b3b" stroke-width="3" stroke-linecap="round"/><path d="M41 40v6" stroke="#9aa3b2" stroke-width="3.200" stroke-linecap="round"/><circle cx="8" cy="15" r="3.200" fill="#fff" opacity=".45"/><circle cx="12" cy="9" r="2.400" fill="#fff" opacity=".35"/><circle cx="6" cy="8" r="1.600" fill="#fff" opacity=".3"/></symbol>
-<symbol id="laugh" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="url(#fg)" stroke="#a8670c" stroke-width="2.500"/><path d="M15 26q5-8 11 0M38 26q5-8 11 0" fill="none" stroke="#4a2900" stroke-width="4" stroke-linecap="round"/><path d="M14 37h36c0 12-8 18-18 18s-18-6-18-18z" fill="#5c1818" stroke="#4a2900" stroke-width="2.500" stroke-linejoin="round"/><path d="M16 37h32v5H16z" fill="#fff"/><path d="M22 51c5-5 15-5 20 0-3 3-6 4-10 4s-7-1-10-4z" fill="#ff7b8a"/><path d="M6 30c-3 6-1 10 3 8 1-4 0-6-3-8zM58 30c3 6 1 10-3 8-1-4 0-6 3-8z" fill="#5ec8ff"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500" fill="none" stroke="currentColor" stroke-width="2.200"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/><circle cx="12" cy="7.500" r="1.600" fill="currentColor"/></symbol><symbol id="crash" viewBox="0 0 24 24"><path d="M12 2l2.200 6.300L20 5.500l-2.800 5.800L23 14l-6.200.900L18 21l-6-3.200L6 21l1.200-6.100L1 14l5.800-2.700L4 5.500l5.800 2.800z" fill="currentColor"/></symbol><symbol id="laugh" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="url(#fg)" stroke="#a8670c" stroke-width="2.500"/><path d="M15 26q5-8 11 0M38 26q5-8 11 0" fill="none" stroke="#4a2900" stroke-width="4" stroke-linecap="round"/><path d="M14 37h36c0 12-8 18-18 18s-18-6-18-18z" fill="#5c1818" stroke="#4a2900" stroke-width="2.500" stroke-linejoin="round"/><path d="M16 37h32v5H16z" fill="#fff"/><path d="M22 51c5-5 15-5 20 0-3 3-6 4-10 4s-7-1-10-4z" fill="#ff7b8a"/><path d="M6 30c-3 6-1 10 3 8 1-4 0-6-3-8zM58 30c3 6 1 10-3 8-1-4 0-6 3-8z" fill="#5ec8ff"/></symbol>
 <symbol id="cry" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="url(#fg)" stroke="#a8670c" stroke-width="2.500"/><path d="M13 20l15 5M51 20l-15 5" stroke="#4a2900" stroke-width="3.500" stroke-linecap="round"/><path d="M15 31q6 5 12 0M37 31q6 5 12 0" fill="none" stroke="#4a2900" stroke-width="4" stroke-linecap="round"/><path d="M21 51q11-12 22 0" fill="none" stroke="#4a2900" stroke-width="4" stroke-linecap="round"/><path d="M19 36c-4 8-4 12 0 12s4-4 0-12zM45 36c-4 8-4 12 0 12s4-4 0-12z" fill="#5ec8ff" stroke="#2a86c0" stroke-width="1.500"/></symbol>
 </svg>
 
@@ -535,6 +605,7 @@ body.gm .gl{box-shadow:inset 0 1px 0 #ffffff40,0 3px 0 #0006}
     <div class="seg" id="cnt"></div>
     <div class="lbl">Pemain</div>
     <div id="rows"></div><p class="hint">Ketuk bidak untuk memilih. Ketuk dadu bot untuk acak nama. Bot selalu dapat bidak acak.</p>
+    <div class="lbl">Peta</div><div id="mapsel"></div>
     <button class="go" id="go"><svg class="ic"><use href="#play"/></svg>MULAI</button>
     <button class="go alt" id="shopb" style="margin-top:10px"><svg class="ic"><use href="#coin"/></svg>TOKO SKIN<span class="cn"><b class="cv">0</b></span></button>
     <button class="go alt" id="rmb" style="margin-top:10px"><svg class="ic"><use href="#net"/></svg>CO-OP JARAK JAUH</button>
@@ -559,6 +630,7 @@ body.gm .gl{box-shadow:inset 0 1px 0 #ffffff40,0 3px 0 #0006}
   </div>
 </section>
 
+<div id="how" hidden><div class="hw" role="dialog" aria-modal="true"><button id="hwx" class="hx" aria-label="Tutup"><svg viewBox="0 0 24 24" class="ic"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></svg></button><div class="hh"><div class="hk"><svg class="ic"><use href="#p0"/></svg></div><h2 id="hwh"></h2></div><div id="hwb"></div><div class="hf"><label class="hc"><input type="checkbox" id="hwc"><span class="bx"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><span id="hwl"></span></label><button class="go" id="hwo"></button></div></div></div>
 <div id="ov" hidden><div class="gl c wc"><div class="rays"></div><div class="rib">PEMENANG</div><div class="medal" id="wmd"></div><h1 id="wn" class="wn"></h1><p id="cg"></p><ol id="rk"></ol><div class="btns"><button class="go" id="again">MAIN LAGI</button><button class="go alt" id="m2">MENU</button></div></div></div>
 <div id="rlw" hidden><div class="gl c"><h2 id="rlh"></h2><div class="wh" id="rwh"></div><div id="rlm"></div><button class="go" id="spin">PUTAR</button></div></div>
 <div id="shp" hidden><div class="gl c"><div class="sh-h"><h2>TOKO SKIN</h2><span class="cn"><svg class="ic"><use href="#coin"/></svg><b class="cv">0</b></span></div><p style="margin:0 0 12px;font-size:13px;color:#a3a9b5">Menang lawan bot: +10 koin setiap kemenangan. Tidak berlaku lawan teman.</p><div id="sl"></div><button class="go alt" id="shx" style="margin-top:6px">TUTUP</button></div></div>
@@ -568,6 +640,7 @@ body.gm .gl{box-shadow:inset 0 1px 0 #ffffff40,0 3px 0 #0006}
 <div class="vr bgm"><div class="vh"><span class="vi"><svg class="ic"><use href="#mus"/></svg></span><b>Musik latar (BGM)</b><output id="vmo">100%</output></div><input type="range" class="vsl" id="vsm" min="0" max="100" step="1" value="100" aria-label="BGM"><div class="vt"><span>0</span><span>50</span><span>100</span></div></div>
 <div class="vr sfx"><div class="vh"><span class="vi"><svg class="ic"><use href="#snd"/></svg></span><b>Efek suara (SFX)</b><output id="vso">100%</output></div><input type="range" class="vsl" id="vss" min="0" max="100" step="1" value="100" aria-label="SFX"><div class="vt"><span>0</span><span>50</span><span>100</span></div></div>
 <div class="vr amb"><div class="vh"><span class="vi"><svg class="ic"><use href="#snd"/></svg></span><b>Suasana keramaian</b><output id="vco">25%</output></div><input type="range" class="vsl" id="vsc" min="0" max="100" step="1" value="25" aria-label="Crowd"><div class="vt"><span>0</span><span>50</span><span>100</span></div></div>
+<button class="go alt" id="hwbtn" style="margin-top:6px"><svg class="ic"><use href="#info"/></svg>CARA MAIN</button>
 <button class="go alt" id="stx" style="margin-top:6px">TUTUP</button></div></div>
 <div id="rmm" hidden><div class="gl c">
 <div class="sh-h"><h2>CO-OP JARAK JAUH</h2></div>
@@ -596,9 +669,14 @@ body.gm .gl{box-shadow:inset 0 1px 0 #ffffff40,0 3px 0 #0006}
 const COLS=6,ROWS=7,N=COLS*ROWS,LAST=N-1;
 const COLORS=['#ff4d5e','#3d9bff','#ffc933','#3ddc84'];
 // Petak spesial: plus/minus = jumlah langkah
-const SPECIAL={3:['plus',3],9:['plus',4],16:['plus',3],25:['plus',4],31:['plus',2],
+const SPECIAL={};
+const MAPS={casual:{3:['plus',3],9:['plus',4],16:['plus',3],25:['plus',4],31:['plus',2],
 5:['minus',3],8:['minus',2],12:['minus',4],18:['minus',3],22:['minus',5],27:['minus',4],33:['minus',6],36:['minus',5],39:['minus',7],
-7:['again'],20:['again'],29:['again'],14:['skip'],26:['skip'],35:['skip'],23:['swap'],34:['swap'],37:['reset']};
+7:['again'],20:['again'],29:['again'],14:['skip'],26:['skip'],35:['skip'],23:['swap'],34:['swap'],37:['reset']},
+dead:{4:['plus',2],15:['plus',3],28:['plus',2],6:['minus',3],10:['minus',4],13:['minus',3],19:['minus',5],24:['minus',4],27:['minus',3],30:['minus',6],33:['minus',5],36:['minus',7],38:['minus',6],11:['again'],32:['again'],8:['skip'],17:['skip'],25:['skip'],35:['skip'],21:['swap'],31:['swap'],39:['swap'],22:['reset'],34:['reset'],40:['reset']}};
+let curMap='casual',mapSel='casual',wins=0,hideHow=false,newUnlock=false;
+const WINS_NEED=5;
+function applyMap(id){for(const k in SPECIAL)delete SPECIAL[k];const m=MAPS[id]||MAPS.casual;for(const k in m)SPECIAL[k]=m[k].slice();roul=-1}
 const TI={plus:['up',145],minus:['down',352],again:['dice',275],skip:['pause',32],swap:['swap',190],reset:['skull',0]};
 const $=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const ic=n=>`<svg class="ic"><use href="#${n}"/></svg>`;
@@ -607,8 +685,8 @@ let players=[],cur=0,over=false,runId=0,clickRes=null,muted=false,mm=false,rx=-2
 /* koin, skin, timer */
 let room=null,online=false,me=0,pendR,hw=null,reqs=[],armed=null;
 let coins=0,owned=['kayu'],skin='kayu',t0=Date.now(),tmr=0,op=[0,1],roul=-1,ru=0;
-try{const z=JSON.parse(localStorage.getItem('da_s')||'{}');coins=z.c|0;if(Array.isArray(z.o)&&z.o.includes('kayu'))owned=z.o;if(owned.includes(z.k))skin=z.k;if(Array.isArray(z.p))op=[...new Set([0,1,...z.p.filter(x=>x>=0&&x<12)])]}catch(e){}
-const save=()=>{try{localStorage.setItem('da_s',JSON.stringify({c:coins,o:owned,k:skin,p:op}))}catch(e){}};
+try{const z=JSON.parse(localStorage.getItem('da_s')||'{}');coins=z.c|0;if(Array.isArray(z.o)&&z.o.includes('kayu'))owned=z.o;if(owned.includes(z.k))skin=z.k;if(Array.isArray(z.p))op=[...new Set([0,1,...z.p.filter(x=>x>=0&&x<12)])];wins=z.w|0;if(z.mp==='dead'&&wins>=WINS_NEED)mapSel='dead';hideHow=!!z.h}catch(e){}
+const save=()=>{try{localStorage.setItem('da_s',JSON.stringify({c:coins,o:owned,k:skin,p:op,w:wins,mp:mapSel,h:hideHow?1:0}))}catch(e){}};
 const SK={kayu:['Kayu Klasik',0,'Papan kayu bawaan'],salju:['Natal Salju',100,'Tepi permen, salju turun pelan'],gurun:['Gurun Musim Panas',150,'Pasir hangat, matahari terik'],wild:['Rimba Liar',200,'Loreng harimau, kunang-kunang'],emas:['Emas Kerajaan',300,'Emas mengilap, kilau berjalan']};
 const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 const coinUI=()=>document.querySelectorAll('.cv').forEach(e=>e.textContent=coins);
@@ -617,9 +695,9 @@ function startClock(){t0=Date.now();clearInterval(tmr);$('#clk b').textContent='
 const canEarn=p=>!online&&!p.bot&&players.filter(q=>!q.bot).length===1&&players.some(q=>q.bot);
 function payout(p){
   const s=Math.floor((Date.now()-t0)/1000);let g=0;clearInterval(tmr);
-  if(canEarn(p)){g=10;coins+=g;save()}
+  newUnlock=false;if(canEarn(p)){g=10;coins+=g;wins++;if(wins===WINS_NEED)newUnlock=true;save()}
   $('#clk b').textContent=fmt(s);
-  $('#cg').innerHTML=`<span class="cn"><svg class="ic"><use href="#tm"/></svg>${fmt(s)}</span>`+(g?`<span class="cn"><svg class="ic"><use href="#coin"/></svg>+${g} koin</span>`:'');
+  $('#cg').innerHTML=`<span class="cn"><svg class="ic"><use href="#tm"/></svg>${fmt(s)}</span>`+(g?`<span class="cn"><svg class="ic"><use href="#coin"/></svg>+${g} koin</span>`:'')+(newUnlock?`<span class="cn un"><svg class="ic"><use href="#lk"/></svg>Peta Dead-end Walk terbuka!</span>`:'');
   coinUI();
 }
 function shop(){
@@ -747,6 +825,7 @@ function menu(){nm();
   $('#rows').querySelectorAll('input').forEach(e=>e.oninput=()=>{const c=cfg[e.dataset.i];c.n=e.value;c.auto=0});
   $('#rows').querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const c=cfg[b.dataset.i];c.bot=b.dataset.b==='1';c.auto=c.bot?1:0;c.n='';menu()});
   $('#rows').querySelectorAll('button.av').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+  mapUI();
 }
 function showMenu(){if(room)leaveRoom();bgm('lobby');clearInterval(tmr);document.body.classList.remove('gm');runId++;$('#menu').hidden=false;$('#game').hidden=true;$('#ov').hidden=true}
 
@@ -783,7 +862,7 @@ async function rollDice(){
 /* game */
 function startGame(S){bgm('game');
   if(!S)online=false;
-  runId++;over=false;cur=0;clickRes=null;$('#ov').hidden=true;$('#menu').hidden=true;$('#game').hidden=false;$('#scene').classList.remove('ready');
+  runId++;over=false;cur=0;clickRes=null;curMap=S&&S.mp==='dead'?'dead':S?'casual':(mapSel==='dead'&&wins>=WINS_NEED?'dead':'casual');applyMap(curMap);$('#ov').hidden=true;$('#menu').hidden=true;$('#game').hidden=false;$('#scene').classList.remove('ready');
   $('#again').hidden=$('#restart').hidden=!!(online&&!room.host);
   ru=0;players=[];pendR=S?S.rr:undefined;buildBoard();buildDice();$('#pl').innerHTML='';startClock();skinApply();document.body.classList.add('gm');$('#rlw').hidden=true;
   let L;
@@ -935,7 +1014,7 @@ function tickFz(){document.querySelectorAll('[data-f]').forEach(e=>{const r=Math
 /* i18n */
 let lg='en';try{lg=localStorage.getItem('da_l')||'en'}catch(e){}
 const TR=Object.fromEntries(`Jumlah pemain=Player count|Pemain=Players|2 Pemain=2 Players|3 Pemain=3 Players|4 Pemain=4 Players|Manusia=Human|MULAI=PLAY|TOKO SKIN=SKIN SHOP|TUTUP=CLOSE|MAIN LAGI=PLAY AGAIN|MENANG=WINS|petak=tile|PILIH BIDAK=CHOOSE PAWN|Ketuk bidak untuk memilih. Ketuk dadu bot untuk acak nama. Bot selalu dapat bidak acak.=Tap a pawn to choose it. Tap a bot's dice to shuffle its name. Bots always get random pawns.|Menang lawan bot: +10 koin setiap kemenangan. Tidak berlaku lawan teman.=Beat a bot: +10 coins per win. Not for matches vs friends.|Skin papan=Board skins|Bidak=Pawns|Dipakai=In use|Pakai=Use|Dimiliki=Owned|Terpakai=Taken|Pilih=Select|Dipilih=Selected|koin=coins|KOIN=COINS|Kayu Klasik=Classic Wood|Papan kayu bawaan=Default wooden board|Natal Salju=Snowy Christmas|Tepi permen, salju turun pelan=Candy edge, gentle snowfall|Gurun Musim Panas=Summer Desert|Pasir hangat, matahari terik=Warm sand, blazing sun|Rimba Liar=Wild Jungle|Loreng harimau, kunang-kunang=Tiger stripes, fireflies|Emas Kerajaan=Royal Gold|Emas mengilap, kilau berjalan=Shiny gold, moving glint|Ksatria=Knight|Penyihir=Wizard|Raja=King|Bajak Laut=Pirate|Astronot=Astronaut|Kapten Merika=Captain Merica|FINIS=FINISH|LAGI=AGAIN|LEWAT=SKIP|TUKAR=SWAP|JURANG=PIT|PUTAR=SPIN|GILIRAN=TURN|BEKU=FROZEN|PEMAIN=PLAYER|KE START=TO START|LAWAN BEKU=FREEZE FOE|BEKU 30s=FREEZE 30s|KOCOK LAGI=ROLL AGAIN|ZONK=BUST|Giliran=Turn:|bot berpikir…=bot is thinking…|ketuk dadu untuk mengocok=tap the die to roll|dapat kartu roulette=got a roulette card|menemukan kartu roulette=found the roulette card|Dapat 6!=Rolled a 6!|kocok lagi=rolls again|Kocok lagi!=Roll again!|dapat 10 koin, hangus=won 10 coins (bots can't keep them)|dapat=rolled|melewati giliran=skips the turn|beku, giliran dilewati=is frozen, turn skipped|menendang=kicked|ke START!=to START!|TABRAK!=BUMP!|MANTUL!=BOUNCE!|Maju=Move forward|Mundur=Move back|langkah=steps|Kena! Lewat 1 giliran berikutnya=Hit! Next turn is skipped|JURANG!=PIT!|Kembali ke START=Back to START|kembali ke START!=is sent back to START!|TUKAR!=SWAP!|Tidak ada yang bisa ditukar=Nobody to swap with|Tidak ada lawan=No opponents|membeku 30 detik!=is frozen for 30s!|dibekukan 30 detik!=gets frozen for 30s!|Tidak terjadi apa-apa=Nothing happens|Hahaha! Minggir!=Hahaha! Outta my way!|Sana balik!=Go back!|Koin hanya didapat saat melawan bot=Coins are only earned against bots|Dadah~=Bye-bye~|Kena kamu!=Gotcha!|Hiks... curang!=Sniff... cheater!|Awas ya!=You'll pay!|Huhuhu...=Boo-hoo...|Yaaah!=Awww!`.split('|').map(x=>x.split('=')));
-Object.assign(TR,{'CO-OP JARAK JAUH':'REMOTE CO-OP','Buat Room':'Create Room','Gabung Room':'Join Room','BUAT KODE ROOM':'CREATE ROOM CODE','MASUK ROOM':'JOIN ROOM','Kapasitas room':'Room size','Nama kamu':'Your name','KODE ROOM':'ROOM CODE','SALIN':'COPY','BAGIKAN':'SHARE','KELUAR':'LEAVE','HOST':'HOST','KAMU':'YOU','Kursi kosong':'Empty seat','Menunggu pemain lain…':'Waiting for other players…','Minimal 2 pemain untuk mulai':'At least 2 players needed to start','Menunggu host memulai…':'Waiting for the host to start…','Room tidak ditemukan':'Room not found','Room penuh':'Room is full','Game sudah berjalan':'Game already started','Koneksi gagal, coba lagi':'Connection failed, try again','Kode harus 5 karakter':'Code must be 5 characters','Host menutup room':'Host closed the room','Koneksi ke host terputus':'Lost connection to host','Koneksi online tidak tersedia':'Online connection unavailable','terputus, diganti Bot':'disconnected, replaced by a Bot','menunggu':'waiting for','Tersalin':'Copied','Gabung room Pawn Walk! Kode:':'Join my Pawn Walk room! Code:','PENGATURAN':'SETTINGS','Musik latar (BGM)':'Music (BGM)','Suasana keramaian':'Crowd ambience','Efek suara (SFX)':'Sound effects (SFX)','6 empat kali beruntun!':'Four 6s in a row!','Menghubungkan…':'Connecting…','PEMENANG':'WINNER','Tukeran dulu ya~':'Swapsies~','Makasih posisinya!':'Thanks for the spot!','Rezeki nomplok!':'What a lucky break!','Yaaah ketuker...':'Aww, swapped...','Posisiku!':'My spot!','Balikin!':'Give it back!'});
+Object.assign(TR,{'CO-OP JARAK JAUH':'REMOTE CO-OP','Buat Room':'Create Room','Gabung Room':'Join Room','BUAT KODE ROOM':'CREATE ROOM CODE','MASUK ROOM':'JOIN ROOM','Kapasitas room':'Room size','Nama kamu':'Your name','KODE ROOM':'ROOM CODE','SALIN':'COPY','BAGIKAN':'SHARE','KELUAR':'LEAVE','HOST':'HOST','KAMU':'YOU','Kursi kosong':'Empty seat','Menunggu pemain lain…':'Waiting for other players…','Minimal 2 pemain untuk mulai':'At least 2 players needed to start','Menunggu host memulai…':'Waiting for the host to start…','Room tidak ditemukan':'Room not found','Room penuh':'Room is full','Game sudah berjalan':'Game already started','Koneksi gagal, coba lagi':'Connection failed, try again','Kode harus 5 karakter':'Code must be 5 characters','Host menutup room':'Host closed the room','Koneksi ke host terputus':'Lost connection to host','Koneksi online tidak tersedia':'Online connection unavailable','terputus, diganti Bot':'disconnected, replaced by a Bot','menunggu':'waiting for','Tersalin':'Copied','Gabung room Pawn Walk! Kode:':'Join my Pawn Walk room! Code:','PENGATURAN':'SETTINGS','Musik latar (BGM)':'Music (BGM)','Suasana keramaian':'Crowd ambience','Peta':'Map','CARA MAIN':'HOW TO PLAY','Casual Walk':'Casual Walk','Peta dasar, jebakan seimbang':'Classic map, balanced traps','Banyak jebakan, jurang di ujung jalan':'Lots of traps, pits near the finish','Peta Dead-end Walk terbuka!':'Dead-end Walk map unlocked!','Efek suara (SFX)':'Sound effects (SFX)','6 empat kali beruntun!':'Four 6s in a row!','Menghubungkan…':'Connecting…','PEMENANG':'WINNER','Tukeran dulu ya~':'Swapsies~','Makasih posisinya!':'Thanks for the spot!','Rezeki nomplok!':'What a lucky break!','Yaaah ketuker...':'Aww, swapped...','Posisiku!':'My spot!','Balikin!':'Give it back!'});
 const RX=new RegExp(Object.keys(TR).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
 const T=s=>lg==='id'?s:String(s).replace(RX,m=>TR[m]);
 const O=new WeakMap;
@@ -943,7 +1022,7 @@ function tx(r){if(!r)return;const w=document.createTreeWalker(r,4);let n;while(n
 const W=(n,r)=>{const f=window[n];window[n]=function(){const x=f.apply(this,arguments);tx(r());return x}};
 W('menu',()=>$('#menu'));W('shop',()=>$('#sl'));W('drawList',()=>$('#plist'));W('buildBoard',()=>$('#board'));W('payout',()=>$('#ov'));W('emote',()=>$('#emo'));W('pkr',()=>$('#pkm'));
 const PL=()=>lg==='id'?'Pemain ':'Player ';
-function setLg(l){lg=l;try{localStorage.setItem('da_l',l)}catch(e){}document.documentElement.lang=l;document.querySelectorAll('#lgs button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));tx(document.body);buildWheel();menu()}
+function setLg(l){lg=l;try{localStorage.setItem('da_l',l)}catch(e){}document.documentElement.lang=l;document.querySelectorAll('#lgs button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));tx(document.body);buildWheel();menu();if(!$('#how').hidden)renderHow()}
 $('#lgs').onclick=e=>{const b=e.target.closest('button');if(b)setLg(b.dataset.l)};
 /* nama bot acak */
 const BN='Ravi,Nova,Kiko,Bimo,Zara,Luna,Rex,Mochi,Tango,Pixel,Juno,Milo,Axel,Sakura,Bolt,Nico,Dara,Rio,Echo,Kai'.split(',');
@@ -1215,7 +1294,7 @@ function grecv(d){
   }else if(d.t==='full'||d.t==='busy'){const m=d.t==='full'?'Room penuh':'Game sudah berjalan';leaveRoom();rmShow();rmErr(m)}
   else if(d.t==='start'&&d.S&&Array.isArray(d.S.pl)){
     const pl=d.S.pl.slice(0,4).map(x=>({n:sane(x&&x.n),k:(((x&&x.k)|0)%12+12)%12,own:(x&&x.own)|0,bot:!!(x&&x.bot)}));
-    if(pl.length>=2)startOnline({pl,rr:+d.S.rr||0});
+    if(pl.length>=2)startOnline({pl,rr:+d.S.rr||0,mp:d.S.mp==='dead'?'dead':'casual'});
   }else if(d.t==='e'){if(online)qPush(d)}
   else if(d.t==='note')toast(String(d.s||'').slice(0,60));
   else if(d.t==='close')gclosed('Host menutup room');
@@ -1227,7 +1306,7 @@ function gclosed(m){
 }
 function hostStart(){
   if(!room||!room.host||room.m.length<2)return;
-  const S={pl:room.m.map((x,i)=>({n:x.n||('Player '+(i+1)),k:x.pk,own:i,bot:!!x.gone})),rr:rnd(1000000)};
+  const S={pl:room.m.map((x,i)=>({n:x.n||('Player '+(i+1)),k:x.pk,own:i,bot:!!x.gone})),rr:rnd(1000000),mp:mapSel==='dead'&&wins>=WINS_NEED?'dead':'casual'};
   sendAll({t:'start',S});startOnline(S);
 }
 function startOnline(S){
@@ -1260,6 +1339,46 @@ addEventListener('pagehide',()=>{if(room)leaveRoom()});
 
 coinUI();skinApply();
 
+
+/* ===== v7: peta, panduan cara main ===== */
+const MI={plus:120,minus:355,again:275,skip:32,swap:190,reset:0};
+const MN={casual:['Casual Walk','Peta dasar, jebakan seimbang'],dead:['Dead-end Walk','Banyak jebakan, jurang di ujung jalan']};
+function mapPrev(id){const m=MAPS[id];let h='';for(let i=0;i<N;i++){const {r,c}=pos(i),s=m[i];const bg=i===0?'#4aa3ff':i===LAST?'#ffd24a':s?(s[0]==='reset'?'#14060a':`hsl(${MI[s[0]]} 70% 52%)`):'#e9dcb8';h+=`<b style="grid-column:${c+1};grid-row:${ROWS-r};background:${bg}${s&&s[0]==='reset'?';box-shadow:inset 0 0 0 1.5px #ff2d55':''}"></b>`}return `<i class="mp">${h}</i>`}
+function mapUI(){
+  const E=$('#mapsel');if(!E)return;const ok=wins>=WINS_NEED;
+  E.innerHTML=['casual','dead'].map(id=>{const lk=id==='dead'&&!ok,on=mapSel===id&&!lk;
+    return `<button class="mc${on?' on':''}${lk?' lock':''}" data-m="${id}">${mapPrev(id)}<span class="mt"><b>${MN[id][0]}</b><small>${lk?(lg==='id'?`Menang lawan bot ${Math.min(wins,WINS_NEED)}/${WINS_NEED} kali`:`Beat bots ${Math.min(wins,WINS_NEED)}/${WINS_NEED} times`):MN[id][1]}</small></span>${lk?`<svg class="ic lkk"><use href="#lk"/></svg>`:''}</button>`}).join('');
+  E.querySelectorAll('button').forEach(b=>b.onclick=()=>{const id=b.dataset.m;if(id==='dead'&&!ok){toast(lg==='id'?`Menang lawan bot ${WINS_NEED} kali untuk membuka (${Math.min(wins,WINS_NEED)}/${WINS_NEED})`:`Beat bots ${WINS_NEED} times to unlock (${Math.min(wins,WINS_NEED)}/${WINS_NEED})`);return}mapSel=id;save();mapUI()});
+  tx(E)}
+const HOW={
+ id:{h:'CARA MAIN',s:[
+  ['dice','Lempar dadu','Ketuk dadu saat gilirannya. Bidak maju sesuai angka. Dapat 6 boleh kocok lagi (maks 3x). 6 keempat berturut-turut = kembali ke START.'],
+  ['trophy','Capai FINIS','Siapa pertama menyentuh petak 42 menang. Harus pas: kelebihan angka akan memantul mundur.'],
+  ['crash','Tabrak lawan','Mendarat di petak yang ada lawannya? Lawan terpental ke START.'],
+  ['coin','Koin &amp; toko','Menang lawan bot dapat +10 koin (hanya 1 pemain manusia). Belanja skin papan di TOKO SKIN dan bidak baru di pemilih bidak (50 koin).'],
+  ['lk','Buka peta baru','Menang lawan bot 5 kali untuk membuka peta Dead-end Walk di menu Peta.'],
+  ['net','Main bareng','CO-OP JARAK JAUH: buat room, bagikan kode 5 karakter ke teman. Host yang memilih peta.']],
+  t:'Petak spesial',tl:{plus:['Maju','Maju beberapa langkah'],minus:['Mundur','Mundur beberapa langkah'],again:['LAGI','Kocok dadu lagi'],skip:['LEWAT','Lewat 1 giliran'],swap:['TUKAR','Tukar posisi dengan lawan'],reset:['JURANG','Kembali ke START'],roul:['PUTAR','Roda roulette, muncul 2x per game']},
+  hide:'Sudah paham, jangan tampilkan lagi',ok:'MENGERTI',x:'Tutup'},
+ en:{h:'HOW TO PLAY',s:[
+  ['dice','Roll the die','Tap the die on your turn. Your pawn moves that many tiles. Roll a 6 to go again (max 3x). A 4th six in a row sends you back to START.'],
+  ['trophy','Reach the FINISH','First to land on tile 42 wins. It must be exact: extra steps bounce you back.'],
+  ['crash','Bump rivals','Land on a tile with an opponent and they get kicked back to START.'],
+  ['coin','Coins &amp; shop','Beat bots for +10 coins (one human player only). Spend them on board skins in SKIN SHOP and new pawns in the pawn picker (50 coins).'],
+  ['lk','Unlock a new map','Beat bots 5 times to unlock the Dead-end Walk map in the Map menu.'],
+  ['net','Play together','REMOTE CO-OP: create a room and share the 5-character code. The host picks the map.']],
+  t:'Special tiles',tl:{plus:['Forward','Move ahead a few steps'],minus:['Back','Move back a few steps'],again:['AGAIN','Roll again'],skip:['SKIP','Skip your next turn'],swap:['SWAP','Swap places with a rival'],reset:['PIT','Back to START'],roul:['SPIN','Roulette wheel, shows up 2x per game']},
+  hide:"I got it, don't show again",ok:'GOT IT',x:'Close'}};
+function renderHow(){
+  const L=HOW[lg==='id'?'id':'en'],hu={plus:120,minus:355,again:275,skip:32,swap:190,reset:0,roul:285},ik={plus:'up',minus:'down',again:'dice',skip:'pause',swap:'swap',reset:'skull',roul:'wh'};
+  $('#hwb').innerHTML=`<ol class="hs">${L.s.map((x,i)=>`<li><span class="hn" style="--h:${[215,44,355,45,285,190][i]}"><svg class="ic"><use href="#${x[0]}"/></svg></span><div><b>${x[1]}</b><p>${x[2]}</p></div></li>`).join('')}</ol><h3 class="ht">${L.t}</h3><div class="hg">${Object.keys(L.tl).map(k=>`<div class="hq" style="--h:${hu[k]}"><span class="bd"><svg class="ic"><use href="#${ik[k]}"/></svg></span><div><b>${L.tl[k][0]}</b><small>${L.tl[k][1]}</small></div></div>`).join('')}</div>`;
+  $('#hwh').textContent=L.h;$('#hwl').textContent=L.hide;$('#hwo').textContent=L.ok;$('#hwx').setAttribute('aria-label',L.x);$('#hwc').checked=hideHow}
+function openHow(){renderHow();$('#how').hidden=false;$('#hwb').scrollTop=0}
+function closeHow(){hideHow=$('#hwc').checked;save();$('#how').hidden=true}
+$('#hwx').onclick=$('#hwo').onclick=closeHow;
+$('#how').onclick=e=>{if(e.target.id==='how')closeHow()};
+$('#hwbtn').onclick=()=>{openHow()};
+if(!hideHow)setTimeout(openHow,350);
 setLg(lg);
 </script>
 <script>/* PeerJS 1.5.4 (MIT) - dipakai untuk Co-op jarak jauh */
