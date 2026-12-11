@@ -402,7 +402,7 @@ body.gm .gl{box-shadow:inset 0 1px 0 #ffffff40,0 3px 0 #0006}
 #stg{z-index:59}#rmm{z-index:57}
 #stg .c{width:min(420px,100%);padding:22px 18px}
 .vr{--c:#ffd9a0;--c2:#ff9f1c;margin:12px 0 14px;padding:14px 14px 10px;border-radius:20px;background:#ffffff0d;border:1px solid #ffffff14}
-.vr.sfx{--c:#9fd8ff;--c2:#3d8bfd}
+.vr.sfx{--c:#9fd8ff;--c2:#3d8bfd}.vr.amb{--c:#ffb4c8;--c2:#ff5b8a}
 .vh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .vi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;background:linear-gradient(145deg,var(--c),var(--c2));color:#1a1206;font-size:21px}
 .vh b{flex:1;font-size:14px;letter-spacing:.4px}
@@ -454,30 +454,6 @@ body.gm .gl{box-shadow:inset 0 1px 0 #ffffff40,0 3px 0 #0006}
 .lamp::before{content:"";position:absolute;left:-70%;right:-70%;top:-35%;bottom:-30%;background:var(--tbl,linear-gradient(#3a2412,#241408)) 0 0/560px 560px;transform:rotateX(32deg);transform-origin:50% 100%;filter:blur(1.6px)}
 .lamp::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 120px 46px at 18% 62%,#1a0b0340,#0000),radial-gradient(ellipse 90px 40px at 74% 38%,#0d060230,#0000),radial-gradient(ellipse 160px 60px at 60% 82%,#1a0b0338,#0000),radial-gradient(ellipse 70px 26px at 30% 20%,#ffe2b016,#0000),radial-gradient(circle at 88% 72%,#0000 30px,#2a140650 32px,#0000 40px),radial-gradient(circle at 10% 42%,#0000 24px,#2a140644 26px,#0000 31px),repeating-linear-gradient(103deg,#0000 0 61px,#ffffff09 61px 62px,#0000 62px 130px),linear-gradient(112deg,#0000 26%,#ffe9c71c 42%,#ffd9a02e 50%,#0000 64%),radial-gradient(ellipse 70% 45% at 50% 34%,#ffe2b030,#0000 72%),radial-gradient(ellipse 95% 80% at 50% 45%,#0000 50%,#000a 100%),linear-gradient(#000b,#0000 42%,#0006)}
 
-/* properti pajangan */
-#props{position:fixed;inset:0;z-index:-1;pointer-events:none;display:none}
-body.gm #props{display:block}
-#props>*{position:absolute}
-#props svg{display:block;width:100%;height:auto}
-.pr-tm{width:clamp(100px,10.5vw,156px);left:max(6px,calc(50% - 640px));top:26vh;transform:rotate(-6deg)}
-.pr-cup{width:clamp(80px,8.5vw,124px);left:max(10px,calc(50% - 610px));bottom:14vh;transform:rotate(4deg)}
-.pr-dice{right:max(12px,calc(50% - 650px));bottom:24vh;display:flex;gap:28px;align-items:flex-end;perspective:420px;filter:drop-shadow(0 10px 5px #0009)}
-.pdc{position:relative;width:46px;height:46px;transform-style:preserve-3d}
-.pdc.a{transform:rotateX(-26deg) rotateY(34deg)}
-.pdc.b{transform:rotateX(-32deg) rotateY(-26deg) translateY(10px)}
-.pf{position:absolute;inset:0;border-radius:8px;background:linear-gradient(145deg,#fff,#d9dcf0);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:7px;box-shadow:inset 0 0 0 1px #0002}
-.pf:nth-child(1){transform:translateZ(23px)}
-.pf:nth-child(2){transform:rotateY(90deg) translateZ(23px)}
-.pf:nth-child(3){transform:rotateX(90deg) translateZ(23px)}
-.pf:nth-child(4){transform:rotateX(-90deg) translateZ(23px)}
-.pf:nth-child(5){transform:rotateY(-90deg) translateZ(23px)}
-.pf:nth-child(6){transform:rotateY(180deg) translateZ(23px)}
-@media(max-width:700px){
-.pr-tm{width:74px;left:3px;top:auto;bottom:1.5vh}
-.pr-cup{width:58px;left:auto;right:6px;bottom:1.5vh}
-.pr-dice{right:auto;left:44%;bottom:2vh;gap:16px;scale:.6}
-}
-
 /* popup menang */
 #ov{background:radial-gradient(circle at 50% 36%,#3d1d06ee,#07040af8 72%)}
 #ov .c.wc{position:relative;max-width:420px;width:100%;padding:0 0 22px;overflow:hidden;border-radius:30px;text-align:center;background:linear-gradient(180deg,#2c1c42,#130c1e 55%,#0d0813);border:2px solid #e8b84a;box-shadow:0 0 0 6px #4a2a0f,0 0 0 8px #e8b84a55,0 30px 70px #000}
@@ -505,7 +481,7 @@ body.gm #props{display:block}
 <body>
 <div class="bg"><i></i><i></i></div>
 <div class="lamp"></div>
-<div id="props" aria-hidden="true"></div>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <radialGradient id="fg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff2a8"/><stop offset="1" stop-color="#f0a020"/></radialGradient>
 <radialGradient id="sh" cx=".35" cy=".28" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
@@ -591,6 +567,7 @@ body.gm #props{display:block}
 <div class="sh-h"><h2>PENGATURAN</h2></div>
 <div class="vr bgm"><div class="vh"><span class="vi"><svg class="ic"><use href="#mus"/></svg></span><b>Musik latar (BGM)</b><output id="vmo">100%</output></div><input type="range" class="vsl" id="vsm" min="0" max="100" step="1" value="100" aria-label="BGM"><div class="vt"><span>0</span><span>50</span><span>100</span></div></div>
 <div class="vr sfx"><div class="vh"><span class="vi"><svg class="ic"><use href="#snd"/></svg></span><b>Efek suara (SFX)</b><output id="vso">100%</output></div><input type="range" class="vsl" id="vss" min="0" max="100" step="1" value="100" aria-label="SFX"><div class="vt"><span>0</span><span>50</span><span>100</span></div></div>
+<div class="vr amb"><div class="vh"><span class="vi"><svg class="ic"><use href="#snd"/></svg></span><b>Suasana keramaian</b><output id="vco">25%</output></div><input type="range" class="vsl" id="vsc" min="0" max="100" step="1" value="25" aria-label="Crowd"><div class="vt"><span>0</span><span>50</span><span>100</span></div></div>
 <button class="go alt" id="stx" style="margin-top:6px">TUTUP</button></div></div>
 <div id="rmm" hidden><div class="gl c">
 <div class="sh-h"><h2>CO-OP JARAK JAUH</h2></div>
@@ -663,9 +640,9 @@ function shop(){
 
 /* dadu adil: crypto + rejection sampling */
 function fairRoll(){const a=new Uint32Array(1),lim=Math.floor(4294967296/6)*6;do{crypto.getRandomValues(a)}while(a[0]>=lim);return a[0]%6+1}
-let vs=1,vmu=1;
+let vs=1,vmu=1,vc=.25;
 let ac,mg,nb;
-function AC(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'});const c=ac.createDynamicsCompressor();mg=ac.createGain();mg.gain.value=.9;mg.connect(c);c.connect(ac.destination);nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}if(ac.state==='suspended')ac.resume();return ac}
+function AC(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'});const c=ac.createDynamicsCompressor();mg=ac.createGain();mg.gain.value=.9;mg.connect(c);c.connect(ac.destination);nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}if(ac.state==='suspended')ac.resume();if(!crw.on)setTimeout(crowd,0);return ac}
 function beep(f,d=.1,t='sine',v=.08,f2){if(muted)return;try{const a=AC(),n=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type=t;o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(v*vs,n+.006);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(mg);o.start(n);o.stop(n+d+.03)}catch(e){}}
 function nz(d=.05,v=.1,fq=1800,q=1,ty='bandpass'){if(muted)return;try{const a=AC(),n=a.currentTime,s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();s.buffer=nb;s.playbackRate.value=.8+Math.random()*.5;fl.type=ty;fl.frequency.value=fq*(.85+Math.random()*.3);fl.Q.value=q;g.gain.setValueAtTime(v*vs,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);s.connect(fl);fl.connect(g);g.connect(mg);s.start(n,Math.random()*.4);s.stop(n+d+.03)}catch(e){}}
 const SF={click:()=>beep(640,.05,'triangle',.05,420),hop:i=>{beep(210+i*18,.09,'sine',.2,80);nz(.03,.07,2600,2)},tick:i=>beep(900+i*40,.03,'square',.035,500),
@@ -674,6 +651,41 @@ shake:()=>{for(let i=0;i<10;i++)setTimeout(()=>{nz(.05,.14,2600+Math.random()*18
 settle:()=>{nz(.05,.12,3000,4);beep(240,.12,'sine',.18,90);setTimeout(()=>{nz(.04,.08,3400,4);beep(300,.08,'sine',.12,110)},110)},
 crash:()=>{beep(95,.32,'sawtooth',.12,40);beep(240,.2,'square',.06);nz(.3,.26,650,1,'lowpass')},
 win:()=>{[523,659,784,1047,1319].forEach((f,i)=>setTimeout(()=>{beep(f,.28,'triangle',.1);beep(f*2,.2,'sine',.03)},i*115));setTimeout(()=>nz(.5,.06,6000,1,'highpass'),400)}};
+
+/* ===== v7: suasana ruangan ramai (kecil, mengikuti slider efek) ===== */
+const crw={on:0};
+function crowd(){if(crw.on||!ac)return;crw.on=1;
+  const n=ac.sampleRate*3,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);let l=0;
+  for(let i=0;i<n;i++){l=l*.94+(Math.random()*2-1)*.06;d[i]=l*5}
+  const src=ac.createBufferSource();src.buffer=b;src.loop=true;
+  crw.g=ac.createGain();crw.g.gain.value=0;
+  [[420,.9,.17,1],[900,1.4,.23,.9],[1500,1.8,.31,.6],[2400,1.6,.43,.35]].forEach(([f,q,r,v])=>{
+    const bp=ac.createBiquadFilter(),gg=ac.createGain(),o=ac.createOscillator(),og=ac.createGain();
+    bp.type='bandpass';bp.frequency.value=f;bp.Q.value=q;gg.gain.value=v*.6;
+    o.frequency.value=r;og.gain.value=v*.35;o.connect(og);og.connect(gg.gain);o.start();
+    src.connect(bp);bp.connect(gg);gg.connect(crw.g)});
+  crw.g.connect(mg);src.start();
+  setInterval(crowdTick,420);crowdVol()}
+function crowdVol(){if(!crw.g)return;const on=document.body.classList.contains('gm')&&vc>.001;
+  crw.g.gain.setTargetAtTime(on?.22*vc:0,ac.currentTime,.8)}
+function crowdTick(){if(!crw.g||ac.state!=='running')return;crowdVol();
+  if(!document.body.classList.contains('gm')||vc<.001)return;
+  const r=Math.random();
+  if(r<.5){/* suara orang bicara, samar */
+    const t=ac.currentTime,o=ac.createOscillator(),f1=ac.createBiquadFilter(),f2=ac.createBiquadFilter(),g=ac.createGain(),p=95+Math.random()*130,du=.18+Math.random()*.35;
+    o.type='sawtooth';o.frequency.setValueAtTime(p,t);o.frequency.linearRampToValueAtTime(p*(.8+Math.random()*.5),t+du);
+    f1.type='bandpass';f1.frequency.value=380+Math.random()*450;f1.Q.value=5;
+    f2.type='bandpass';f2.frequency.value=1100+Math.random()*1300;f2.Q.value=6;
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.2*vc,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+du);
+    o.connect(f1);f1.connect(f2);f2.connect(g);g.connect(mg);o.start(t);o.stop(t+du+.05)}
+  else if(r<.58){/* dentingan gelas / kursi */
+    const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=2200+Math.random()*1800;
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.1*vc,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+.35);
+    o.connect(g);g.connect(mg);o.start(t);o.stop(t+.4)}
+  else if(r<.64){/* tawa kecil */
+    for(let i=0;i<4;i++){const t=ac.currentTime+i*.13,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(380+Math.random()*120,t);o.frequency.linearRampToValueAtTime(300,t+.09);
+      g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.12*vc,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.1);o.connect(g);g.connect(mg);o.start(t);o.stop(t+.12)}}}
+new MutationObserver(crowdVol).observe(document.body,{attributes:true,attributeFilter:['class']});
 const sf=(k,a=0)=>{SF[k]&&SF[k](a)};
 /* musik lofi orisinal: lobby (72 bpm) & in-game (80 bpm) */
 const bg={m:'lobby',on:0,cur:'',n:0,t:0};
@@ -923,7 +935,7 @@ function tickFz(){document.querySelectorAll('[data-f]').forEach(e=>{const r=Math
 /* i18n */
 let lg='en';try{lg=localStorage.getItem('da_l')||'en'}catch(e){}
 const TR=Object.fromEntries(`Jumlah pemain=Player count|Pemain=Players|2 Pemain=2 Players|3 Pemain=3 Players|4 Pemain=4 Players|Manusia=Human|MULAI=PLAY|TOKO SKIN=SKIN SHOP|TUTUP=CLOSE|MAIN LAGI=PLAY AGAIN|MENANG=WINS|petak=tile|PILIH BIDAK=CHOOSE PAWN|Ketuk bidak untuk memilih. Ketuk dadu bot untuk acak nama. Bot selalu dapat bidak acak.=Tap a pawn to choose it. Tap a bot's dice to shuffle its name. Bots always get random pawns.|Menang lawan bot: +10 koin setiap kemenangan. Tidak berlaku lawan teman.=Beat a bot: +10 coins per win. Not for matches vs friends.|Skin papan=Board skins|Bidak=Pawns|Dipakai=In use|Pakai=Use|Dimiliki=Owned|Terpakai=Taken|Pilih=Select|Dipilih=Selected|koin=coins|KOIN=COINS|Kayu Klasik=Classic Wood|Papan kayu bawaan=Default wooden board|Natal Salju=Snowy Christmas|Tepi permen, salju turun pelan=Candy edge, gentle snowfall|Gurun Musim Panas=Summer Desert|Pasir hangat, matahari terik=Warm sand, blazing sun|Rimba Liar=Wild Jungle|Loreng harimau, kunang-kunang=Tiger stripes, fireflies|Emas Kerajaan=Royal Gold|Emas mengilap, kilau berjalan=Shiny gold, moving glint|Ksatria=Knight|Penyihir=Wizard|Raja=King|Bajak Laut=Pirate|Astronot=Astronaut|Kapten Merika=Captain Merica|FINIS=FINISH|LAGI=AGAIN|LEWAT=SKIP|TUKAR=SWAP|JURANG=PIT|PUTAR=SPIN|GILIRAN=TURN|BEKU=FROZEN|PEMAIN=PLAYER|KE START=TO START|LAWAN BEKU=FREEZE FOE|BEKU 30s=FREEZE 30s|KOCOK LAGI=ROLL AGAIN|ZONK=BUST|Giliran=Turn:|bot berpikir…=bot is thinking…|ketuk dadu untuk mengocok=tap the die to roll|dapat kartu roulette=got a roulette card|menemukan kartu roulette=found the roulette card|Dapat 6!=Rolled a 6!|kocok lagi=rolls again|Kocok lagi!=Roll again!|dapat 10 koin, hangus=won 10 coins (bots can't keep them)|dapat=rolled|melewati giliran=skips the turn|beku, giliran dilewati=is frozen, turn skipped|menendang=kicked|ke START!=to START!|TABRAK!=BUMP!|MANTUL!=BOUNCE!|Maju=Move forward|Mundur=Move back|langkah=steps|Kena! Lewat 1 giliran berikutnya=Hit! Next turn is skipped|JURANG!=PIT!|Kembali ke START=Back to START|kembali ke START!=is sent back to START!|TUKAR!=SWAP!|Tidak ada yang bisa ditukar=Nobody to swap with|Tidak ada lawan=No opponents|membeku 30 detik!=is frozen for 30s!|dibekukan 30 detik!=gets frozen for 30s!|Tidak terjadi apa-apa=Nothing happens|Hahaha! Minggir!=Hahaha! Outta my way!|Sana balik!=Go back!|Koin hanya didapat saat melawan bot=Coins are only earned against bots|Dadah~=Bye-bye~|Kena kamu!=Gotcha!|Hiks... curang!=Sniff... cheater!|Awas ya!=You'll pay!|Huhuhu...=Boo-hoo...|Yaaah!=Awww!`.split('|').map(x=>x.split('=')));
-Object.assign(TR,{'CO-OP JARAK JAUH':'REMOTE CO-OP','Buat Room':'Create Room','Gabung Room':'Join Room','BUAT KODE ROOM':'CREATE ROOM CODE','MASUK ROOM':'JOIN ROOM','Kapasitas room':'Room size','Nama kamu':'Your name','KODE ROOM':'ROOM CODE','SALIN':'COPY','BAGIKAN':'SHARE','KELUAR':'LEAVE','HOST':'HOST','KAMU':'YOU','Kursi kosong':'Empty seat','Menunggu pemain lain…':'Waiting for other players…','Minimal 2 pemain untuk mulai':'At least 2 players needed to start','Menunggu host memulai…':'Waiting for the host to start…','Room tidak ditemukan':'Room not found','Room penuh':'Room is full','Game sudah berjalan':'Game already started','Koneksi gagal, coba lagi':'Connection failed, try again','Kode harus 5 karakter':'Code must be 5 characters','Host menutup room':'Host closed the room','Koneksi ke host terputus':'Lost connection to host','Koneksi online tidak tersedia':'Online connection unavailable','terputus, diganti Bot':'disconnected, replaced by a Bot','menunggu':'waiting for','Tersalin':'Copied','Gabung room Pawn Walk! Kode:':'Join my Pawn Walk room! Code:','PENGATURAN':'SETTINGS','Musik latar (BGM)':'Music (BGM)','Efek suara (SFX)':'Sound effects (SFX)','6 empat kali beruntun!':'Four 6s in a row!','Menghubungkan…':'Connecting…','PEMENANG':'WINNER','Tukeran dulu ya~':'Swapsies~','Makasih posisinya!':'Thanks for the spot!','Rezeki nomplok!':'What a lucky break!','Yaaah ketuker...':'Aww, swapped...','Posisiku!':'My spot!','Balikin!':'Give it back!'});
+Object.assign(TR,{'CO-OP JARAK JAUH':'REMOTE CO-OP','Buat Room':'Create Room','Gabung Room':'Join Room','BUAT KODE ROOM':'CREATE ROOM CODE','MASUK ROOM':'JOIN ROOM','Kapasitas room':'Room size','Nama kamu':'Your name','KODE ROOM':'ROOM CODE','SALIN':'COPY','BAGIKAN':'SHARE','KELUAR':'LEAVE','HOST':'HOST','KAMU':'YOU','Kursi kosong':'Empty seat','Menunggu pemain lain…':'Waiting for other players…','Minimal 2 pemain untuk mulai':'At least 2 players needed to start','Menunggu host memulai…':'Waiting for the host to start…','Room tidak ditemukan':'Room not found','Room penuh':'Room is full','Game sudah berjalan':'Game already started','Koneksi gagal, coba lagi':'Connection failed, try again','Kode harus 5 karakter':'Code must be 5 characters','Host menutup room':'Host closed the room','Koneksi ke host terputus':'Lost connection to host','Koneksi online tidak tersedia':'Online connection unavailable','terputus, diganti Bot':'disconnected, replaced by a Bot','menunggu':'waiting for','Tersalin':'Copied','Gabung room Pawn Walk! Kode:':'Join my Pawn Walk room! Code:','PENGATURAN':'SETTINGS','Musik latar (BGM)':'Music (BGM)','Suasana keramaian':'Crowd ambience','Efek suara (SFX)':'Sound effects (SFX)','6 empat kali beruntun!':'Four 6s in a row!','Menghubungkan…':'Connecting…','PEMENANG':'WINNER','Tukeran dulu ya~':'Swapsies~','Makasih posisinya!':'Thanks for the spot!','Rezeki nomplok!':'What a lucky break!','Yaaah ketuker...':'Aww, swapped...','Posisiku!':'My spot!','Balikin!':'Give it back!'});
 const RX=new RegExp(Object.keys(TR).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
 const T=s=>lg==='id'?s:String(s).replace(RX,m=>TR[m]);
 const O=new WeakMap;
@@ -1001,13 +1013,14 @@ $('#shx').onclick=()=>{$('#shp').hidden=true;menu()};
 $('#shp').onclick=e=>{if(e.target.id==='shp'){e.target.hidden=true;menu()}};
 /* ===== v5: pengaturan suara (slider) ===== */
 const sv=(n,v)=>{const e=$(n);e.value=v;e.style.setProperty('--v',v)};
-function saveV(){try{localStorage.setItem('da_v',JSON.stringify({s:+$('#vss').value,m:+$('#vsm').value}))}catch(e){}}
-function volApply(){vs=Math.pow($('#vss').value/100,2);vmu=Math.pow($('#vsm').value/100,2);muted=vs<.001;mm=vmu<.001;if(bg.on)mu()}
+function saveV(){try{localStorage.setItem('da_v',JSON.stringify({s:+$('#vss').value,m:+$('#vsm').value,c:+$('#vsc').value}))}catch(e){}}
+function volApply(){vs=Math.pow($('#vss').value/100,2);vmu=Math.pow($('#vsm').value/100,2);vc=Math.pow($('#vsc').value/100,2);muted=vs<.001;mm=vmu<.001;if(bg.on)mu();crowdVol()}
 function volInit(){let z={};try{z=JSON.parse(localStorage.getItem('da_v')||'{}')}catch(e){}
-  const cl=x=>typeof x==='number'&&x>=0&&x<=100?Math.round(x):100,s=cl(z.s),m=cl(z.m);
-  sv('#vss',s);sv('#vsm',m);$('#vso').textContent=s+'%';$('#vmo').textContent=m+'%';volApply()}
+  const cl=x=>typeof x==='number'&&x>=0&&x<=100?Math.round(x):100,s=cl(z.s),m=cl(z.m),c=typeof z.c==='number'&&z.c>=0&&z.c<=100?Math.round(z.c):25;
+  sv('#vss',s);sv('#vsm',m);sv('#vsc',c);$('#vco').textContent=c+'%';$('#vso').textContent=s+'%';$('#vmo').textContent=m+'%';volApply()}
 $('#vss').oninput=e=>{const v=+e.target.value;e.target.style.setProperty('--v',v);$('#vso').textContent=v+'%';volApply();saveV()};
 $('#vss').onchange=()=>sf('coin');
+$('#vsc').oninput=e=>{const v=+e.target.value;e.target.style.setProperty('--v',v);$('#vco').textContent=v+'%';volApply();if(v>0)AC();saveV()};
 $('#vsm').oninput=e=>{const v=+e.target.value;e.target.style.setProperty('--v',v);$('#vmo').textContent=v+'%';volApply();if(!mm)bgGo();mu();saveV()};
 const stg=$('#stg');
 $('#set2').onclick=$('#setb').onclick=()=>{stg.hidden=false};
@@ -1246,14 +1259,7 @@ $('#rgo').onclick=hostStart;$('#rcp').onclick=copyCode;$('#rsh').onclick=shareCo
 addEventListener('pagehide',()=>{if(room)leaveRoom()});
 
 coinUI();skinApply();
-/* ===== v6: properti 3D pajangan di meja ===== */
-function buildProps(){
-  const cup=`<svg viewBox="0 0 130 112"><defs><linearGradient id="cb" x1="0" x2="1"><stop offset="0" stop-color="#fffdf7"/><stop offset=".55" stop-color="#e6e0d3"/><stop offset="1" stop-color="#a39c8c"/></linearGradient><linearGradient id="sc" x1="0" x2="1"><stop offset="0" stop-color="#f4efe4"/><stop offset="1" stop-color="#8f8879"/></linearGradient></defs><ellipse cx="62" cy="99" rx="58" ry="11" fill="#000" opacity=".4"/><ellipse cx="62" cy="92" rx="52" ry="13" fill="url(#sc)"/><ellipse cx="62" cy="90" rx="40" ry="9" fill="#faf6ec"/><path d="M95 48q24-2 22 16-2 16-24 16" fill="none" stroke="url(#cb)" stroke-width="8" stroke-linecap="round"/><path d="M28 38h68v30q0 24-34 24t-34-24z" fill="url(#cb)"/><ellipse cx="62" cy="38" rx="34" ry="10" fill="#faf6ec"/><ellipse cx="62" cy="40" rx="29" ry="7.500" fill="#3b1e0d"/><ellipse cx="62" cy="39" rx="22" ry="5" fill="#5a3015"/><path d="M44 38q10-3 20-1" stroke="#fff" stroke-opacity=".3" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M36 54v22" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/><path d="M33 62q29 7 58 0" stroke="#c0392b" stroke-width="3" fill="none" opacity=".75"/></svg>`;
-  const tm=`<svg viewBox="0 0 150 110"><defs><linearGradient id="tb1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d5262"/><stop offset="1" stop-color="#171921"/></linearGradient><linearGradient id="tb2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b92a6"/><stop offset="1" stop-color="#555b6c"/></linearGradient></defs><ellipse cx="75" cy="101" rx="68" ry="9" fill="#000" opacity=".4"/><path d="M12 50L26 22H124L138 50Z" fill="url(#tb2)"/><path d="M12 50H138V88Q138 97 129 97H21Q12 97 12 88Z" fill="url(#tb1)"/><rect x="26" y="58" width="98" height="29" rx="5" fill="#0b0d12"/><rect x="29" y="61" width="92" height="23" rx="3" fill="#9fcf8c"/><text x="75" y="79" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="21" fill="#1d3315">05:00</text><ellipse cx="48" cy="37" rx="14" ry="6" fill="#a8162b"/><ellipse cx="48" cy="34" rx="14" ry="6" fill="#ff5470"/><ellipse cx="102" cy="37" rx="14" ry="6" fill="#127543"/><ellipse cx="102" cy="34" rx="14" ry="6" fill="#3ddc84"/><path d="M30 26H120" stroke="#fff" stroke-opacity=".18" stroke-width="2"/><rect x="18" y="93" width="14" height="6" rx="2" fill="#0b0c10"/><rect x="118" y="93" width="14" height="6" rx="2" fill="#0b0c10"/></svg>`;
-  const cube=c=>`<div class="pdc ${c}">`+PIPS.map(p=>`<div class="pf">${[...Array(9).keys()].map(i=>p.includes(i)?'<span class="pip"></span>':'<span></span>').join('')}</div>`).join('')+'</div>';
-  $('#props').innerHTML=`<div class="pr-tm">${tm}</div><div class="pr-cup">${cup}</div><div class="pr-dice">${cube('a')}${cube('b')}</div>`;
-}
-buildProps();
+
 setLg(lg);
 </script>
 <script>/* PeerJS 1.5.4 (MIT) - dipakai untuk Co-op jarak jauh */
