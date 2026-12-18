@@ -733,23 +733,6 @@ body.gm.cm .lamp{background:radial-gradient(ellipse 80% 60% at 50% 35%,#7c4dff33
 .em[data-e=smug] svg,.em[data-e=cool] svg{animation:sm .7s ease-in-out infinite alternate}@keyframes sm{to{rotate:7deg}}
 .em[data-e=tongue] svg{animation:tg .3s infinite alternate}@keyframes tg{to{rotate:-8deg;translate:0 -3px}}
 
-/* ===== papan & bidak lebih 3D (kamera miring seperti papan catur) ===== */
-#bw{--tilt:38deg;--dp:24px;transform:perspective(1000px) rotateX(var(--tilt)) scale(.95);transform-origin:50% 60%;transform-style:preserve-3d;box-shadow:0 0 0 2px #2b1608,inset 0 2px 0 #ffffff66,inset 0 -3px 0 #0007,inset 0 0 0 5px #ffffff10}
-#bw .wl{position:absolute;left:0;right:0;top:100%;height:var(--dp);transform-origin:50% 0;transform:rotateX(-90deg);border-radius:0 0 20px 20px;background:inherit;box-shadow:0 0 0 2px #2b1608;pointer-events:none}
-#bw .wl::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(#00000055,#000000b8)}
-#bw::before{display:block!important;content:"";position:absolute;left:-3%;right:-3%;top:8%;bottom:-8%;border-radius:34px;background:#000;opacity:.5;filter:blur(20px);transform:translateZ(calc(var(--dp)*-1 - 3px));pointer-events:none}
-#board::before{content:"";position:absolute;inset:0;border-radius:10px;pointer-events:none;z-index:4;background:linear-gradient(118deg,#ffffff38 0,#ffffff10 26%,#0000 46%,#0000004a 100%)}
-#board{border-radius:10px;box-shadow:inset 0 7px 0 #0006,inset 0 0 0 3px #000b,0 0 0 3px #ffffff26!important}
-#bw[data-s] #board{box-shadow:inset 0 7px 0 #0006,inset 0 0 0 3px #000b,0 0 0 3px var(--rim)!important}
-#board .t{box-shadow:0 5px 0 var(--te,#6f5a35),0 9px 6px #0007,inset 0 2px 0 #fffb,inset 0 -9px 12px #0002!important}
-#board .t.sp{box-shadow:0 5px 0 hsl(var(--h) 60% 20%),0 9px 6px #0007,inset 0 2px 0 #fff8,inset 0 -9px 12px #0003!important}
-#board .t.reset{box-shadow:0 5px 0 #000,0 9px 6px #0007,inset 0 0 0 3px #ff2d55!important}
-.pawn{transform:translate(-50%,-86%) rotateX(calc(var(--tilt)*-1))}
-.pawn svg{filter:drop-shadow(1px 3px 2px #000a)}
-.pawn::after{background:radial-gradient(ellipse at 50% 50%,#000d 0,#000a 42%,#0000 74%)}
-.pawn.fz svg{filter:none}
-.pawn[data-sh="2"] svg{filter:drop-shadow(0 0 5px #5dd4ff) drop-shadow(0 0 2px #fff)}
-.pawn[data-sh="1"] svg{filter:drop-shadow(0 0 3px #5dd4ff88)}
 @media(prefers-reduced-motion:reduce){#bw[data-mp=cosmic] #board::after,#board .t.warp::before{animation:none}}
 
 /* ===== v12: skin Space & Lava ===== */
@@ -834,9 +817,9 @@ body.gm.cm .lamp{background:radial-gradient(ellipse 80% 60% at 50% 35%,#7c4dff33
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <radialGradient id="fg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff2a8"/><stop offset="1" stop-color="#f0a020"/></radialGradient>
-<radialGradient id="sh" cx=".33" cy=".26" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".22" stop-color="#fff" stop-opacity=".25"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".72" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".68"/></radialGradient><linearGradient id="cy" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset=".3" stop-color="#fff" stop-opacity=".3"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".72"/></linearGradient><radialGradient id="fr" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffb39a"/><stop offset="1" stop-color="#e03a2e"/></radialGradient><radialGradient id="fk" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f1f9b0"/><stop offset="1" stop-color="#a6cf42"/></radialGradient><linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bccaf5"/></linearGradient>
+<radialGradient id="sh" cx=".35" cy=".28" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient><linearGradient id="cy" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset=".3" stop-color="#fff" stop-opacity=".3"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".72"/></linearGradient><radialGradient id="fr" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffb39a"/><stop offset="1" stop-color="#e03a2e"/></radialGradient><radialGradient id="fk" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f1f9b0"/><stop offset="1" stop-color="#a6cf42"/></radialGradient><linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bccaf5"/></linearGradient>
 <linearGradient id="sd" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".1"/><stop offset=".5" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></linearGradient>
-<g id="bs"><ellipse cx="24" cy="61.500" rx="22" ry="4" fill="#000" opacity=".4"/><path d="M4 54v4.500c0 3.200 9.500 5.500 20 5.500s20-2.300 20-5.500V54z" fill="currentColor"/><path d="M4 54v4.500c0 3.200 9.500 5.500 20 5.500s20-2.300 20-5.500V54z" fill="url(#cy)"/><path d="M6 57c3 2.600 9 4 18 4" stroke="#fff" stroke-opacity=".4" fill="none" stroke-width="1.200" stroke-linecap="round"/><ellipse cx="24" cy="54" rx="20" ry="6" fill="currentColor"/><ellipse cx="24" cy="54" rx="20" ry="6" fill="url(#sh)"/><ellipse cx="24" cy="53.500" rx="14.500" ry="3.800" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.200"/><ellipse cx="24" cy="54" rx="16.500" ry="4.600" fill="#000" opacity=".26"/></g>
+<g id="bs"><ellipse cx="24" cy="61.500" rx="22" ry="4" fill="#000" opacity=".4"/><path d="M4 54v4.500c0 3.200 9.500 5.500 20 5.500s20-2.300 20-5.500V54z" fill="currentColor"/><path d="M4 54v4.500c0 3.200 9.500 5.500 20 5.500s20-2.300 20-5.500V54z" fill="url(#sd)"/><ellipse cx="24" cy="54" rx="20" ry="6" fill="currentColor"/><ellipse cx="24" cy="54" rx="20" ry="6" fill="url(#sh)"/><ellipse cx="24" cy="53.500" rx="14.500" ry="3.800" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.200"/></g>
 </defs>
 <symbol id="up" viewBox="0 0 24 24"><path d="M12 3l9 10h-5.5v8h-7v-8H3z" fill="currentColor"/></symbol>
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 21L3 11h5.5V3h7v8H21z" fill="currentColor"/></symbol>
@@ -913,7 +896,7 @@ body.gm.cm .lamp{background:radial-gradient(ellipse 80% 60% at 50% 35%,#7c4dff33
 </section>
 
 <section id="game" hidden>
-  <div id="bw"><div id="board"><div id="pl"></div></div><div id="emo" hidden></div><i class="wl" aria-hidden="true"></i></div>
+  <div id="bw"><div id="board"><div id="pl"></div></div><div id="emo" hidden></div></div>
   <div id="side">
     <div id="plist"></div>
     <div class="gl" id="dz">
@@ -1062,59 +1045,40 @@ crash:()=>{beep(95,.32,'sawtooth',.12,40);beep(240,.2,'square',.06);nz(.3,.26,65
 win:()=>{[523,659,784,1047,1319].forEach((f,i)=>setTimeout(()=>{beep(f,.28,'triangle',.1);beep(f*2,.2,'sine',.03)},i*115));setTimeout(()=>nz(.5,.06,6000,1,'highpass'),400)}};
 
 /* ===== v7: suasana ruangan ramai (kecil, mengikuti slider efek) ===== */
-const crw={on:0,v:[]};
+const crw={on:0};
 const FMT=[[800,1150,2900],[530,1840,2480],[270,2290,3010],[570,840,2410],[300,870,2240],[660,1720,2410]];
-function crHiss(t,du,v){try{const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb;s.playbackRate.value=.9+Math.random()*.4;f.type='highpass';f.frequency.value=3200+Math.random()*1800;
-  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+du);s.connect(f);f.connect(g);g.connect(crw.bus);s.start(t,Math.random()*.5);s.stop(t+du+.03)}catch(e){}}
+/* babble dibuat SEKALI (sekitar 8 detik, delapan "pembicara" suku kata + desis konsonan), lalu diputar berulang */
+function crBabble(){
+  const sr=16000,N=sr*8,buf=ac.createBuffer(1,N,sr),out=buf.getChannelData(0),TP=Math.PI*2;
+  for(let k=0;k<6;k++){
+    const fem=k%3===1,sc=fem?1.17:(k%4===3?.93:1),f0=fem?185+Math.random()*70:95+Math.random()*45;
+    const seg=[];let t=Math.random()*1.5;
+    while(t<7.9){const nsy=2+Math.floor(Math.random()*6);
+      for(let i=0;i<nsy&&t<7.9;i++){const du=.1+Math.random()*.14;seg.push({a:t,b:t+du,v:FMT[Math.floor(Math.random()*FMT.length)],p:f0*(.9+Math.random()*.2),h:Math.random()<.4,g:.8+Math.random()*.6});t+=du+.015+Math.random()*.05}
+      t+=.3+Math.random()*2.2}
+    const q=[1/9,1/11,1/13].map(x=>x),st=[[0,0],[0,0],[0,0]];let ph=0,si=0,vib=Math.random()*6,hz=0;
+    for(let i=0;i<N;i++){const tt=i/sr;while(si<seg.length&&seg[si].b<tt)si++;
+      const s=seg[si];if(!s||tt<s.a)continue;
+      const u=(tt-s.a)/(s.b-s.a),env=Math.min(1,u*14)*(u>.7?Math.max(.15,1-(u-.7)*2.8):1)*s.g;
+      ph+=(s.p*(1+.014*Math.sin(vib+tt*27)))/sr;ph-=Math.floor(ph);
+      const src=(ph*2-1);let y=0;
+      for(let j=0;j<3;j++){const fr=2*Math.sin(Math.PI*Math.min(.16,s.v[j]*sc/sr)),qq=[.11,.09,.08][j],S=st[j];
+        S[1]+=fr*S[0];const hp=src-S[1]-qq*S[0];S[0]+=fr*hp;y+=S[0]*[1,.5,.25][j]*.09}
+      out[i]+=y*env*.5;
+      if(s.h&&tt-s.a<.05){out[i]+=(Math.random()*2-1)*.012*(1-(tt-s.a)/.05)}}}
+  /* dengung ruangan */
+  let l=0;for(let i=0;i<N;i++){l=l*.97+(Math.random()*2-1)*.03;out[i]+=l*.18}
+  let pk=0;for(let i=0;i<N;i++)pk=Math.max(pk,Math.abs(out[i]));const g=pk>0?.7/pk:1;
+  const F=Math.floor(sr*.06);for(let i=0;i<N;i++){out[i]*=g;if(i<F)out[i]*=i/F;else if(i>N-F)out[i]*=(N-i)/F}
+  return buf}
 function crowd(){if(crw.on||!ac)return;crw.on=1;
   crw.g=ac.createGain();crw.g.gain.value=0;
-  /* ruangan: gema pendek biar terdengar seperti aula ramai */
-  const rl=Math.floor(ac.sampleRate*1.3),ib=ac.createBuffer(2,rl,ac.sampleRate);
-  for(let c=0;c<2;c++){const d=ib.getChannelData(c);for(let i=0;i<rl;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/rl,2.7)}
-  const cv=ac.createConvolver();cv.buffer=ib;const wet=ac.createGain(),dry=ac.createGain();wet.gain.value=.5;dry.gain.value=.75;
-  crw.bus=ac.createGain();crw.bus.gain.value=.85;crw.bus.connect(dry);crw.bus.connect(cv);cv.connect(wet);dry.connect(crw.g);wet.connect(crw.g);
-  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4600;lp.Q.value=.5;crw.g.connect(lp);lp.connect(mg);
-  /* gelombang ramai: volume naik turun pelan seperti keramaian sungguhan */
-  const sw=ac.createOscillator(),swg=ac.createGain();sw.frequency.value=.09;swg.gain.value=.22;sw.connect(swg);swg.connect(crw.bus.gain);sw.start();
-  /* dengung dasar ruangan (suara jauh) */
-  const n=ac.sampleRate*3,bf=ac.createBuffer(1,n,ac.sampleRate),dd=bf.getChannelData(0);let l=0;
-  for(let i=0;i<n;i++){l=l*.95+(Math.random()*2-1)*.05;dd[i]=l*5}
-  const src=ac.createBufferSource();src.buffer=bf;src.loop=true;
-  [[320,.8,.13,.5],[700,1.2,.19,.45],[1300,1.6,.27,.3]].forEach(([f,q,r,v])=>{const bp=ac.createBiquadFilter(),gg=ac.createGain(),o=ac.createOscillator(),og=ac.createGain();
-    bp.type='bandpass';bp.frequency.value=f;bp.Q.value=q;gg.gain.value=v*.22;o.frequency.value=r;og.gain.value=v*.1;o.connect(og);og.connect(gg.gain);o.start();src.connect(bp);bp.connect(gg);gg.connect(crw.bus)});
-  src.start();
-  /* 10 "pembicara": gelombang suara (pita glotis) lewat 3 formant vokal, diatur seperti suku kata */
-  for(let k=0;k<10;k++){
-    const fem=k%3===1,pitch=fem?185+Math.random()*70:95+Math.random()*45,sc=fem?1.17:(k%4===3?.93:1);
-    const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=pitch;
-    const vb=ac.createOscillator(),vg=ac.createGain();vb.frequency.value=4.3+Math.random()*1.6;vg.gain.value=pitch*.014;vb.connect(vg);vg.connect(o.frequency);vb.start();
-    const eg=ac.createGain();eg.gain.value=0;
-    const fs=[0,1,2].map(j=>{const f=ac.createBiquadFilter(),gj=ac.createGain();f.type='bandpass';f.Q.value=[9,11,13][j];f.frequency.value=FMT[0][j]*sc;gj.gain.value=[1,.5,.25][j];o.connect(f);f.connect(gj);gj.connect(eg);return f});
-    let out=eg;if(ac.createStereoPanner){const pn=ac.createStereoPanner();pn.pan.value=(Math.random()*2-1)*.85;eg.connect(pn);out=pn}
-    out.connect(crw.bus);o.start();
-    crw.v.push({o,eg,fs,pitch,sc,next:ac.currentTime+Math.random()*2.5})}
-  crw.t=setInterval(crowdTick,140);crowdVol()}
+  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3800;crw.g.connect(lp);lp.connect(mg);
+  setTimeout(()=>{try{const b=crBabble();
+    [[1,0],[.87,3.1]].forEach(([r,off],i)=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;s.playbackRate.value=r;g.gain.value=i?.7:1;s.connect(g);g.connect(crw.g);s.start(0,off)});
+    crowdVol()}catch(e){}},60)}
 function crowdVol(){if(!crw.g)return;const on=document.body.classList.contains('gm')&&vc>.001;
-  crw.g.gain.setTargetAtTime(on?.34*vc:0,ac.currentTime,.8)}
-function crSpeak(v,laugh){const A=laugh?.05:.034,t0=Math.max(ac.currentTime+.02,v.next),nsy=laugh?4+Math.floor(Math.random()*3):2+Math.floor(Math.random()*6),base=v.pitch*(.92+Math.random()*.16);let t=t0;
-  for(let i=0;i<nsy;i++){
-    const du=laugh?.085+Math.random()*.03:.1+Math.random()*.14,vow=laugh?FMT[0]:FMT[Math.floor(Math.random()*FMT.length)],pk=A*(.8+Math.random()*.7);
-    v.fs.forEach((f,j)=>f.frequency.setTargetAtTime(vow[j]*v.sc*(.96+Math.random()*.08),t,.022));
-    v.o.frequency.setTargetAtTime(base*(1+(Math.random()-.5)*.3-i*.01+(laugh?.12:0)),t,.035);
-    v.eg.gain.setTargetAtTime(pk,t,.018);v.eg.gain.setTargetAtTime(pk*.12,t+du*.7,.025);
-    if(!laugh&&Math.random()<.45)crHiss(t-.025,.05+Math.random()*.05,.02+Math.random()*.025);
-    t+=du+.012+Math.random()*.05}
-  v.eg.gain.setTargetAtTime(0,t,.05);v.next=t+.25+Math.random()*(laugh?1.6:2.4)}
-function crowdTick(){if(!crw.g||ac.state!=='running')return;crowdVol();
-  if(!document.body.classList.contains('gm')||vc<.001)return;
-  const now=ac.currentTime;
-  crw.v.forEach(v=>{if(now+.35>=v.next)crSpeak(v,Math.random()<.035)});
-  const r=Math.random();
-  if(r<.045){/* dentingan gelas */
-    const t=now,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=2400+Math.random()*1800;
-    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.05*vc,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.4);
-    o.connect(g);g.connect(crw.bus);o.start(t);o.stop(t+.45)}
-  else if(r<.06){/* kursi bergeser */crHiss(now,.18,.05)}}
+  crw.g.gain.setTargetAtTime(on?.3*vc:0,ac.currentTime,.8)}
 new MutationObserver(crowdVol).observe(document.body,{attributes:true,attributeFilter:['class']});
 const sf=(k,a=0)=>{SF[k]&&SF[k](a)};
 /* musik lofi orisinal: lobby (72 bpm) & in-game (80 bpm) */
