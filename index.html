@@ -1998,6 +1998,15 @@ body.bm #board .t:not(.sp){background:linear-gradient(#3b2d4d,#1a1225);color:#b9
 #sl .sk p{color:#eef}#sl :nth-child(6n+1):is(.sk,.pk,.dk){--c:350}#sl :nth-child(6n+2):is(.sk,.pk,.dk){--c:205}#sl :nth-child(6n+3):is(.sk,.pk,.dk){--c:28}#sl :nth-child(6n+4):is(.sk,.pk,.dk){--c:145}#sl :nth-child(6n+5):is(.sk,.pk,.dk){--c:300}
 #bmb.mc{display:flex;flex-direction:row;align-items:center;gap:14px;width:100%;margin-top:12px;background:linear-gradient(135deg,#7a0f2e,#25041a);border-color:#ff4d6d}
 #bmb .bf{width:26%;flex:none;filter:drop-shadow(0 0 8px #ff1744)}
+#fin{position:fixed;inset:0;z-index:999;overflow:hidden;background:#12020ae6;animation:ffl .8s steps(2) 4}
+#fin .fb{position:absolute;top:0;width:14%;height:65%;fill:#fff7b0;filter:drop-shadow(0 0 10px #6fd3ff);opacity:0;animation:fbo .8s ease-out 2}
+#fin .fs{position:absolute;bottom:-12%;width:42vmin;height:42vmin;border-radius:50%;background:radial-gradient(#b8a8b099,#0000 68%);opacity:0;animation:fsm 2.4s ease-out infinite}
+#fin .fh,#fin .fv{position:absolute;top:42%;width:32vmin}#fin .fh{left:6%;animation:fcl .9s ease-in-out infinite alternate}#fin .fv{right:6%;animation:fcr .9s ease-in-out infinite alternate}
+#fin .fh svg,#fin .fv svg{width:100%;height:auto}
+#fin b{position:absolute;top:18%;width:100%;text-align:center;color:#ffd23f;font-size:7vmin;text-shadow:0 3px 0 #7a0000}
+@keyframes ffl{50%{background:#5a1a30e6}}@keyframes fbo{10%,30%{opacity:1}20%,45%{opacity:0}}
+@keyframes fsm{30%{opacity:.8}100%{transform:translateY(-55vh) scale(1.8);opacity:0}}
+@keyframes fcl{to{transform:translateX(18vw) rotate(12deg)}}@keyframes fcr{to{transform:translateX(-18vw) rotate(-10deg) scale(1.15)}}
 .pawn.rock svg{filter:grayscale(1) brightness(.8) contrast(1.3)!important}
 #use{order:0;width:100%;display:flex;justify-content:center}#use:empty{display:none}
 #use button{width:100%;padding:9px;border-radius:14px;background:linear-gradient(#ff7a1a,#b3160a);color:#fff;font-weight:800;box-shadow:0 4px 0 #4d0700}#use button:disabled{filter:grayscale(.8);opacity:.55}
@@ -2035,7 +2044,7 @@ let BM=false,B=null;const END=36,sp=[];
 for(let k=0;k<3;k++){const l=k,r=5-k,t=k,b=6-k;for(let x=l;x<=r;x++)sp.push([x,t]);for(let y=t+1;y<=b;y++)sp.push([r,y]);for(let x=r-1;x>=l;x--)sp.push([x,b]);for(let y=b-1;y>t;y--)sp.push([l,y])}
 const CH=[[38,[50,53,57,62]],[38,[50,53,57,62]],[34,[50,53,58,62]],[33,[49,52,57,61]],[38,[50,53,57,62]],[39,[51,55,58,63]],[37,[49,52,55,58]],[33,[49,52,55,57]]];
 const BOSSBGM={bpm:112,sw:0,dr:1.15,ch:CH,me:CH.map(([r,v],i)=>[0,3,6,8,11,14].map((x,j)=>[x,i%4===3?v[j%4]+12:(j%3?v[0]:v[2])+(i>3?12:0),2]))};
-const DL=drawList,e0=i=>$('#plist').children[i];drawList=()=>{DL();players.forEach((p,i)=>{p.el.classList.toggle('iced',iced(p)&&!sec(p.rock));p.el.classList.toggle('rock',sec(p.rock)>0);if(sec(p.rock))e0(i)?.insertAdjacentHTML('afterbegin',`<em class="st">BATU ${mmss(sec(p.rock))}</em>`);if(sec(p.ice)&&e0(i))e0(i).insertAdjacentHTML('afterbegin',`<em class="st">BEKU ${sec(p.ice)}s</em>`);if(p.dead)e0(i)?.style.setProperty('opacity','.35');const e=$('#plist').children[i];if(p.stun&&e){e.querySelector('.st')?.remove();e.insertAdjacentHTML('afterbegin',`<em class="st">BEKU ${p.stun}</em>`)}})};
+const DL=drawList,e0=i=>$('#plist').children[i];drawList=()=>{DL();players.forEach((p,i)=>{p.el.classList.toggle('iced',iced(p)&&!sec(p.rock));p.el.classList.toggle('rock',sec(p.rock)>0);if(sec(p.rock))e0(i)?.insertAdjacentHTML('afterbegin',`<em class="st">BATU ${mmss(sec(p.rock))}</em>`);if(sec(p.ice)&&e0(i))e0(i).insertAdjacentHTML('afterbegin',`<em class="st">BEKU ${sec(p.ice)}s</em>`);if(!i&&invis())e0(i)?.insertAdjacentHTML('afterbegin',`<em class="st">BLIND ${mmss(sec(p.inv))}</em>`);if(p.dead)e0(i)?.style.setProperty('opacity','.35');const e=$('#plist').children[i];if(p.stun&&e){e.querySelector('.st')?.remove();e.insertAdjacentHTML('afterbegin',`<em class="st">BEKU ${p.stun}</em>`)}})};
 const O={pos,drawTiles,startGame,loop,step,resolve,bump,sendStart,warpDest,doSwap};
 TI.dim=['wrp',28];TI.blind=['shd',90];Object.assign(TI,{ice:['pause',195],inv:['swap',265],kil:['skull',0]});Object.assign(TI,{amb:['skull',330],thf:['swap',290],shd:['pause',180],chs:['coin',44]});
 const GC=['#ff3d6e','#2ee6a6','#3db8ff','#ffc51f','#b56cff'],HP=[100,82,64,46,28,10],LB={blind:'BLIND',ice:'BEKU',inv:'GAIB',kil:'MAUT',amb:'SERGAP',thf:'PENCURI',shd:'PERISAI',chs:'PETI'};
@@ -2050,7 +2059,7 @@ drawTiles=()=>{O.drawTiles();
 const sec=t=>Math.max(0,Math.ceil(((t||0)-Date.now())/1000)),iced=g=>g.stun>0||sec(g.ice)>0||sec(g.rock)>0,invis=()=>sec(players[0]?.inv)>0,onBlind=()=>players[0]?.dim===undefined&&SPECIAL[players[0]?.pos]?.[0]==='blind',hid=()=>invis()||onBlind(),mmss=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
 function useUI(){let u=$('#use');if(!u){$('#plist').insertAdjacentHTML('afterend','<div id="use"></div>');u=$('#use');u.onclick=e=>{if(e.target.closest('button'))useBlind()}}
  players.forEach((g,i)=>{if(!i||!g.el)return;g.el.onclick=B?()=>useStone(i):null;g.el.classList.toggle('tap',!!(B&&B.turn&&B.n>0&&!g.dead&&!sec(g.rock)))});
- const h=B?`<button ${B.turn&&B.n>0&&!invis()?'':'disabled'}>🙈 ${invis()?'Blind aktif '+mmss(sec(players[0].inv)):'Blind 3 menit (1 stone)'}</button>`:'';if(u._h!==h)u.innerHTML=u._h=h}
+ const h=B?`<button ${B.turn&&B.n>0&&!invis()?'':'disabled'}>🙈 ${invis()?'Blind aktif':'Blind 3 menit (1 stone)'}</button>`:'';if(u._h!==h)u.innerHTML=u._h=h}
 function freeK(){return tiles.map((_,k)=>k).filter(k=>k>1&&k<END-1&&k!==B.thfAt&&!SPECIAL[k]&&!B.st.has(k)&&!players.some(p=>p.pos===k))}
 function spend(){const f=freeK();if(!f.length){say('Tidak ada kotak kosong untuk stone');return false}const k=f[rnd(f.length)];B.n--;B.st.add(k);B.col[k]=GC[B.n];return true}
 function after(){sync();drawTiles();players.forEach(place2);players[0].el.classList.toggle('ghost',hid());hud();drawList()}
@@ -2058,8 +2067,8 @@ function useBlind(){if(!B?.turn||B.n<1||invis()||!spend())return;players[0].inv=
 function shuffleBlind(){const old=Object.keys(SPECIAL).filter(k=>SPECIAL[k][0]==='blind'),f=freeK();if(!old.length||!f.length)return;old.forEach(k=>delete SPECIAL[k]);
  for(let n=0;n<2&&f.length;n++)SPECIAL[f.splice(rnd(f.length),1)[0]]=['blind'];B.bl=-1;drawTiles();players.forEach(place2);players[0].el.classList.toggle('ghost',hid())}
 function useStone(i){const g=players[i];if(!B?.turn||B.n<1||!g||g.dead||sec(g.rock)||!spend())return;
- g.pos=0;g.rock=Date.now()+300000;say(`${g.name} membatu di START selama 5 menit!`);sf('crash');after()}
-const hud=()=>{useUI();return $('#stc').textContent=B?`💎 Stone ${B.n}/5${B.on?' ✨ Mantra':''}${players[0]?.sh?' 🛡️':''}${invis()?' 👻 '+sec(players[0].inv)+'s':''}${onBlind()?' 🙈':''}`:''};
+ g.dim=undefined;g.el.hidden=false;g.pos=0;g.rock=Date.now()+300000;say(`${g.name} membatu di START selama 5 menit!`);sf('crash');after()}
+const hud=()=>{useUI();return $('#stc').textContent=B?` Stone ${B.n}/5${B.on?' ✨ Mantra':''}${players[0]?.sh?' 🛡️':''}`:''};
 function sync(){if(!B)return;const has=SPECIAL[B.thfAt]?.[0]==='thf';
  if((B.n>=4)!==has){if(has)delete SPECIAL[B.thfAt];else SPECIAL[B.thfAt]=['thf'];drawTiles();players.forEach(place2)}
  if((B.n>=5)===!!B.on)return;B.on=B.n>=5;
@@ -2085,7 +2094,7 @@ startGame=S=>{dimOff();coinDone=false;const bm=BM&&!S&&!modMode;B=null;document.
 function makeDim(seed){const a=['ret','ret',coinDone?'':'coin','+2','+1','-1','-2','','','',B&&!B.got?'stone':''],R=rng(seed);
  for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return['',...a]}
 function showDim(p){const bd=$('#board');bd.classList.add('dimb');bd.querySelectorAll('.dt').forEach(e=>e.remove());
- p.map.forEach((v,i)=>{const r=Math.floor(i/3),c=r%2?2-i%3:i%3,k=v==='ret'&&!(B&&!B.got)?['wrp',262,'PULANG']:v==='coin'?['coin',44,'100']:v==='stone'?['',190,'STONE']:/^\+/.test(v)?['up',145,v]:/^-/.test(v)?['down',352,v]:i?null:['flag',215,'MASUK'];
+ p.map.forEach((v,i)=>{const r=Math.floor(i/3),c=r%2?2-i%3:i%3,k=v==='ret'&&!(B&&!B.got&&!p.bot)?['wrp',262,'PULANG']:v==='coin'?['coin',44,'100']:v==='stone'?['',190,'STONE']:/^\+/.test(v)?['up',145,v]:/^-/.test(v)?['down',352,v]:i?null:['flag',215,'MASUK'];
   const d=document.createElement('div');d.className='t dt'+(k?' sp':'');if(k)d.style.setProperty('--h',k[1]);
   d.innerHTML=`<small>${i+1}</small>`+(k?(k[0]?`<span class="bd">${ic(k[0])}</span>`:'')+`<em>${k[2]}</em>`:'')+(v==='stone'?gem(GC[4]):'');
   d.style.gridColumn=c+1;d.style.gridRow=4-r;bd.insertBefore(d,$('#pl'))});
@@ -2094,9 +2103,9 @@ async function dimMove(p,n,id){showDim(p);await sleep(500);
  for(let i=0;i<n&&id===runId;i++){p.dim=(p.dim+1)%12;showDim(p);p.el.classList.remove('hop');void p.el.offsetWidth;p.el.classList.add('hop');sf('hop',i);await sleep(280)}
  for(let k=0;k<3&&id===runId;k++){const v=p.map[p.dim];if(!/^[+-]/.test(v))break;await sleep(500);p.dim=(p.dim+ +v+12)%12;showDim(p)}
  if(id!==runId)return;const v=p.map[p.dim];
- if(v==='coin'){p.map[p.dim]='';if(!p.bot)coinDone=true;showDim(p);say('JACKPOT 100 koin!');sf('win');if(!p.bot&&!online){coins+=100;save();coinUI()}}
- if(v==='stone'&&B){p.map[p.dim]='';B.n++;B.got=true;for(const k in SPECIAL)if(SPECIAL[k][0]==='dim')delete SPECIAL[k];drawTiles();showDim(p);hud();say('Stone tersembunyi ditemukan!');await taunt(Math.min(B.n,5))}
- if(v==='ret'&&(!B||B.got)){p.dim=undefined;p.el.hidden=false;say(`${p.name} kembali ke dunia utama`);warpSnd()}
+ if(v==='coin'&&!(B&&p.bot)){p.map[p.dim]='';if(!p.bot)coinDone=true;showDim(p);say('JACKPOT 100 koin!');sf('win');if(!p.bot&&!online){coins+=100;save();coinUI()}}
+ if(v==='stone'&&B&&!p.bot){p.map[p.dim]='';B.n++;B.got=true;for(const k in SPECIAL)if(SPECIAL[k][0]==='dim')delete SPECIAL[k];drawTiles();showDim(p);hud();say('Stone tersembunyi ditemukan!');await taunt(Math.min(B.n,5))}
+ if(v==='ret'&&(!B||B.got||p.bot)){p.dim=undefined;p.el.hidden=false;say(`${p.name} kembali ke dunia utama`);warpSnd()}
  await sleep(1100);dimOff()}
 async function enter(p,id){const s=await dec('ds',()=>rnd(1e9));if(id!==runId)return;
  if(!B||B.got){delete SPECIAL[p.pos];drawTiles()}
@@ -2125,7 +2134,7 @@ const guards=()=>players.slice(1).filter(g=>!g.dead);
 async function bmEvent(p,id){let again=false;const t=SPECIAL[p.pos]?.[0];if(p.bot||p.dim!==undefined)return again;
  if(t==='kil'){const k=await bmSpin(p,id,KW,'☠️ Roda Maut');if(!k)return again;
   B.kused=true;delete SPECIAL[p.pos];drawTiles();
-  if(k==='zonk'){const a=guards();if(a.length){const g=a[rnd(a.length)];g.dead=true;g.el.hidden=true;say(`${g.name} TERBUNUH!`);sf('crash')}}
+  if(k==='zonk'){const a=guards();if(a.length){const g=a[rnd(a.length)];g.dead=true;g.dim=undefined;g.el.hidden=true;say(`${g.name} TERBUNUH!`);sf('crash')}}
   if(k==='frzo'){guards().forEach(g=>g.ice=Date.now()+60000);say('Semua penjaga beku 1 menit!')}
   if(k==='start'){for(const g of guards())await sendStart(g);say('Penjaga kembali ke START!')}
   if(k==='plus'){await step(p,1,Math.min(6,END-p.pos),id);again=(await resolve(p,id)).again;if(id===runId&&['roul','kil'].includes(SPECIAL[p.pos]?.[0]))again=(await bmEvent(p,id))||again}}
@@ -2140,7 +2149,7 @@ async function bmEvent(p,id){let again=false;const t=SPECIAL[p.pos]?.[0];if(p.bo
  else if(t==='shd'){p.sh=1;say('Dapat PERISAI!')}
  else if(t==='chs'){delete SPECIAL[p.pos];if(canEarn(p)){coins+=10;save();coinUI();say('Peti harta: +10 koin!')}drawTiles()}
  else if(t==='amb'||t==='thf'){if(p.sh){p.sh=0;say('PERISAI menahan jebakan!')}
-  else if(t==='amb'){say('SERGAPAN! Penjaga maju 4 langkah mendekatimu');for(const g of guards())if(!iced(g)&&!hid())await step(g,g.pos<p.pos?1:-1,Math.min(4,Math.abs(p.pos-g.pos)),id)}
+  else if(t==='amb'){say('SERGAPAN! Penjaga maju 4 langkah mendekatimu');for(const g of guards())if(g.dim===undefined&&!iced(g)&&!hid())await step(g,g.pos<p.pos?1:-1,Math.min(4,Math.abs(p.pos-g.pos)),id)}
   else if(B.n>B.used){const free=tiles.map((_,i)=>i).filter(i=>i>1&&i<END-1&&i!==B.thfAt&&!SPECIAL[i]&&!B.st.has(i)&&i!==p.pos);if(free.length){const i=free[rnd(free.length)];B.n--;B.st.add(i);B.col[i]=GC[B.n];drawTiles();say('Pencuri! 1 stone jatuh kembali ke papan')}}}
  else return again;
  hud();drawList();sf('tick',3);await sleep(1000);return again}
@@ -2154,6 +2163,12 @@ async function taunt(m){$('#bx')?.remove();const w=TAUNT.win;$('#bw').insertAdja
  m==='win'?[300,240,190,150].forEach((f,i)=>setTimeout(()=>beep(f,.2,'sawtooth',.07),i*180)):(beep(150-m*15,.7,'sawtooth',.09,60),nz(.5,.1,300,1,'lowpass'));
  await sleep(2200);$('#bx')?.remove()}
 function bmRoul(){if(roul>=0&&SPECIAL[roul]?.[0]==='roul')delete SPECIAL[roul];roul=-1;if(ru>=RMAX)return;const f=[...Array(END-4).keys()].map(i=>i+3).filter(i=>i!==B.thfAt&&!SPECIAL[i]&&!B.st.has(i)&&!players.some(p=>p.pos===i));if(f.length){roul=f[rnd(f.length)];SPECIAL[roul]=['roul']}}
+async function finale(p){$('#fin')?.remove();
+ const bolt=(x,d)=>`<svg class="fb" style="left:${x}%;animation-delay:${d}s" viewBox="0 0 40 200"><path d="M24 0L6 92h13L8 200l29-124H22L36 0z"/></svg>`;
+ const puff=Array.from({length:7},(_,i)=>`<i class="fs" style="left:${i*16-8}%;animation-delay:${i%4*.3}s"></i>`).join('');
+ document.body.insertAdjacentHTML('beforeend',`<div id="fin">${bolt(12,.2)}${bolt(70,.9)}${bolt(42,1.7)}${bolt(82,2.5)}${puff}<div class="fh" style="color:${p.color}">${p.el.querySelector('svg')?.outerHTML||''}</div><div class="fv">${bossFace(5)}</div><b>PERTARUNGAN TERAKHIR!</b></div>`);
+ const el=$('#fin');for(const t of[200,900,1700,2500])setTimeout(()=>{if(el.isConnected){nz(.5,.14,200,1,'lowpass');beep(70,.4,'sawtooth',.1)}},t);
+ await sleep(3600);el.remove()}
 async function bmLoop(id){
  const h=players[0];players.slice(1).forEach((g,i)=>{g.k=13+i;g.el.innerHTML=ic('p'+g.k);g.el.classList.add('guard')});drawList();
  for(const k in SPECIAL)delete SPECIAL[k];roul=-1;
@@ -2162,12 +2177,12 @@ async function bmLoop(id){
  [['blind'],['blind'],['minus',n3()],['minus',n3()],['minus',n3()],['minus',n3()],['reset'],['swap'],['skip'],['skip'],['warp'],['warp'],['plus',n3()],['again'],['dim'],['amb'],['amb'],['shd'],['chs'],['chs']].forEach(s=>SPECIAL[f.pop()]=s);
  for(let i=0;i<4;i++){const x=f.pop();B.st.add(x);B.col[x]=GC[i]}
  ru=0;bmRoul();drawTiles();players.forEach(place2);hud();
- const hit=async()=>{for(const g of guards())if(!hid()&&h.dim===undefined&&h.pos>0&&g.pos===h.pos&&!iced(g)){if(h.sh){h.sh=0;say('PERISAI menahan! Penjaga terlempar ke START');await sendStart(g);hud();drawList();continue}say(`${g.name} menangkapmu! Kembali ke START`);sf('crash');await taunt('win');await sendStart(h);await sendStart(g)}};
- const tm=setInterval(()=>{if(id!==runId||over||!B){clearInterval(tm);return}h.el.classList.toggle('ghost',hid());hud();if(players.some(g=>Math.max(g.ice||0,g.rock||0)>Date.now()-1500))drawList()},1000);
+ const hit=async()=>{for(const g of guards())if(!hid()&&h.dim===undefined&&h.pos>0&&g.pos===h.pos&&g.dim===undefined&&!iced(g)){if(h.sh){h.sh=0;say('PERISAI menahan! Penjaga terlempar ke START');await sendStart(g);hud();drawList();continue}say(`${g.name} menangkapmu! Kembali ke START`);sf('crash');await taunt('win');await sendStart(h);await sendStart(g)}};
+ const tm=setInterval(()=>{if(id!==runId||over||!B){clearInterval(tm);return}h.el.classList.toggle('ghost',hid());hud();if(players.some(g=>Math.max(g.ice||0,g.rock||0,g.inv||0)>Date.now()-1500))drawList()},1000);
  while(!over&&id===runId){const p=players[cur];drawList();
   if(p.dead){cur=(cur+1)%players.length;continue}
-  if(sec(p.rock)){say(`${p.name} membatu (${mmss(sec(p.rock))})`);await sleep(900)}
-  else if(sec(p.ice)){say(`${p.name} membeku (${sec(p.ice)}s)`);await sleep(900)}
+  if(sec(p.rock)){say(`${p.name} membatu`);await sleep(900)}
+  else if(sec(p.ice)){say(`${p.name} membeku`);await sleep(900)}
   else if(p.stun){p.stun--;drawList();say(`${p.name} beku, giliran dilewati`);await sleep(900)}
   else if(p.skip){p.skip=false;say(`${p.name} melewati giliran`);await sleep(900)}
   else for(let r=1,x=0;r>0;r--){
@@ -2183,7 +2198,7 @@ async function bmLoop(id){
    if(p.pos>=END){
     if(p.bot){say(`${p.name} respawn di START`);await sendStart(p)}
     else{$('#bw').classList.add('shake');say('PERTEMPURAN DIMULAI!');sf('crash');await sleep(1500);$('#bw').classList.remove('shake');if(id!==runId)return;
-     if(B.n>=5){$('#boss').classList.add('die');say('MORVATHRAX HANCUR!');await sleep(2600);if(id===runId){p.pos=LAST;const c=[13,14].filter(k=>!op.includes(k)),k=canEarn(p)&&c.length?c[rnd(c.length)]:0;if(k){op.push(k);save()}win(p);
+     if(B.n>=5){await finale(p);if(id!==runId)return;$('#boss').classList.add('die');say('MORVATHRAX HANCUR!');await sleep(2600);if(id===runId){p.pos=LAST;const c=[13,14].filter(k=>!op.includes(k)),k=canEarn(p)&&c.length?c[rnd(c.length)]:0;if(k){op.push(k);save()}win(p);
        if(k)setTimeout(()=>$('#cg').insertAdjacentHTML('beforeend',`<span class="cn un">${ic('p'+k)}Bidak baru: ${PW[k]}</span>`),900)}return}
      say('Stone belum 5. Morvathrax melemparmu ke START!');await taunt('win');await sendStart(p)}
     break}
@@ -2198,7 +2213,7 @@ loop=async id=>{if(B){curMap='bm';return bmLoop(id)}
 $('#go').insertAdjacentHTML('beforebegin','<button class="mc" id="bmb">'+bossFace(5)+'<span class="mt"><b>Battlemaster</b><small>Solo lawan boss Morvathrax</small></span></button>');
 $('#go').addEventListener('click',()=>BM=false,true);
 $('#bmb').onclick=()=>{if(room)leaveRoom();modMode=false;BM=true;startGame()};
-const sm=showMenu;showMenu=()=>{BM=false;B=null;dimOff();document.body.classList.remove('bm');sm()};
+const sm=showMenu;showMenu=()=>{$('#fin')?.remove();BM=false;B=null;dimOff();document.body.classList.remove('bm');sm()};
 })();
 </script>
 </body>
