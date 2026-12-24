@@ -973,7 +973,7 @@ let players=[],cur=0,over=false,runId=0,clickRes=null,muted=false,mm=false,rx=-2
 /* koin, skin, timer */
 let room=null,online=false,me=0,pendR,hw=null,reqs=[],armed=null;
 let coins=0,owned=['kayu'],skin='kayu',t0=Date.now(),tmr=0,op=[0,1],roul=-1,ru=0;
-const PWN=15,NYN=27,PRICE_DICE=15,WIN_COINS=15,WINC={casual:15,dead:20,cosmic:20,bm:200};
+const PWN=29,NYN=27,PRICE_DICE=15,WIN_COINS=15,WINC={casual:15,dead:20,cosmic:20,bm:200};
 let bmW=0,rec={casual:[],dead:[],cosmic:[]},recTab='casual',plays=0,dOwn=['putih'],dSel='putih',acct=null,newNY=false;
 function defState(){bmW=0;rec={casual:[],dead:[],cosmic:[]};cmOwn=false;coins=0;owned=['kayu'];skin='kayu';op=[0,1];wins=0;mapSel='casual';hideHow=false;plays=0;dOwn=['putih'];dSel='putih'}
 function chkNY(){if(plays>=NYN&&!owned.includes('ny27')){owned.push('ny27');if(!op.includes(12))op.push(12);return true}return false}
@@ -985,10 +985,10 @@ function loadAcct(){defState();if(!acct)return;
   chkNY()}
 const save=()=>{if(!acct)return;LS.set('da_s_'+acct.id,JSON.stringify({c:coins,o:owned,k:skin,p:op,w:wins,n:plays,bw:bmW,mp:mapSel,cm:cmOwn?1:0,h:hideHow?1:0,d:dOwn,ds:dSel,rc:rec}))};
 const SK={kayu:['Kayu Klasik',0,'Papan kayu bawaan'],salju:['Natal Salju',100,'Tepi permen, salju turun pelan'],gurun:['Gurun Musim Panas',150,'Pasir hangat, matahari terik'],wild:['Rimba Liar',200,'Loreng harimau, kunang-kunang'],emas:['Emas Kerajaan',300,'Emas mengilap, kilau berjalan'],space:['Galaksi Luar Angkasa',250,'Nebula ungu, bintang berkelip'],bm:['Battlemaster',0,'Obsidian merah dengan rune boss'],lava:['Lava Gunung Api',250,'Batu gelap, retakan magma menyala'],ny27:['Tahun Baru 2027',0,'LIMITED: papan musim dingin, salju, kembang api saat menang']};
-const DS=[['putih','Putih Klasik',0,'#ffffff','#d9dcf0','#555555','#111111'],['ruby','Merah Ruby',PRICE_DICE,'#ff7b88','#b3122a','#ffffff','#ffd9de'],['laut','Biru Samudra',PRICE_DICE,'#7cc8ff','#1456b8','#ffffff','#cfe6ff'],['zamrud','Hijau Zamrud',PRICE_DICE,'#79f2b0','#0d8a4f','#ffffff','#d3ffe6'],['galaksi','Ungu Galaksi',PRICE_DICE,'#c3a6ff','#5b2cc4','#ffe27a','#ffb52e'],['obsidian','Hitam Obsidian',PRICE_DICE,'#4c5163','#0e1016','#ffd24a','#e8a317']];
+const DS=[...[['api','Api Neraka',25,'#ffb14a','#9b1c00','#fff6c2','#ffd24a'],['es','Es Kutub',25,'#e9fbff','#5fb8e8','#0b3a66','#1c6aa8'],['sakura','Sakura',25,'#ffd6e7','#e8689b','#ffffff','#fff0f6'],['neon','Neon Siber',30,'#1d1140','#05020f','#7fffee','#00c2ff'],['emasd','Emas Sultan',40,'#fff0a8','#b8860b','#5a3a00','#2e1c00'],['darah','Rubi Kegelapan',30,'#5b0d1d','#120207','#ff8a9b','#e0123c']],['putih','Putih Klasik',0,'#ffffff','#d9dcf0','#555555','#111111'],['ruby','Merah Ruby',PRICE_DICE,'#ff7b88','#b3122a','#ffffff','#ffd9de'],['laut','Biru Samudra',PRICE_DICE,'#7cc8ff','#1456b8','#ffffff','#cfe6ff'],['zamrud','Hijau Zamrud',PRICE_DICE,'#79f2b0','#0d8a4f','#ffffff','#d3ffe6'],['galaksi','Ungu Galaksi',PRICE_DICE,'#c3a6ff','#5b2cc4','#ffe27a','#ffb52e'],['obsidian','Hitam Obsidian',PRICE_DICE,'#4c5163','#0e1016','#ffd24a','#e8a317']];
 const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 const coinUI=()=>document.querySelectorAll('.cv').forEach(e=>e.textContent=coins);
-function skinApply(){const b=$('#bw');if(skin==='kayu')b.removeAttribute('data-s');else b.dataset.s=skin;document.body.classList.toggle('ny',skin==='ny27');diceApply()}
+function skinApply(){const b=$('#bw'),k=document.body.classList.contains('bm')?'kayu':skin;document.body.dataset.ps=k;if(k==='kayu')b.removeAttribute('data-s');else b.dataset.s=k;document.body.classList.toggle('ny',k==='ny27');diceApply()}
 function diceApply(){const d=DS.find(x=>x[0]===dSel)||DS[0],e=$('#scene');if(!e)return;[['--df1',3],['--df2',4],['--dp1',5],['--dp2',6]].forEach(([k,i])=>e.style.setProperty(k,d[i]))}
 let clkA=0,clkR=0,clkHid=0;
 const clkNow=()=>clkA+(clkR?Date.now()-clkR:0);
@@ -1012,7 +1012,7 @@ function shop(){
   const bd=Object.entries(SK).map(([k,[n,pr,d]])=>{const has=owned.includes(k),on=skin===k,lim=k==='ny27',bs=k==='bm';
     const lab=on?'Dipakai':has?'Pakai':lim?`${Math.min(plays,NYN)}/${NYN}`:bs?`Boss ${Math.min(bmW,3)}/3`:pr+' koin';
     return `<div class="sk${on?' on':''}${lim?' lim':''}"><div class="pv" data-s="${k}"><i>${'<b></b>'.repeat(6)}</i></div><div><h3>${n}${lim?' <em class="lmt">LIMITED</em>':''}</h3><p>${bs&&!has?LL('Kalahkan boss Battlemaster 3 kali untuk membuka.','Beat the Battlemaster boss 3 times to unlock.'):lim&&!has?(lg==='id'?'Gratis: selesaikan 27 permainan (menang/kalah, lawan siapa saja). Termasuk bidak 2027.':'Free: finish 27 games (win or lose, vs anyone). Includes the 2027 pawn.'):d}</p></div><button data-k="${k}"${has?'':' class="buy"'}${!has&&(lim||coins<pr)?' disabled':''}>${lab}</button></div>`}).join('');
-  const pw=PW.map((n,k)=>{const has=op.includes(k),lim=k===12,bs=k>12;
+  const pw=PW.map((n,k)=>{const has=op.includes(k),lim=k===12,bs=k>12&&k<17;
     return `<div class="pk${has?' has':''}"><svg class="ic" style="color:${COLORS[k%4]}"><use href="#p${k}"/></svg>${has?'':'<svg class="ic lk"><use href="#lk"/></svg>'}<h3>${n}</h3><button data-p="${k}"${has?' disabled':' class="buy"'}${!has&&(lim||bs||coins<50)?' disabled':''}>${has?'Dimiliki':bs?'Hadiah Boss':lim?`LIMITED ${Math.min(plays,NYN)}/${NYN}`:'50 koin'}</button></div>`}).join('');
   const dd=DS.map(([k,n,pr,a,b,p1,p2])=>{const has=dOwn.includes(k),on=dSel===k;
     return `<div class="dk${on?' on':''}"><div class="dpv" style="--df1:${a};--df2:${b};--dp1:${p1};--dp2:${p2}">${'<i></i>'.repeat(5)}</div><h3>${n}</h3><button data-d="${k}"${has?'':' class="buy"'}${!has&&coins<pr?' disabled':''}>${on?'Dipakai':has?'Pakai':pr+' koin'}</button></div>`}).join('');
@@ -1024,7 +1024,7 @@ function shop(){
     if(!dOwn.includes(k)){if(coins<d[2])return;coins-=d[2];dOwn.push(k);beep(880,.15,'triangle')}
     dSel=k;save();coinUI();shop();diceApply()});
   $('#sl').querySelectorAll('.pk button').forEach(b=>b.onclick=()=>{const k=+b.dataset.p;
-    if(op.includes(k)||k>=12||coins<50)return;coins-=50;op.push(k);
+    if(op.includes(k)||(k>=12&&k<17)||coins<50)return;coins-=50;op.push(k);
     const h=cfg.slice(0,np).findIndex(c=>!c.bot);if(h>=0)cfg[h].pk=k;
     beep(880,.15,'triangle');save();coinUI();shop()});
   coinUI();
@@ -1337,7 +1337,7 @@ function win(p){
   setTimeout(()=>{
     $('#wn').innerHTML=`<span style="color:${p.color}">${p.name}</span><em>MENANG</em>`;$('#wmd').style.setProperty('--c',p.color);$('#wmd').innerHTML=`${ic('p'+p.k)}<span class="tb">${ic('trophy')}</span>`;
     $('#rk').innerHTML=[...players].sort((a,b)=>b.pos-a.pos).map((q,i)=>`<li><b class="rn">${i+1}</b><div class="av" style="--c:${q.color}">${ic('p'+q.k)}</div><span>${q.name}</span><small>petak ${q.pos+1}</small></li>`).join('');
-    $('#ov').hidden=false;confetti();payout(p);if(skin==='ny27')fireworks();
+    $('#ov').hidden=false;confetti();payout(p);if(skin==='ny27'&&!B)fireworks();
   },700);
 }
 function confetti(){
@@ -1475,7 +1475,7 @@ function avBtn(c,i){
 }
 function cyc(i){const c=cfg[i],u=used(i),o=op.filter(k=>!u.includes(k));if(o.length>1){c.pk=o[(o.indexOf(c.pk)+1)%o.length];rf()}}
 function pickPawns(){
-  const r=cfg.slice(0,np).map(c=>c.bot?-1:c.pk),pool=[...Array(PWN).keys()].filter(k=>k!==12&&!r.includes(k)).sort(()=>Math.random()-.5);
+  const r=cfg.slice(0,np).map(c=>c.bot?-1:c.pk),pool=[...Array(PWN).keys()].filter(k=>k!==12&&k!==15&&k!==16&&!r.includes(k)).sort(()=>Math.random()-.5);
   return r.map(k=>k>=0?k:pool.length?pool.pop():0);
 }
 function pickRoul(){if(roul>=0)delete SPECIAL[roul];roul=-1;if(ru>=RMAX)return;const f=[...Array(N).keys()].filter(i=>i>2&&i<LAST-7&&!SPECIAL[i]&&!players.some(p=>p.pos===i));if(!f.length)return;roul=f[pendR!==undefined?pendR%f.length:rnd(f.length)];pendR=undefined;SPECIAL[roul]=['roul']}
@@ -1503,7 +1503,7 @@ function pick(i){const c=cfg[i];if(c.bot){c.n=rname(c);c.auto=1;sf('hop',2);rf()
 function pkr(){const c=cfg[pi],u=used(pi);
   $('#pkl').innerHTML=PW.map((n,k)=>{const has=op.includes(k),tk=u.includes(k),on=c.pk===k;
     return `<div class="pk${has?' has':''}${on?' on':''}"><svg class="ic" style="color:${COLORS[pi]}"><use href="#p${k}"/></svg>${has?'':'<svg class="ic lk"><use href="#lk"/></svg>'}<h3>${n}</h3><button data-p="${k}"${has?(tk||on?' disabled':''):(k>=12||coins<50)?' class="buy" disabled':' class="buy"'}>${on?'Dipilih':tk?'Terpakai':has?'Pilih':k===12?'LIMITED':'50 koin'}</button></div>`}).join('');
-  $('#pkl').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=+b.dataset.p;if(!op.includes(k)){if(k>=12||coins<50)return;coins-=50;op.push(k);sf('coin');save();coinUI()}cfg[pi].pk=k;$('#pkm').hidden=true;rf()});coinUI()}
+  $('#pkl').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=+b.dataset.p;if(!op.includes(k)){if((k>=12&&k<17)||coins<50)return;coins-=50;op.push(k);sf('coin');save();coinUI()}cfg[pi].pk=k;$('#pkm').hidden=true;rf()});coinUI()}
 $('#pkx').onclick=()=>{$('#pkm').hidden=true};
 $('#pkm').onclick=e=>{if(e.target.id==='pkm')e.target.hidden=true};
 /* roda roulette (SVG) */
@@ -1855,12 +1855,12 @@ const HOW={
   ['trophy','Capai FINIS','Siapa pertama menyentuh petak 42 menang. Harus pas: kelebihan angka akan memantul mundur.',44],
   ['crash','Tabrak lawan','Mendarat di petak yang ada lawannya? Lawan terpental ke START.',355],
   ['shd','Perisai anti jebakan','Roulette bisa memberi PERISAI. Aktif di lemparan dadu berikutnya dan menahan satu petak buruk (mundur, lewat giliran, jurang). Petak bagus tetap jalan. Hangus setelah satu kali jalan.',175],
-  ['coin','Koin &amp; toko','Menang lawan bot dapat +15 koin (Casual) atau +20 koin (Dead-end dan Cosmic), hanya 1 pemain manusia. Belanja skin papan, bidak (50 koin), dan skin dadu (15 koin) di TOKO SKIN.',45],
+  ['coin','Koin &amp; toko','Menang lawan bot dapat +15 koin (Casual) atau +20 koin (Dead-end dan Cosmic), hanya 1 pemain manusia. Belanja skin papan, bidak (50 koin), dan skin dadu (15–25 koin) di TOKO SKIN.',45],
   ['lk','Buka peta baru','Menang lawan bot 5 kali untuk membuka peta Dead-end Walk di menu Peta.',285],
   ['wrp','Peta Cosmic-Walk','Dibuka dengan 300 koin di menu Peta. PORTAL memindahkan bidak ke petak acak (bisa maju, bisa mundur). Roulette punya slot ACAK PETA yang mengacak ulang semua petak spesial. Hanya ada di peta ini.',262],
   ['mod','Mod Creation','Buat peta sendiri, atur jebakan, isi roulette, dan sampai 8 pemain. Bisa disimpan dan dimainkan Co-op. Game mod tidak memberi koin atau record.',200],
   ['flag','Hadiah Tahun Baru 2027','Main 27 kali (menang atau kalah, lawan siapa saja) untuk membuka gratis papan Tahun Baru 2027: meja musim dingin bersalju, kembang api saat menang, plus bidak edisi terbatas.',205],
-  ['skull','Mode Battlemaster','Solo lawan boss Morvathrax dan 2 penjaga. Kumpulkan 5 stone lalu capai pusat papan. 1 stone bisa dipakai untuk Blind 3 menit, atau ketuk penjaga untuk membatukannya 5 menit. Menang 3 kali membuka skin papan Battlemaster.',350],
+  ['skull','Mode Battlemaster','Solo lawan boss Vorgath dan 2 penjaga. Kumpulkan 5 stone lalu capai pusat papan. 1 stone bisa dipakai untuk Blind 3 menit, atau ketuk penjaga untuk membatukannya 5 menit. Menang 3 kali membuka skin papan Battlemaster.',350],
   ['net','Main bareng','CO-OP JARAK JAUH: buat room, bagikan kode 5 karakter ke teman. Host yang memilih peta.',190]],
   t:'Petak spesial',tl:{plus:['Maju','Maju beberapa langkah'],minus:['Mundur','Mundur beberapa langkah'],again:['LAGI','Kocok dadu lagi'],skip:['LEWAT','Lewat 1 giliran'],swap:['TUKAR','Tukar posisi dengan lawan'],reset:['JURANG','Kembali ke START'],roul:['PUTAR','Roda roulette, muncul 2x per game (3x saat main ber-4)'],warp:['PORTAL','Teleport acak: bisa maju, bisa mundur']},
   hide:'Sudah paham, jangan tampilkan lagi',ok:'MENGERTI',x:'Tutup'},
@@ -1869,12 +1869,12 @@ const HOW={
   ['trophy','Reach the FINISH','First to land on tile 42 wins. It must be exact: extra steps bounce you back.',44],
   ['crash','Bump rivals','Land on a tile with an opponent and they get kicked back to START.',355],
   ['shd','Anti-trap shield','The roulette can give you a SHIELD. It activates on your next dice roll and blocks one bad tile (back, skip, pit). Good tiles still work. It expires after that one walk.',175],
-  ['coin','Coins &amp; shop','Beat bots for +15 coins (Casual) or +20 coins (Dead-end and Cosmic), one human player only. Spend them on board skins, pawns (50 coins) and dice skins (15 coins) in SKIN SHOP.',45],
+  ['coin','Coins &amp; shop','Beat bots for +15 coins (Casual) or +20 coins (Dead-end and Cosmic), one human player only. Spend them on board skins, pawns (50 coins) and dice skins (15–25 coins) in SKIN SHOP.',45],
   ['lk','Unlock a new map','Beat bots 5 times to unlock the Dead-end Walk map in the Map menu.',285],
   ['wrp','Cosmic-Walk map','Unlock it for 300 coins in the Map menu. A PORTAL throws your pawn to a random tile (forward or back). The roulette gets a SHUFFLE MAP slot that rearranges every special tile. Only on this map.',262],
   ['mod','Mod Creation','Create your own map, set traps, roulette slots and up to 8 players. Save it and play it Co-op. Mod games give no coins or records.',200],
   ['flag','New Year 2027 reward','Play 27 games (win or lose, against anyone) to unlock the free New Year 2027 board: a snowy winter table, fireworks when you win, plus a limited-edition pawn.',205],
-  ['skull','Battlemaster mode','Solo fight against the boss Morvathrax and 2 guards. Collect 5 stones, then reach the center. Spend 1 stone for a 3 minute Blind, or tap a guard to petrify it for 5 minutes. Win 3 times to unlock the Battlemaster board skin.',350],
+  ['skull','Battlemaster mode','Solo fight against the boss Vorgath and 2 guards. Collect 5 stones, then reach the center. Spend 1 stone for a 3 minute Blind, or tap a guard to petrify it for 5 minutes. Win 3 times to unlock the Battlemaster board skin.',350],
   ['net','Play together','REMOTE CO-OP: create a room and share the 5-character code. The host picks the map.',190]],
   t:'Special tiles',tl:{plus:['Forward','Move ahead a few steps'],minus:['Back','Move back a few steps'],again:['AGAIN','Roll again'],skip:['SKIP','Skip your next turn'],swap:['SWAP','Swap places with a rival'],reset:['PIT','Back to START'],roul:['SPIN','Roulette wheel, shows up 2x per game (3x with 4 players)'],warp:['PORTAL','Random teleport: forward or back']},
   hide:"I got it, don't show again",ok:'GOT IT',x:'Close'}};
@@ -2025,21 +2025,21 @@ body.bm #board .t.sp{box-shadow:0 3px 0 #000,0 0 7px #ff5a1f}
 <script>
 (()=>{
 /* nama & bidak baru */
-PW.splice(0,13,'Bara Wirayudha','Nyi Candramaya','Prabu Sangkala','Gerigi Tujuh','Laksamana Karang','Penyelam Nebula','Tawa Kelam','Baron Jelaga','Badut Bisik','Perisai Fajar','Si Jenaka Merah','Tuan Napas Hampa','Fajar 2027');
+PW.splice(0,13,'Ember Knight','Moon Sorceress','Time King','Seven Gears','Reef Admiral','Nebula Diver','Dark Laughter','Soot Baron','Whisper Clown','Dawn Shield','Red Trickster','Lord Hollowbreath','Dawn 2027');
 const root=document.querySelector('#p0').parentNode;
-[['Rubah Senjakala','M10 26L8 4l13 12h6L40 4l-2 22-14 12z'],
-['Ratu Karang Hitam','M10 28L6 8l10 9 8-15 8 15 10-9-4 20-14 8z'],
-['Oni Sakura','M12 14L8 2l12 9h8L40 2l-4 12q6 22-12 24Q6 36 12 14z'],
-['Penempa Petir','M28 1L10 24h11l-4 16 21-26H27z'],
-['Ubur Astral','M8 22a16 17 0 0 1 32 0l-4 14-4-10-4 14-4-14-4 14-4-14-4 10z'],
-['Penjaga Lumut','M24 3q22 8 14 30H10Q2 11 24 3zM15 18v6h6v-6zm12 0v6h6v-6z'],
-['Gagak Arunika','M6 14q18-18 30 2l11 6-12 4q-6 18-25 10 10-6-4-22z'],
-['Naga Kristal','M24 2l7 12 13-4-7 16 5 10-18 4-18-4 5-10L4 10l13 4z']].forEach(([n,d])=>{
+[['Twilight Fox','M10 26L8 4l13 12h6L40 4l-2 22-14 12z'],
+['Black Coral Queen','M10 28L6 8l10 9 8-15 8 15 10-9-4 20-14 8z'],
+['Sakura Oni','M12 14L8 2l12 9h8L40 2l-4 12q6 22-12 24Q6 36 12 14z'],
+['Thunder Smith','M28 1L10 24h11l-4 16 21-26H27z'],
+['Astral Jellyfish','M8 22a16 17 0 0 1 32 0l-4 14-4-10-4 14-4-14-4 14-4-14-4 10z'],
+['Moss Guardian','M24 3q22 8 14 30H10Q2 11 24 3zM15 18v6h6v-6zm12 0v6h6v-6z'],
+['Sunrise Raven','M6 14q18-18 30 2l11 6-12 4q-6 18-25 10 10-6-4-22z'],
+['Crystal Dragon','M24 2l7 12 13-4-7 16 5 10-18 4-18-4 5-10L4 10l13 4z']].forEach(([n,d])=>{
  const s=document.createElementNS('http://www.w3.org/2000/svg','symbol');s.id='p'+PW.push(n).toString().replace(/.+/,m=>m-1);s.setAttribute('viewBox','0 0 48 66');
  s.innerHTML=`<path fill="currentColor" stroke="#000a" stroke-width="2" d="M14 58l5-24h10l5 24zM6 58h36v7H6z"/><path fill="currentColor" stroke="#fff" stroke-width="1.5" fill-rule="evenodd" d="${d}"/>`;root.appendChild(s)});
 const BASE='<path fill="currentColor" stroke="#000" stroke-width="2" d="M13 57l4-18h14l4 18zM5 57h38l2 8H3z"/><path fill="#cfd3dc" stroke="#000" d="M9 57l3-7 3 7zm12 0l3-8 3 8zm12 0l3-7 3 7z"/>';
-[['Gorrak Taring-Besi','<path fill="#f3e3bd" stroke="#3a2200" stroke-width="1.5" d="M13 19Q-1 15 4 0q3 11 15 11zM35 19q14-4 9-19-3 11-15 11z"/><path fill="currentColor" stroke="#000" stroke-width="2" d="M12 13l12-6 12 6 3 15-7 13H16L9 28z"/><path fill="#8b929e" stroke="#000" d="M11 15l13-7 13 7v5l-13-3-13 3zM3 34l12-1-3 11zm42 0l-12-1 3 11z"/><path fill="#ffea00" d="M14 22l8 4-7 3zm20 0l-8 4 7 3z"/><path fill="#16030a" d="M16 33h16l-3 7H19z"/><path fill="#fff" stroke="#000" stroke-width=".6" d="M17 39l-2-11 7 8zm14 0l2-11-7 8z"/>'],
-['Silir Mata-Sembilan','<path fill="#2b0b3a" stroke="#c77dff" d="M11 20L1 5l15 7 2-12 6 11 6-11 2 12 15-7-10 15z"/><path fill="currentColor" stroke="#000" stroke-width="2" d="M24 9q17 2 15 19l-6 15-4-7-5 9-5-9-4 7-6-15Q7 11 24 9z"/><path fill="#ffe600" stroke="#000" d="M14 24q10-11 20 0-10 10-20 0z"/><ellipse cx="24" cy="24" rx="2" ry="6" fill="#b00020"/><g fill="#ff2d55" stroke="#000" stroke-width=".7"><circle cx="14" cy="16" r="2.4"/><circle cx="21" cy="13" r="2"/><circle cx="28" cy="13" r="2"/><circle cx="34" cy="16" r="2.4"/><circle cx="12" cy="31" r="2"/><circle cx="36" cy="31" r="2"/><circle cx="18" cy="32" r="1.6"/><circle cx="30" cy="32" r="1.6"/></g>']].forEach(([n,d])=>{const y=document.createElementNS('http://www.w3.org/2000/svg','symbol');y.id='p'+(PW.push(n)-1);y.setAttribute('viewBox','0 0 48 66');y.innerHTML=BASE+d;root.appendChild(y)});
+[['Gorrak Iron-Fang','<path fill="#f3e3bd" stroke="#3a2200" stroke-width="1.5" d="M13 19Q-1 15 4 0q3 11 15 11zM35 19q14-4 9-19-3 11-15 11z"/><path fill="currentColor" stroke="#000" stroke-width="2" d="M12 13l12-6 12 6 3 15-7 13H16L9 28z"/><path fill="#8b929e" stroke="#000" d="M11 15l13-7 13 7v5l-13-3-13 3zM3 34l12-1-3 11zm42 0l-12-1 3 11z"/><path fill="#ffea00" d="M14 22l8 4-7 3zm20 0l-8 4 7 3z"/><path fill="#16030a" d="M16 33h16l-3 7H19z"/><path fill="#fff" stroke="#000" stroke-width=".6" d="M17 39l-2-11 7 8zm14 0l2-11-7 8z"/>'],
+['Silir Nine-Eyes','<path fill="#2b0b3a" stroke="#c77dff" d="M11 20L1 5l15 7 2-12 6 11 6-11 2 12 15-7-10 15z"/><path fill="currentColor" stroke="#000" stroke-width="2" d="M24 9q17 2 15 19l-6 15-4-7-5 9-5-9-4 7-6-15Q7 11 24 9z"/><path fill="#ffe600" stroke="#000" d="M14 24q10-11 20 0-10 10-20 0z"/><ellipse cx="24" cy="24" rx="2" ry="6" fill="#b00020"/><g fill="#ff2d55" stroke="#000" stroke-width=".7"><circle cx="14" cy="16" r="2.4"/><circle cx="21" cy="13" r="2"/><circle cx="28" cy="13" r="2"/><circle cx="34" cy="16" r="2.4"/><circle cx="12" cy="31" r="2"/><circle cx="36" cy="31" r="2"/><circle cx="18" cy="32" r="1.6"/><circle cx="30" cy="32" r="1.6"/></g>']].forEach(([n,d])=>{const y=document.createElementNS('http://www.w3.org/2000/svg','symbol');y.id='p'+(PW.push(n)-1);y.setAttribute('viewBox','0 0 48 66');y.innerHTML=BASE+d;root.appendChild(y)});
 if(acct){loadAcct();coinUI()}
 
 let BM=false,B=null;const END=36,sp=[];
@@ -2057,7 +2057,7 @@ drawTiles=()=>{O.drawTiles();
  tiles.forEach((t,i)=>{if(SPECIAL[i]?.[0]==='dim')t.querySelector('em').textContent='DIMENSI';const y=SPECIAL[i]?.[0];if(LB[y])t.querySelector('em').textContent=LB[y];if(B?.st.has(i))t.insertAdjacentHTML('beforeend',gem(B.col[i]))});
  $('#boss')?.remove();if(!B)return;if(B.holy){tiles.forEach((t,i)=>{if(i>=END)t.style.display='none'});$('#board').insertAdjacentHTML('beforeend','<div id="boss"><i class="sun"></i></div>');return}
  tiles.forEach((t,i)=>{if(i>=END)t.style.display='none'});
- $('#board').insertAdjacentHTML('beforeend','<div id="boss">'+bossFace(B.n)+'MORVATHRAX<br><small>Penelan Rembulan</small><div class="hp"><i style="width:'+HP[Math.min(B.n,5)]+'%"></i></div></div>')};
+ $('#board').insertAdjacentHTML('beforeend','<div id="boss">'+bossFace(B.n)+'VORGATH<br><small>Penelan Rembulan</small><div class="hp"><i style="width:'+HP[Math.min(B.n,5)]+'%"></i></div></div>')};
 const sec=t=>Math.max(0,Math.ceil(((t||0)-Date.now())/1000)),iced=g=>g.stun>0||sec(g.ice)>0||sec(g.rock)>0,invis=()=>sec(players[0]?.inv)>0,onBlind=()=>players[0]?.dim===undefined&&SPECIAL[players[0]?.pos]?.[0]==='blind',hid=()=>invis()||onBlind(),mmss=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
 function useUI(){let u=$('#use');if(!u){$('#plist').insertAdjacentHTML('afterend','<div id="use"></div>');u=$('#use');u.onclick=e=>{if(e.target.closest('button'))useBlind()}}
  players.forEach((g,i)=>{if(!i||!g.el)return;g.el.onclick=B?()=>useStone(i):null;g.el.classList.toggle('tap',!!(B&&B.turn&&B.n>0&&!g.dead&&!sec(g.rock)))});
@@ -2089,7 +2089,7 @@ const dimOff=()=>{const bd=$('#board');if(!bd.classList.contains('dimb'))return;
 startGame=S=>{dimOff();coinDone=false;const bm=BM&&!S&&!modMode;B=null;document.body.classList.toggle('bm',bm);
  if(!$('#stc'))$('#plist').insertAdjacentHTML('afterend','<div id="stc"></div>');$('#stc').textContent='';$('#stc')._h='';document.body.classList.remove('holy');$('#bw').classList.remove('holy');if($('#use')){$('#use').innerHTML='';$('#use')._h=''}
  if(!bm)return O.startGame(S);
- const n=np,h=cfg.find(c=>!c.bot)||cfg[0],old=cfg.splice(0,3,{...h,bot:false},{n:'Gorrak Taring-Besi',bot:true},{n:'Silir Mata-Sembilan',bot:true});
+ const n=np,h=cfg.find(c=>!c.bot)||cfg[0],old=cfg.splice(0,3,{...h,bot:false},{n:'Gorrak Iron-Fang',bot:true},{n:'Silir Nine-Eyes',bot:true});
  np=3;SG.boss=BOSSBGM;B={st:new Set(),col:{},n:0,got:false,used:0};O.startGame();bgm('boss');cfg.splice(0,3,...old);np=n};
 
 /* dimensi lain */
@@ -2172,14 +2172,15 @@ async function finale(p){$('#fin')?.remove();
  const el=$('#fin');for(const t of[200,900,1700,2500])setTimeout(()=>{if(el.isConnected){nz(.5,.14,200,1,'lowpass');beep(70,.4,'sawtooth',.1)}},t);
  await sleep(3600);el.remove()}
 async function bmLoop(id){
- const h=players[0];players.slice(1).forEach((g,i)=>{g.k=13+i;g.el.innerHTML=ic('p'+g.k);g.el.classList.add('guard')});drawList();
+ const h=players[0];players.slice(1).forEach((g,i)=>{g.k='g'+i;g.el.innerHTML=ic('p'+g.k);g.el.classList.add('guard')});drawList();
  for(const k in SPECIAL)delete SPECIAL[k];roul=-1;
  const f=[...Array(33).keys()].map(i=>i+2).sort(()=>Math.random()-.5);
  B.thfAt=END-9+rnd(8);f.splice(f.indexOf(B.thfAt),1);const n3=()=>1+rnd(3);
  [['blind'],['blind'],['minus',n3()],['minus',n3()],['minus',n3()],['minus',n3()],['reset'],['swap'],['skip'],['skip'],['warp'],['warp'],['plus',n3()],['again'],['dim'],['amb'],['amb'],['shd'],['chs'],['chs']].forEach(s=>SPECIAL[f.pop()]=s);
  for(let i=0;i<4;i++){const x=f.pop();B.st.add(x);B.col[x]=GC[i]}
  ru=0;bmRoul();drawTiles();players.forEach(place2);hud();
- const hit=async()=>{for(const g of guards())if(!hid()&&h.dim===undefined&&h.pos>0&&g.pos===h.pos&&g.dim===undefined&&!iced(g)){if(h.sh){h.sh=0;say('PERISAI menahan! Penjaga terlempar ke START');await sendStart(g);hud();drawList();continue}say(`${g.name} menangkapmu! Kembali ke START`);sf('crash');await taunt('win');await sendStart(h);await sendStart(g)}};
+ await story(id);if(id!==runId)return;
+ const hit=async()=>{for(const g of guards())if(!hid()&&h.dim===undefined&&h.pos>0&&g.pos===h.pos&&g.dim===undefined&&!iced(g)){if(h.sh){h.sh=0;say('PERISAI menahan! Penjaga terlempar ke START');await sendStart(g);hud();drawList();continue}say(`${g.name} menangkapmu! Kembali ke START`);sf('crash');emote(g,[h]);await sleep(1900);await taunt('win');await sendStart(h);await sendStart(g)}};
  const tm=setInterval(()=>{if(id!==runId||over||!B){clearInterval(tm);return}h.el.classList.toggle('ghost',hid());hud();if(players.some(g=>Math.max(g.ice||0,g.rock||0,g.inv||0)>Date.now()-1500))drawList()},1000);
  while(!over&&id===runId){const p=players[cur];drawList();
   if(p.dead){cur=(cur+1)%players.length;continue}
@@ -2188,8 +2189,10 @@ async function bmLoop(id){
   else if(p.stun){p.stun--;drawList();say(`${p.name} beku, giliran dilewati`);await sleep(900)}
   else if(p.skip){p.skip=false;say(`${p.name} melewati giliran`);await sleep(900)}
   else for(let r=1,x=0;r>0;r--){
-   say(`Giliran ${p.name}`);if(p.bot)await sleep(700);else{const b=B;b.turn=true;hud();await wait4(p,'tap',id);b.turn=false;if(id!==runId)return;shuffleBlind();hud()}
+   say(`Giliran <span style="color:${p.color}">${p.name}</span><br>`+(p.bot?'bot berpikir\u2026':'ketuk dadu untuk mengocok'));if(p.bot)await sleep(900);else{const b=B;b.turn=true;hud();await wait4(p,'tap',id);b.turn=false;if(id!==runId)return;shuffleBlind();hud()}
    const v=await rollDice();if(id!==runId)return;
+   say(`${p.name} dapat <b style="font-size:1.5em">${v}</b>`);
+   if(v!==6)x=0;else if(++x>=4){await sleep(700);say(`6 empat kali beruntun! ${p.name} kembali ke START!`);sf('crash');$('#bw').classList.add('shake');await sleep(800);$('#bw').classList.remove('shake');await sendStart(p);break}
    const back=p.bot&&!hid()&&h.dim===undefined&&h.pos<p.pos;
    await step(p,back?-1:1,p.dim!==undefined||back?v:Math.min(v,END-p.pos),id);if(id!==runId)return;
    traps();await hit();const e=await resolve(p,id);if(id!==runId)return;const more=await bmEvent(p,id);if(id!==runId)return;hud();
@@ -2200,11 +2203,11 @@ async function bmLoop(id){
    if(p.pos>=END){
     if(p.bot){say(`${p.name} respawn di START`);await sendStart(p)}
     else{$('#bw').classList.add('shake');say('PERTEMPURAN DIMULAI!');sf('crash');await sleep(1500);$('#bw').classList.remove('shake');if(id!==runId)return;
-     if(B.n>=5){await finale(p);if(id!==runId)return;$('#boss').classList.add('die');say('MORVATHRAX HANCUR!');await sleep(2600);if(id===runId){await holy(p);if(id!==runId)return;bmW++;if(bmW>=3&&!owned.includes('bm')){owned.push('bm');toast(LL('Skin papan Battlemaster terbuka!','Battlemaster board skin unlocked!'),3500)}p.pos=LAST;const c=[13,14].filter(k=>!op.includes(k)),k=canEarn(p)&&c.length?c[rnd(c.length)]:0;if(k){op.push(k);save()}win(p);
+     if(B.n>=5){await finale(p);if(id!==runId)return;$('#boss').classList.add('die');say('VORGATH HANCUR!');await sleep(2600);if(id===runId){await holy(p);if(id!==runId)return;bmW++;if(bmW>=3&&!owned.includes('bm')){owned.push('bm');toast(LL('Skin papan Battlemaster terbuka!','Battlemaster board skin unlocked!'),3500)}p.pos=LAST;const c=[13,14].filter(k=>!op.includes(k)),k=canEarn(p)&&c.length?c[rnd(c.length)]:0;if(k){op.push(k);save()}win(p);
        if(k)setTimeout(()=>$('#cg').insertAdjacentHTML('beforeend',`<span class="cn un">${ic('p'+k)}Bidak baru: ${PW[k]}</span>`),900)}return}
-     say('Stone belum 5. Morvathrax melemparmu ke START!');await taunt('win');await sendStart(p)}
+     say('Stone belum 5. Vorgath melemparmu ke START!');await taunt('win');await sendStart(p)}
     break}
-   if(!sec(p.ice)&&(v===6||e?.again||more)&&x++<2)r++;
+   if(!sec(p.ice)&&(v===6||e?.again||more)){r++;if(v===6){say(`Dapat 6! ${p.name} kocok lagi (${x}/3)`);await sleep(800)}}
   }
   cur=(cur+1)%players.length;await sleep(300)}}
 loop=async id=>{if(B){curMap='bm';return bmLoop(id)}
@@ -2212,21 +2215,68 @@ loop=async id=>{if(B){curMap='bm';return bmLoop(id)}
  if(!MODC){const i=await dec('dm',()=>{const f=[...Array(LAST-8).keys()].map(i=>i+4).filter(i=>!SPECIAL[i]);return rnd(2)&&f.length?f[rnd(f.length)]:-1});if(id!==runId)return;if(i>=0){SPECIAL[i]=['dim'];drawTiles()}}
  return O.loop(id)};
 
-$('#go').insertAdjacentHTML('beforebegin','<button class="mc" id="bmb">'+bossFace(5)+'<span class="mt"><b>Battlemaster</b><small>Solo lawan boss Morvathrax</small></span></button>');
+$('#go').insertAdjacentHTML('beforebegin','<button class="mc" id="bmb">'+bossFace(5)+'<span class="mt"><b>Battlemaster</b><small>Solo lawan boss Vorgath</small></span></button>');
 $('#go').addEventListener('click',()=>BM=false,true);
 $('#bmb').onclick=()=>{if(room)leaveRoom();modMode=false;BM=true;startGame()};
 
+
+const root2=document.querySelector('symbol#p0').parentNode,mk=(id,h)=>{const y=document.createElementNS('http://www.w3.org/2000/svg','symbol');y.id=id;y.setAttribute('viewBox','0 0 48 66');y.innerHTML=h;root2.appendChild(y)};
+const eye=(x,y,n=2.6)=>`<circle cx="${x}" cy="${y}" r="${n}" fill="#ffef5a" stroke="#ff2a00"/>`,robe='<path fill="#16060f" stroke="#ff2d55" stroke-width="1.5" d="M12 30Q9 48 3 63l8-4 4 6 5-6 4 6 4-6 5 6 4-6 8 4q-6-15-9-33z"/><path fill="url(#sh)" d="M12 30Q9 48 3 63h42q-6-15-9-33z"/>';
+mk('pg0',robe+'<path fill="#d9cdb4" stroke="#2a1500" d="M15 17Q-2 14 3 0q3 12 16 9zM33 17q17-3 12-17-3 12-16 9z"/><path fill="#5b0d1d" stroke="#000" stroke-width="2" d="M24 6q16 2 13 19l-6 11H17l-6-11Q8 8 24 6z"/>'+eye(18,20,3)+eye(30,20,3)+'<path fill="#fff" d="M17 28l3 7 2-6 2 5 2-5 2 6 3-7z"/>');
+mk('pg1',robe+'<path fill="none" stroke="#8b3fd1" stroke-width="3" d="M13 30L2 22l1-12M35 30l11-8-1-12M13 38L1 40M35 38l12 2"/><path fill="#2b0b3a" stroke="#c77dff" stroke-width="1.5" d="M24 3l5 9 9 2-3 16-11 10-11-10-3-16 9-2z"/>'+[[24,14],[17,18],[31,18],[20,24],[28,24]].map(a=>eye(...a,2.2)).join('')+'<path fill="none" stroke="#fff" stroke-width="1.5" d="M18 31l3 4 3-4 3 4 3-4"/>');
+[['Fire Dragon','M8 20L4 4l12 8 8-10 8 10 12-8-4 16-16 12z'],['Shadow Cat','M10 30V4l10 9h8l10-9v26l-14 9z'],['Violet Crystal','M24 2l13 17-13 21-13-21z'],['Magic Mushroom','M5 26Q7 3 24 3t19 23H29v10H19V26z'],['Dusk Fox','M5 6l14 8h10l14-8-5 20-14 14-14-14z'],['Falling Star','M24 2l6 13 14 2-10 10 3 14-13-7-13 7 3-14L4 17l14-2z']].forEach(([n,d])=>mk('p'+(PW.push(n)-1),`<path fill="currentColor" stroke="#000a" stroke-width="2" d="M15 57l4-22h10l4 22zM6 57h36v8H6z"/><path fill="currentColor" stroke="#fff" stroke-width="1.5" d="${d}"/><path fill="url(#sh)" d="${d}"/>`));
+const hell='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#171426"/><stop offset=".55" stop-color="#3d2a45"/><stop offset=".8" stop-color="#8a5050"/><stop offset="1" stop-color="#3a1c22"/></linearGradient></defs><rect width="400" height="700" fill="url(#g)"/><circle cx="315" cy="95" r="42" fill="#c98f86" opacity=".45"/><path fill="#4a3048" d="M0 520L60 410l40 70 70-150 55 140 50-80 45 90 80-130v350H0z"/><path fill="#2a1a2e" d="M0 590l40-60V430l8-22 8 22v80l60 70 70-50 50 55 60-40V380l10-30 10 30v110l14 4v60l70-40v226H0z"/><path fill="#b9684c" opacity=".6" d="M150 700q90-40 30-70t40-60q-30 40 30 55t-10 75z"/><path fill="#e0a070" opacity=".35" d="M70 300h3v3h-3zM250 240h3v3h-3zM350 390h3v3h-3zM140 180h2v2h-2zM40 120h2v2h-2z"/></svg>';
+document.head.insertAdjacentHTML('beforeend',`<style>body.bm:not(.holy){background:#171426 url("data:image/svg+xml,${encodeURIComponent(hell)}") center/cover fixed!important}</style>`);
+async function story(id){const L=[
+['Vorgath',LL('Selamat datang di jurangku, pengelana. Pintu yang kau lewati sudah tertutup selamanya.','Welcome to my abyss, wanderer. The door you came through is shut forever.')],
+[LL('Kamu','You'),LL('Di mana ini? Aku cuma melempar dadu, lalu semuanya jadi gelap...','Where am I? I only rolled a die, then everything went dark...')],
+['Vorgath',LL('Rembulan sudah kutelan. Berikutnya bintang, lalu seluruh semesta berlutut padaku!','I have swallowed the moon. Next the stars, then the whole universe will kneel!')],
+[LL('Suara misterius','Mysterious voice'),LL('Dengarkan. Lima stone menyimpan kekuatan untuk menghancurkannya. Kumpulkan, lalu serang pusat papan.','Listen. Five stones hold the power to destroy him. Gather them, then strike the center.')],
+['Vorgath',LL('Penjaga! Tangkap dia. Jangan biarkan satu langkah pun lolos!','Guards! Seize this one. Not one step gets away!')],
+[LL('Kamu','You'),LL('Aku akan keluar dari sini. Dan kau akan kuhancurkan!','I will get out of here. And I will destroy you!')]];
+ clkOff();document.body.insertAdjacentHTML('beforeend',`<div id="story">${bossFace(5)}<div class="dlg"><b></b><p></p><div><button class="sk2">${LL('Lewati','Skip')}</button><button class="nx"></button></div></div></div>`);
+ const e=$('#story');await new Promise(done=>{let i=0;const show=()=>{e.querySelector('.dlg b').textContent=L[i][0];e.querySelector('p').textContent=L[i][1];e.querySelector('.nx').textContent=i<L.length-1?LL('Lanjut','Next'):LL('Mulai kabur','Start the escape')};
+  e.querySelector('.nx').onclick=()=>{if(++i<L.length)show();else done()};e.querySelector('.sk2').onclick=done;show()});e.remove();if(id===runId)clkOn()}
 async function holy(p){B.holy=true;for(const k in SPECIAL)delete SPECIAL[k];B.st.clear();guards().forEach(g=>{g.dead=true;g.el.hidden=true});p.el.classList.remove('ghost');dimOff();
  document.body.classList.add('holy');$('#bw').classList.add('holy');drawTiles();drawList();say(LL('Kegelapan sirna. Papan disucikan!','The darkness is gone. The board is purified!'));
  document.body.insertAdjacentHTML('beforeend',`<div id="vic"><i></i><b>${LL('BOSS DIKALAHKAN','BOSS DEFEATED')}</b></div>`);
  [523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.6,'triangle',.08),i*180));await sleep(3800);$('#vic')?.remove()}
-for(const x of `Giliran =Turn: |Penjaga dibutakan selama 3 menit!=Guards are blinded for 3 minutes!| membatu di START selama 5 menit!= is petrified at START for 5 minutes!| membatu= is petrified| membeku 1 menit!= is frozen for 1 minute!| membeku= is frozen| beku, giliran dilewati= is frozen, turn skipped| melewati giliran= skips a turn|Tidak ada kotak kosong untuk stone=No empty tile for the stone|Stone didapat!=Stone collected!|Stone tersembunyi ditemukan!=Hidden stone found!|5 Stone menyatu! Mantra spesial bangkit=5 Stones unite! A special spell awakens|✨ Berkat Mantra! Trap beku, trap gaib, dan roda maut muncul=Spell blessing! Ice trap, unseen trap and death wheel appear|Mantra lenyap, trap ikut menghilang=The spell fades and its traps vanish|Kamu tak terlihat 30 detik!=You are invisible for 30 seconds!|Super Blind! Penjaga tidak bisa melihatmu=Super Blind! Guards cannot see you|PERISAI menahan! Penjaga terlempar ke START=SHIELD blocks! Guard thrown to START|PERISAI menahan jebakan!=SHIELD blocks the trap!|PERISAI menahan!=SHIELD blocks it!| menangkapmu! Kembali ke START= caught you! Back to START| respawn di START= respawns at START|PERTEMPURAN DIMULAI!=THE BATTLE BEGINS!|MORVATHRAX HANCUR!=MORVATHRAX IS DESTROYED!|Stone belum 5. Morvathrax melemparmu ke START!=Fewer than 5 stones. Morvathrax throws you to START!|PERTARUNGAN TERAKHIR!=THE FINAL BATTLE!| terjebak di DIMENSI LAIN!= is trapped in ANOTHER DIMENSION!| kembali ke dunia utama= returns to the main world|JACKPOT 25 koin!=JACKPOT 25 coins!|JACKPOT 50 koin!=JACKPOT 50 coins!| TERBUNUH!= is SLAIN!|Semua penjaga beku 1 menit!=All guards frozen for 1 minute!|Penjaga kembali ke START!=Guards return to START!|Penjaga beku 2 giliran!=Guards frozen for 2 turns!|Penjaga dilempar ke START!=Guards thrown to START!|Dapat PERISAI!=SHIELD obtained!|Peti harta: +10 koin!=Treasure chest: +10 coins!|SERGAPAN! Penjaga maju 4 langkah mendekatimu=AMBUSH! Guards move 4 steps toward you|Pencuri! 1 stone jatuh kembali ke papan=Thief! 1 stone falls back onto the board|Roda Battlemaster=Battlemaster Wheel|Roda Maut=Death Wheel|BEKUKAN BOT=FREEZE BOTS|LEMPAR BOT=THROW BOTS|BEKUKAN=FREEZE|BUNUH 1=KILL 1|KE START=TO START|MAJU 6=FWD 6|MAJU 5=FWD 5|MUNDUR 4=BACK 4|KOCOK LAGI=ROLL AGAIN|PERISAI=SHIELD|+10 KOIN=+10 COINS|DIMENSI=DIMENSION|PULANG=RETURN|MASUK=ENTER|BEKU=ICE|BATU=STONE|GAIB=HIDE|MAUT=DOOM|SERGAP=AMBUSH|PENCURI=THIEF|PETI=CHEST|Penelan Rembulan=Moon Devourer|Solo lawan boss Morvathrax=Solo fight against Morvathrax|Cih... satu batu? Pungut saja, cacing!=Tch... one stone? Take it, worm!|Berani kau sentuh milikku lagi?!=You dare touch what is mine again?!|GRRR! Darahku... kau akan kulumat!=GRRR! My blood... I will crush you!|CUKUP! Akan kutelan kau bersama rembulan!=ENOUGH! I will swallow you with the moon!|TIDAAAK!! KEMARI KAU, KUHANCURKAN!!=NOOO!! COME HERE, I WILL DESTROY YOU!!|HAHAHA! Cuma segitu kekuatanmu?=HAHAHA! Is that all you have?|Pulang sana, bocah! HAHAHA!=Go home, kid! HAHAHA!|Rembulan milikku. Nyawamu juga!=The moon is mine. So is your life!|Gorrak Taring-Besi=Gorrak Iron-Fang|Silir Mata-Sembilan=Silir Nine-Eyes|Bidak baru: =New pawn: |Obsidian merah dengan rune boss=Red obsidian with boss runes`.split('|')){const[k,v]=x.split('=');TR[k]=v}
+for(const x of `Giliran =Turn: |Penjaga dibutakan selama 3 menit!=Guards are blinded for 3 minutes!| membatu di START selama 5 menit!= is petrified at START for 5 minutes!| membatu= is petrified| membeku 1 menit!= is frozen for 1 minute!| membeku= is frozen| beku, giliran dilewati= is frozen, turn skipped| melewati giliran= skips a turn|Tidak ada kotak kosong untuk stone=No empty tile for the stone|Stone didapat!=Stone collected!|Stone tersembunyi ditemukan!=Hidden stone found!|5 Stone menyatu! Mantra spesial bangkit=5 Stones unite! A special spell awakens|✨ Berkat Mantra! Trap beku, trap gaib, dan roda maut muncul=Spell blessing! Ice trap, unseen trap and death wheel appear|Mantra lenyap, trap ikut menghilang=The spell fades and its traps vanish|Kamu tak terlihat 30 detik!=You are invisible for 30 seconds!|Super Blind! Penjaga tidak bisa melihatmu=Super Blind! Guards cannot see you|PERISAI menahan! Penjaga terlempar ke START=SHIELD blocks! Guard thrown to START|PERISAI menahan jebakan!=SHIELD blocks the trap!|PERISAI menahan!=SHIELD blocks it!| menangkapmu! Kembali ke START= caught you! Back to START| respawn di START= respawns at START|PERTEMPURAN DIMULAI!=THE BATTLE BEGINS!|VORGATH HANCUR!=VORGATH IS DESTROYED!|Stone belum 5. Vorgath melemparmu ke START!=Fewer than 5 stones. Vorgath throws you to START!|PERTARUNGAN TERAKHIR!=THE FINAL BATTLE!| terjebak di DIMENSI LAIN!= is trapped in ANOTHER DIMENSION!| kembali ke dunia utama= returns to the main world|JACKPOT 25 koin!=JACKPOT 25 coins!|JACKPOT 50 koin!=JACKPOT 50 coins!| TERBUNUH!= is SLAIN!|Semua penjaga beku 1 menit!=All guards frozen for 1 minute!|Penjaga kembali ke START!=Guards return to START!|Penjaga beku 2 giliran!=Guards frozen for 2 turns!|Penjaga dilempar ke START!=Guards thrown to START!|Dapat PERISAI!=SHIELD obtained!|Peti harta: +10 koin!=Treasure chest: +10 coins!|SERGAPAN! Penjaga maju 4 langkah mendekatimu=AMBUSH! Guards move 4 steps toward you|Pencuri! 1 stone jatuh kembali ke papan=Thief! 1 stone falls back onto the board|Roda Battlemaster=Battlemaster Wheel|Roda Maut=Death Wheel|BEKUKAN BOT=FREEZE BOTS|LEMPAR BOT=THROW BOTS|BEKUKAN=FREEZE|BUNUH 1=KILL 1|KE START=TO START|MAJU 6=FWD 6|MAJU 5=FWD 5|MUNDUR 4=BACK 4|KOCOK LAGI=ROLL AGAIN|PERISAI=SHIELD|+10 KOIN=+10 COINS|DIMENSI=DIMENSION|PULANG=RETURN|MASUK=ENTER|BEKU=ICE|BATU=STONE|GAIB=HIDE|MAUT=DOOM|SERGAP=AMBUSH|PENCURI=THIEF|PETI=CHEST|Penelan Rembulan=Moon Devourer|Solo lawan boss Vorgath=Solo fight against Vorgath|Cih... satu batu? Pungut saja, cacing!=Tch... one stone? Take it, worm!|Berani kau sentuh milikku lagi?!=You dare touch what is mine again?!|GRRR! Darahku... kau akan kulumat!=GRRR! My blood... I will crush you!|CUKUP! Akan kutelan kau bersama rembulan!=ENOUGH! I will swallow you with the moon!|TIDAAAK!! KEMARI KAU, KUHANCURKAN!!=NOOO!! COME HERE, I WILL DESTROY YOU!!|HAHAHA! Cuma segitu kekuatanmu?=HAHAHA! Is that all you have?|Pulang sana, bocah! HAHAHA!=Go home, kid! HAHAHA!|Rembulan milikku. Nyawamu juga!=The moon is mine. So is your life!|Gorrak Iron-Fang=Gorrak Iron-Fang|Silir Nine-Eyes=Silir Nine-Eyes|Bidak baru: =New pawn: |Obsidian merah dengan rune boss=Red obsidian with boss runes`.split('|')){const[k,v]=x.split('=');TR[k]=v}
 RX=new RegExp(Object.keys(TR).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
 const mo=new MutationObserver(l=>l.forEach(m=>m.addedNodes.forEach(n=>tx(n.nodeType===3?n.parentNode:n))));
 for(const e of [$('#bw'),$('#plist').parentNode])mo.observe(e,{childList:true,subtree:true});
 mo.observe(document.body,{childList:true});if($("#rlw"))mo.observe($("#rlw"),{childList:true,subtree:true});
 tx(document.body);
-const sm=showMenu;showMenu=()=>{$('#vic')?.remove();document.body.classList.remove('holy');$('#bw').classList.remove('holy');$('#fin')?.remove();BM=false;B=null;dimOff();document.body.classList.remove('bm');sm()};
+const sm=showMenu;showMenu=()=>{$('#story')?.remove();$('#vic')?.remove();document.body.classList.remove('holy');$('#bw').classList.remove('holy');$('#fin')?.remove();BM=false;B=null;dimOff();document.body.classList.remove('bm');skinApply();sm()};
+(()=>{
+const bm=()=>document.body.classList.contains('bm'),pick=a=>a[Math.floor(Math.random()*a.length)];
+const last={};
+const say1=(k,a)=>{let s;do s=pick(a);while(a.length>1&&s===last[k]);last[k]=s;const [id,en]=s.split('~');return LL(id,en)};
+/* Vorgath: angkuh, murka, bicara soal rembulan */
+const BOSS={
+1:['Satu batu? Ambil saja, cacing!~One stone? Keep it, worm!','Kerikil itu takkan menyelamatkanmu.~That pebble will not save you.','Hmph. Seekor tikus di arenaku.~Hmph. A rat in my arena.'],
+2:['Berani kau sentuh milikku lagi?!~You dare touch what is mine again?!','Dua batu... kau mulai membuatku lapar.~Two stones... you are making me hungry.','Penjaga! Kalian tidur?!~Guards! Are you asleep?!'],
+3:['Darahku mendidih. Kau akan kulumat!~My blood boils. I will crush you!','Rembulan pun gemetar mendengar amarahku!~Even the moon trembles at my wrath!','Cukup bermain-main, bocah!~Enough games, child!'],
+4:['Akan kutelan kau bersama rembulan!~I will swallow you along with the moon!','Kembalikan! Itu jantung kekuatanku!~Give it back! That is the heart of my power!','Satu langkah lagi, dan kau jadi abu!~One more step and you are ash!'],
+5:['TIDAAAK!! KEMARI, KUHANCURKAN KAU!!~NOOO!! COME HERE AND BE DESTROYED!!','MUSTAHIL!! AKU TAK BISA KALAH!!~IMPOSSIBLE!! I CANNOT LOSE!!','LANGIT DAN BUMI AKAN KUBAKAR!!~I WILL BURN SKY AND EARTH!!'],
+win:['HAHAHA! Cuma segitu kekuatanmu?~HAHAHA! Is that all your strength?','Berlututlah di hadapan Penelan Rembulan!~Kneel before the Moon Devourer!','Pulanglah ke awal, semut kecil.~Crawl back to the start, little ant.','Harapanmu terasa lezat.~Your hope tastes delicious.','Seribu pahlawan gagal. Kau yang ke-1001.~A thousand heroes failed. You are number 1,001.']};
+const ta=taunt;taunt=async m=>{if(m==='win')TAUNT.win.splice(0,99,say1('win',BOSS.win));else TAUNT[m]=say1(m,BOSS[m]);return ta(m)};
+/* penjaga: Gorrak kasar, Silir licik */
+const G={
+gor:['GORRAK TANGKAP!~GORRAK CATCH!','Tulangmu bunyinya enak. KRAK!~Your bones sound nice. CRACK!','Kecil. Lemah. Lempar!~Small. Weak. THROW!','Gorrak lapar, kamu lewat.~Gorrak hungry, you walk by.','Lari? Gorrak suka kejar!~Run? Gorrak loves a chase!','Taringku bilang halo!~My tusks say hello!'],
+sil:['Sembilan mataku melihatmu, sayang.~My nine eyes see you, dear.','Sssst... sudah kutunggu di sini.~Shhh... I was waiting right here.','Langkahmu mudah sekali ditebak.~Your steps are so easy to read.','Terjerat juga akhirnya, hihihi.~Caught in my web at last, hee hee.','Bersembunyi? Dari mataku?~Hiding? From my eyes?','Manisnya wajah panikmu.~Your panic face is adorable.']},
+HURT={
+gor:['Aduh! Gorrak tidak suka!~Ouch! Gorrak no like!','Siapa matikan lantai?!~Who moved the floor?!','Gorrak bilang ke bos!~Gorrak tell boss!'],
+sil:['Kurang ajar... akan kubalas.~How rude... I will repay this.','Mataku! Semua sembilan!~My eyes! All nine of them!','Sssial! Kau licik juga.~Cursed! You are sly too.'],
+hero:['Sial, ketahuan!~Blast, spotted!','Aku akan kembali!~I will be back!','Belum selesai, Vorgath!~This is not over, Vorgath!','Kakiku... lari lebih cepat dong!~Legs... run faster!'],
+win:['Minggir, anak buah!~Out of my way, minion!','Jaga yang benar, dong!~Try guarding properly!','Titip salam buat bosmu!~Say hi to your boss!','Satu penjaga tumbang!~One guard down!']};
+const who=q=>q===players[0]?'hero':q===players[1]?'gor':'sil';
+const oe=emote;
+emote=(p,vs,A,B)=>{if(!bm())return oe(p,vs,A,B);
+ const E=$('#emo'),one=(q,cls,e,t)=>`<div class="em ${cls}${who(q)!=='hero'?' gd':''}" data-e="${e}" style="--c:${q.color}"><svg><use href="#${e}"/></svg><b>${t}</b></div>`,w=who(p);
+ E.hidden=false;E.innerHTML=one(p,'k',pick(w==='gor'?['rage','devil','tongue','laugh']:w==='sil'?['smug','devil','ghost','laugh']:['cool','crown','laugh','smug']),say1(w+'a',w==='hero'?HURT.win:G[w]))+vs.map(q=>{const v=who(q);return one(q,'v',pick(v==='hero'?['cry','shock','dizzy','ko']:['dizzy','shock','rage','ko']),say1(v+'h',HURT[v]))}).join('');
+ clearTimeout(emote.h);emote.h=setTimeout(()=>{E.hidden=true;E.innerHTML=''},1950)};
+})();
 })();
 </script>
 <style>
@@ -2245,6 +2295,119 @@ body.holy #stc,body.holy #use{display:none}
 #vic b{position:relative;font-size:clamp(26px,8vw,54px);color:#fff;text-shadow:0 0 12px #c9920a,0 3px 0 #8a6200;text-align:center;animation:vp .7s cubic-bezier(.2,1.6,.4,1)}
 @keyframes vf{0%{background:#fff}20%,85%{background:#3a2a0055}100%{opacity:0}}@keyframes vr{from{transform:scale(0) rotate(0)}to{transform:scale(1) rotate(50deg)}}@keyframes vp{from{transform:scale(3);opacity:0}}
 @media(prefers-reduced-motion:reduce){#vic i{animation:none}}
+</style>
+<style>body[data-ps=salju] #plist .pp{background:linear-gradient(100deg,#e8f6ff,color-mix(in srgb,#e8f6ff 70%,#000))!important;border:2px solid #7db4ea!important;color:#123a5e}body[data-ps=salju] #plist .pp :is(.nm,.nm small,.pn){color:#123a5e!important}body[data-ps=gurun] #plist .pp{background:linear-gradient(100deg,#ffe2a8,color-mix(in srgb,#ffe2a8 70%,#000))!important;border:2px solid #c7792f!important;color:#4a2600}body[data-ps=gurun] #plist .pp :is(.nm,.nm small,.pn){color:#4a2600!important}body[data-ps=wild] #plist .pp{background:linear-gradient(100deg,#3f5a24,color-mix(in srgb,#3f5a24 70%,#000))!important;border:2px solid #f0a030!important;color:#fff6dc}body[data-ps=wild] #plist .pp :is(.nm,.nm small,.pn){color:#fff6dc!important}body[data-ps=emas] #plist .pp{background:linear-gradient(100deg,#7a5a10,color-mix(in srgb,#7a5a10 70%,#000))!important;border:2px solid #ffd86b!important;color:#fff3c4}body[data-ps=emas] #plist .pp :is(.nm,.nm small,.pn){color:#fff3c4!important}body[data-ps=space] #plist .pp{background:linear-gradient(100deg,#1d1748,color-mix(in srgb,#1d1748 70%,#000))!important;border:2px solid #9b7bff!important;color:#eee8ff}body[data-ps=space] #plist .pp :is(.nm,.nm small,.pn){color:#eee8ff!important}body[data-ps=lava] #plist .pp{background:linear-gradient(100deg,#2a1210,color-mix(in srgb,#2a1210 70%,#000))!important;border:2px solid #ff6a2a!important;color:#ffe4d6}body[data-ps=lava] #plist .pp :is(.nm,.nm small,.pn){color:#ffe4d6!important}body[data-ps=ny27] #plist .pp{background:linear-gradient(100deg,#1b2f66,color-mix(in srgb,#1b2f66 70%,#000))!important;border:2px solid #ffd86b!important;color:#f2f8ff}body[data-ps=ny27] #plist .pp :is(.nm,.nm small,.pn){color:#f2f8ff!important}body[data-ps=bm] #plist .pp{background:linear-gradient(100deg,#2a0b23,color-mix(in srgb,#2a0b23 70%,#000))!important;border:2px solid #ff4d6d!important;color:#ffe3ea}body[data-ps=bm] #plist .pp :is(.nm,.nm small,.pn){color:#ffe3ea!important}body[data-ps=wild] #plist .pp{background:repeating-linear-gradient(115deg,#0000 0 18px,#1a120855 18px 23px),#3f5a24!important}#story{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px;background:#0b0612e0}
+#story>svg{width:min(52vw,220px);filter:drop-shadow(0 0 18px #c2475a)}#story .dlg{width:min(100%,420px);padding:16px;border-radius:18px;border:2px solid #b5586a;background:#1d1024;color:#f6e9ee}
+#story .dlg b{color:#ffb14a}#story p{min-height:4.5em;margin:8px 0 12px;line-height:1.5}#story .dlg div{display:flex;justify-content:space-between}
+#story button{padding:10px 18px;border-radius:12px;font-weight:800;color:#fff;background:#ffffff1c}#story .nx{background:#a3263f}
+.pawn.guard svg{filter:drop-shadow(0 0 5px #ff2d55)!important}.pawn.guard.iced svg{filter:sepia(1) hue-rotate(150deg) saturate(4)!important}
+</style>
+<style>#story{background:radial-gradient(ellipse at 50% 115%,#ff6a00cc,#8a0f00aa 30%,#0000 65%),#120203f2!important}#story .dlg{border-color:#ff6a1a!important;background:linear-gradient(#2a0503,#120101)!important;box-shadow:0 0 24px #ff3d0088,inset 0 -14px 24px #ff4d0033}#story .nx{background:linear-gradient(#ff7a1a,#b3160a)!important}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&family=Pirata+One&display=swap">
+<style>
+/* battlemaster: merah gelap polos + bayangan lembut */
+html body.bm:not(.holy),html body.bm:not(.holy) .lamp{background:radial-gradient(ellipse 95% 85% at 50% 45%,#480709 45%,#220203)!important}
+html body.bm:not(.holy) .lamp::before,html body.bm:not(.holy) .lamp::after{display:none}
+/* battlemaster: kotak teks */
+body.bm #story .dlg{position:relative;isolation:isolate;border:0!important;border-radius:0;box-shadow:none!important;padding:30px 24px 22px;background:linear-gradient(135deg,#ffd58a,#8a3b12 28%,#e0892f 52%,#5a1a08 76%,#ffc46b)!important;clip-path:polygon(22px 0,calc(50% - 16px) 0,50% 9px,calc(50% + 16px) 0,calc(100% - 22px) 0,100% 22px,100% calc(100% - 22px),calc(100% - 22px) 100%,calc(50% + 16px) 100%,50% calc(100% - 9px),calc(50% - 16px) 100%,22px 100%,0 calc(100% - 22px),0 22px)}
+body.bm #story .dlg::before{content:"";position:absolute;inset:4px;z-index:-1;background:radial-gradient(ellipse at 50% 0,#5c0d0e,#170203 75%);clip-path:polygon(20px 0,calc(50% - 16px) 0,50% 9px,calc(50% + 16px) 0,calc(100% - 20px) 0,100% 20px,100% calc(100% - 20px),calc(100% - 20px) 100%,calc(50% + 16px) 100%,50% calc(100% - 9px),calc(50% - 16px) 100%,20px 100%,0 calc(100% - 20px),0 20px)}
+body.bm #story .dlg::after{content:"";position:absolute;inset:11px;border:1px solid #e0892f66;pointer-events:none}
+body.bm #story .dlg b{display:block;text-align:center;font:400 28px/1.1 'Pirata One','Grenze Gotisch',serif;letter-spacing:1px;color:#ffcf6e;text-shadow:0 2px 0 #4a0c00;padding-bottom:8px;background:linear-gradient(90deg,#0000,#e0892f,#0000) bottom/100% 2px no-repeat}
+body.bm #story p{font:500 20px/1.4 'Grenze Gotisch',Georgia,serif;text-align:center;color:#ffe9cf}
+body.bm #story .dlg div{position:relative;z-index:1}
+body.bm #story button{font:400 19px 'Pirata One',serif;letter-spacing:1px;border-radius:0;padding:9px 24px;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%)}
+body.bm:not(.holy) #msg:not(:empty){font:700 18px/1.3 'Grenze Gotisch',Georgia,serif;letter-spacing:.5px;color:#ffe0b0;padding:10px 24px;display:block;text-align:center;align-content:center;background:linear-gradient(#e0892f,#e0892f) top/100% 2px no-repeat,linear-gradient(#e0892f,#e0892f) bottom/100% 2px no-repeat,linear-gradient(90deg,#2a0405,#6a1012,#2a0405);clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%)}
+/* skin lobby */
+body[data-lb]:not(.gm) .lamp{background:linear-gradient(#0004,#0002 40%,#0006),var(--lbi) center/cover!important}
+body[data-lb]:not(.gm) .lamp::before,body[data-lb]:not(.gm) .lamp::after{display:none}
+.lbp{width:100%;height:92px;border-radius:12px;background-size:cover;background-position:center}
+</style>
+<script>
+(()=>{
+const C={};
+function paint(k){if(C[k])return C[k];
+const W=540,H=1000,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+let s=k.length*977+k.charCodeAt(0);const r=(a=0,b=1)=>a+(s=(s*16807)%2147483647)/2147483647*(b-a),pk=a=>a[r(0,a.length)|0];
+const grad=(y0,y1,cs)=>{const g=x.createLinearGradient(0,y0,0,y1);cs.forEach((v,i)=>g.addColorStop(i/(cs.length-1),v));return g};
+const sky=(...cs)=>{x.fillStyle=grad(0,H,cs);x.fillRect(0,0,W,H)};
+const glow=(px,py,R,col)=>{const g=x.createRadialGradient(px,py,0,px,py,R);g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00');x.fillStyle=g;x.fillRect(px-R,py-R,R*2,R*2)};
+const oval=(px,py,a,b,col,rot=0,al=1)=>{x.globalAlpha=al;x.fillStyle=col;x.beginPath();x.ellipse(px,py,a,b,rot,0,7);x.fill();x.globalAlpha=1};
+const ridge=(y,amp,col,low)=>{let p=[y+r(-amp,amp),y+r(-amp,amp)],a=amp;for(let n=0;n<7;n++){const q=[p[0]];for(let i=1;i<p.length;i++)q.push((p[i-1]+p[i])/2+r(-a,a)*.6,p[i]);p=q;a*=.55}x.fillStyle=grad(y-amp,y+260,[col,low||col]);x.beginPath();x.moveTo(0,H);p.forEach((v,i)=>x.lineTo(i*W/(p.length-1),v));x.lineTo(W,H);x.fill()};
+const line=(a,b,c2,d,w,col)=>{x.strokeStyle=col;x.lineWidth=w;x.lineCap='round';x.beginPath();x.moveTo(a,b);x.quadraticCurveTo((a+c2)/2+r(-12,12),(b+d)/2+r(-12,12),c2,d);x.stroke()};
+const clump=(px,py,R,n,cols,sz)=>{for(let i=0;i<n;i++){const a=r(0,7),d=Math.sqrt(r())*R;oval(px+Math.cos(a)*d,py+Math.sin(a)*d*.75,sz*r(.6,1.4),sz*r(.3,.6),pk(cols),r(0,3),r(.6,1))}};
+const pine=(px,py,h,col,snow)=>{line(px,py,px,py-h,h*.03,col);for(let i=0;i<34;i++){const t=i/34,y=py-h+t*h*.95,w=h*.24*t+3;for(const d of[-1,1]){const e=w*r(.6,1.1);line(px,y,px+d*e,y+e*.4,r(2,5),col);if(snow&&r()<.6)line(px,y-2,px+d*e*.7,y+e*.25-2,2,'#eef5fb')}}};
+const tree=(px,py,a,len,w,col,leaf,d)=>{const nx=px+Math.cos(a)*len,ny=py+Math.sin(a)*len;line(px,py,nx,ny,w,col);if(d>0){tree(nx,ny,a-r(.25,.7),len*r(.65,.8),w*.65,col,leaf,d-1);tree(nx,ny,a+r(.25,.7),len*r(.65,.8),w*.65,col,leaf,d-1)}if(d<3&&leaf)leaf(nx,ny)};
+const dots=(n,y0,y1,col,a,b)=>{for(let i=0;i<n;i++){const z=r(a,b);oval(r(0,W),r(y0,y1),z,z,col,0,r(.25,.9))}};
+const soft=(px,py,R,col,n)=>{for(let i=0;i<n;i++)glow(px+r(-R,R),py+r(-R,R)*.3,r(R*.3,R*.7),col)};
+if(k==='wild'){sky('#cfe0b0','#5d8a5a','#16331f');glow(380,120,420,'#fff3c099');
+ [['#7ea378',420,55],['#4c7a52',560,50],['#2a5436',700,45]].forEach(([cl,y,h])=>{ridge(y,h,cl);for(let i=0;i<60;i++)clump(r(0,W),y+r(-35,45),r(14,34),30,[cl],7);soft(r(0,W),y+80,140,'#dcebc033',3)});
+ ridge(850,30,'#14301d','#0a1a10');[[30,1],[520,-1]].forEach(([px,d])=>{line(px,H,px+d*25,0,42,'#22180f');for(let i=0;i<26;i++)clump(px+d*r(-30,130),r(0,260),45,45,['#1f4a2a','#2f6b34','#173a22','#4f8a3a'],13)});
+ for(let i=0;i<60;i++){const px=r(0,W),py=r(880,H);for(let j=0;j<7;j++)line(px,py,px+r(-40,40),py-r(20,60),3,pk(['#2f6b34','#3f7d3a','#1d4527']))}dots(50,300,850,'#fff6b0',1,2.5)}
+if(k==='snow'){sky('#5d7391','#aebfd2','#e9eef4');glow(150,170,260,'#fff4dcaa');ridge(430,110,'#8c9db6','#c3cfde');ridge(560,70,'#a9b8cc','#e4ebf3');
+ for(let i=0;i<55;i++)pine(r(0,W),r(600,660),r(30,70),'#4a6272',1);soft(270,680,260,'#ffffff66',8);ridge(740,35,'#f4f8fc','#c4d2e3');
+ [[40,890,380],[120,830,220],[490,900,420],[420,800,190]].forEach(a=>pine(...a,'#1f3a40',1));ridge(920,20,'#ffffff','#d5e0ee');dots(350,0,H,'#ffffff',.7,3)}
+if(k==='summer'){sky('#3d8fd1','#a9dbf0','#ffe3b0');glow(400,150,200,'#fffbe0ff');oval(400,150,34,34,'#fffdf0');for(let i=0;i<7;i++)soft(r(0,W),r(120,420),110,'#ffffff55',9);
+ x.fillStyle=grad(560,800,['#1f7f9c','#5fc4c0','#c8eee0']);x.fillRect(0,560,W,300);for(let i=0;i<420;i++){const y=r(565,790);line(r(0,W),y,r(0,W)*0+r(0,W),y,0,'#0000')}for(let i=0;i<500;i++){const px=r(0,W),y=r(565,800);line(px,y,px+r(6,26),y,r(1,2.2),pk(['#ffffff77','#14657e66','#bdf0ea88']))}
+ ridge(820,22,'#f4f4ea','#f4f4ea');ridge(838,20,'#e8c98f','#c99f64');for(let i=0;i<2500;i++)oval(r(0,W),r(840,H),1,1,pk(['#a97f4a','#fae5b8']));
+ line(30,H,120,430,24,'#6b4a2c');for(let y=440;y<980;y+=22){const px=120-(y-430)*.16;line(px-9,y,px+11,y+3,3,'#4a311c')}
+ for(const a of[-3,-2.45,-1.9,-1.2,-.6,0,.55]){let px=120,py=430,an=a;for(let i=0;i<20;i++){const nx=px+Math.cos(an)*10,ny=py+Math.sin(an)*10;line(px,py,nx,ny,3,'#2f6a34');for(const d of[-1,1])line(nx,ny,nx+Math.cos(an+d*1.1)*(48-i*2),ny+Math.sin(an+d*1.1)*(48-i*2)+14,3,pk(['#2f7a3c','#3f9148','#256030']));px=nx;py=ny;an+=Math.cos(a)>=0?.07:-.07}}
+ clump(122,440,14,8,['#6b4a2c'],9)}
+if(k==='autumn'){const L=['#d9601f','#eb9a2c','#b23a1c','#f2bd45','#8c3018'];sky('#f3d9a8','#d8925a','#4a2616');glow(330,300,380,'#fff0c4bb');
+ for(let i=0;i<22;i++){const px=r(0,W);line(px,760,px+r(-15,15),300,r(3,8),'#9a6a4a99');clump(px,r(300,520),55,70,['#d99a55','#c4723c','#e3b46a'],7)}ridge(740,30,'#8a4a24','#3a1d0e');
+ [[55,-1.45],[490,-1.7]].forEach(([px,a])=>tree(px,H,a,250,34,'#2e1a10',(u,v)=>clump(u,v,52,38,L,11),5));
+ for(let i=0;i<900;i++)oval(r(0,W),r(770,H),r(4,11),r(2,5),pk(L),r(0,3),r(.5,1));for(let i=0;i<45;i++)oval(r(0,W),r(200,750),r(5,9),r(3,5),pk(L),r(0,3),.9)}
+if(k==='ocean'){sky('#5cc6d6','#14708f','#063049','#021522');for(let i=0;i<8;i++){const px=r(0,W),g=grad(0,720,['#e8ffff44','#e8ffff00']);x.fillStyle=g;x.beginPath();x.moveTo(px,0);x.lineTo(px+r(15,45),0);x.lineTo(px-60,720);x.lineTo(px-150,720);x.fill()}
+ ridge(830,60,'#0c3a4c','#041b26');ridge(910,35,'#0a2a33','#02121a');[[70,930],[180,965],[450,925]].forEach(([px,py])=>tree(px,py,-1.57,55,13,pk(['#b5556a','#c9774a','#8a5f9c']),0,4));
+ for(let i=0;i<28;i++){let px=r(0,W),py=H;const col=pk(['#1f6b52','#2c8062','#154d40']);for(let j=0,n=r(4,11);j<n;j++){const nx=px+Math.sin(j*.9+i)*13;line(px,py,nx,py-28,9-j*.6,col);px=nx;py-=28}}
+ for(let i=0;i<30;i++){const px=r(90,330),py=r(350,520),z=r(.6,1.2);oval(px,py,11*z,4*z,'#06334a',-.15,.85);oval(px-13*z,py+2,4*z,5*z,'#06334a',0,.7)}dots(160,100,H,'#cff6ff',.8,2.6)}
+if(k==='sakura'){const P=['#ffd9e5','#f7b0c8','#fff1f5','#ee8fb2'];sky('#8fa6cf','#e7c3d6','#fde3d6');glow(390,220,280,'#fff5ecdd');ridge(640,80,'#a99bc0','#e2c3d2');x.fillStyle='#fff8';
+ ridge(760,45,'#7f8f78','#465a48');for(let i=0;i<40;i++)clump(r(0,W),r(720,790),30,35,['#e9a9c1','#d98fae'],6);soft(270,770,260,'#ffe8f055',7);ridge(880,25,'#566b45','#2a3a26');
+ [[-20,330,-.25],[560,120,2.85],[40,H,-1.35]].forEach(([px,py,a])=>tree(px,py,a,px===40?220:140,px===40?26:17,'#4a2c2e',(u,v)=>clump(u,v,34,40,P,7),4));
+ for(let i=0;i<170;i++)oval(r(0,W),r(150,H),r(3,6),r(2,3),pk(P),r(0,3),r(.6,1))}
+if(k==='night'){sky('#050a1f','#16244a','#3d4a78');for(let i=0;i<90;i++){const t=r();glow(t*W+r(-60,60),480-t*430+r(-60,60),r(20,70),pk(['#9fb2ff22','#d8b8ff1c','#ffffff14']))}dots(800,0,640,'#ffffff',.4,1.3);dots(40,0,500,'#fff3d0',1.4,2.4);
+ glow(120,190,150,'#cfe0ff66');oval(120,190,34,34,'#f4f1df');[[108,180,8],[132,200,6],[126,176,4]].forEach(([a,b,z])=>oval(a,b,z,z,'#cfcab4',0,.6));
+ ridge(620,90,'#232e55','#3a4872');for(let i=0;i<70;i++)pine(r(0,W),r(690,730),r(25,65),'#0c1630');x.fillStyle=grad(720,H,['#33436e','#0a1128']);x.fillRect(0,720,W,280);
+ for(let i=0;i<240;i++){const y=r(725,H),px=i<90?r(85,155):r(0,W);line(px,y,px+r(6,30),y,1.5,i<90?'#e8e6d066':'#8ea0d044')}[[30,H,330],[95,H,200],[505,H,360]].forEach(a=>pine(...a,'#050a18'))}
+for(let i=0;i<9000;i++){x.fillStyle=i%2?'#ffffff12':'#00000014';x.fillRect(r(0,W),r(0,H),1.5,1.5)}
+return C[k]=`url(${c.toDataURL('image/jpeg',.86)})`}
+const L=[['wood','Basic Wood','Kayu Basic',0],...[['wild','Wild Jungle',30],['snow','Snow',40],['summer','Summer',50],['autumn','Autumn',60],['ocean','Deep Ocean',70],['sakura','Sakura',80],['night','Starry Night',100]].map(([k,n,p])=>[k,n,n,p,()=>paint(k)])];
+let own=['wood'],cur='wood';
+const key=()=>'da_lb_'+(acct?acct.id:'');
+function load(){own=['wood'];cur='wood';try{const z=JSON.parse(LS.get(key())||'{}');if(z.o)own=z.o;if(own.includes(z.k))cur=z.k}catch(e){}}
+function apply(){load();const s=L.find(x=>x[0]===cur);if(s&&s[4]){document.body.style.setProperty('--lbi',s[4]());document.body.dataset.lb=cur}else delete document.body.dataset.lb}
+const sl=$('#sl'),mo=new MutationObserver(draw);
+function draw(){
+ if(sl.querySelector('#lbs'))return;load();
+ const d=document.createElement('div');d.id='lbs';
+ d.innerHTML=`<h4>${LL('Skin lobby','Lobby skins')}</h4><div class="dg">`+L.map(([k,en,id,pr,f])=>{const has=own.includes(k),on=cur===k;
+  return `<div class="dk${on?' on':''}"><div class="lbp" data-b="${k}"></div><h3>${en}</h3><button data-l="${k}"${has?'':' class="buy"'}${!has&&coins<pr?' disabled':''}>${on?LL('Dipakai','In use'):has?LL('Pakai','Use'):pr+' '+LL('koin','coins')}</button></div>`}).join('')+'</div>';
+ sl.prepend(d);
+ d.querySelectorAll('.lbp').forEach(e=>{const s=L.find(x=>x[0]===e.dataset.b);e.style.backgroundImage=s[4]?s[4]():'var(--lob,linear-gradient(#5a3a1c,#3a2412))'});
+ d.querySelectorAll('button').forEach(b=>b.onclick=()=>{const s=L.find(x=>x[0]===b.dataset.l),k=s[0];
+  if(!own.includes(k)){if(coins<s[3])return;coins-=s[3];own.push(k);save();beep(880,.15,'triangle')}
+  cur=k;LS.set(key(),JSON.stringify({o:own,k:cur}));apply();coinUI();d.remove();draw()});
+}
+mo.observe(sl,{childList:true});
+const sa=skinApply;skinApply=function(){sa();apply()};
+apply();
+})();
+</script>
+<style>
+/* battlemaster: penjaga tanpa efek merah */
+body.bm .pawn.guard,body.bm .pawn.guard:not(.iced) svg{filter:none!important;box-shadow:none!important}
+/* battlemaster: semua teks in-game */
+body.bm,body.bm *,body.bm *::before,body.bm *::after{font-family:'Grenze Gotisch',Georgia,serif!important}
+body.bm #board #boss,body.bm #rlh,body.bm #bx b,body.bm #fin b,body.bm #vic b,body.bm .em b,body.bm #story .dlg b,body.bm #story button,body.bm #spin,body.bm #board .t em{font-family:'Pirata One','Grenze Gotisch',serif!important;letter-spacing:.5px}
+body.bm #board #boss{font-size:15px;font-weight:400;color:#ffcf6e;text-shadow:0 2px 0 #3a0500}
+body.bm #board #boss small{font-size:10px;color:#ffb38a}
+body.bm #board .t em{font-style:normal;color:#ffe0b0;text-shadow:0 1px 0 #000}
+body.bm #board .t small{font-weight:700;color:#e8a15c}
+body.bm #rlh,body.bm #rlm{color:#ffcf6e;text-shadow:0 2px 0 #3a0500}
+body.bm #bx b,body.bm #toast:not([hidden]),body.bm .em b{border:0;border-radius:0;color:#ffe9cf;background:linear-gradient(#e0892f,#e0892f) top/100% 2px no-repeat,linear-gradient(#e0892f,#e0892f) bottom/100% 2px no-repeat,linear-gradient(90deg,#2a0405,#6a1012,#2a0405);padding:9px 18px;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%)}
+body.bm #bx b{font-size:21px}
+body.bm .em{max-width:44%;text-align:center}
+body.bm .em b{font-size:min(4.6vw,18px)}
+body.bm .em.gd b{background:linear-gradient(#b9a8d0,#b9a8d0) top/100% 2px no-repeat,linear-gradient(#b9a8d0,#b9a8d0) bottom/100% 2px no-repeat,linear-gradient(90deg,#12081c,#3a1d4d,#12081c);color:#efe4ff}
 </style>
 </body>
 </html>
