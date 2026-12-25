@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Pawn Walk</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
+
 <meta name="claude:search" content="Pawn Walk is a dice board game for 2 to 4 players against bots or friends, in English with an Indonesian option. A tilted 3D wooden board on a table, a tappable 3D die with sound effects and original lo-fi background music, 12 collectible pawns including parody hero and villain characters unlocked with coins, and a 3D casino-style roulette wheel that appears twice per game. Bots get random names, plus board skins, a winner screen and remote online co-op rooms joined with a 5-character code.">
 <style>
 :root{--acc:#ffd24a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -2964,6 +2967,11 @@ const show0=show;show=function(t){CUR=t==='ev'?EVENT.id:'';show0(t==='ev'?'gacha
  $('#gtabs').querySelectorAll('button').forEach(b=>{if(b.dataset.t==='ev')b.textContent='🌸 Anime-Fest';if(b.dataset.t==='alb')b.textContent='Album';b.classList.toggle('on',b.dataset.t===t)})};
 
 })();
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
 </script>
 </body>
 </html>
