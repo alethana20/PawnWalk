@@ -2697,7 +2697,7 @@ $('#shopb').insertAdjacentHTML('afterend','<button class="go alt" id="colb" styl
 $('#colb').onclick=()=>{show('col');$('#shp').hidden=false};
 $('#sl').addEventListener('click',e=>{if(e.target.closest('#lbs button:not(:disabled)')){gset({b:''});bgApply()}},true);
 
-const chest=()=>`<svg viewBox="0 0 200 170" class="gx-chest" style="overflow:visible"><ellipse cx="100" cy="158" rx="86" ry="9" fill="#000" opacity=".55"/>
+let chest=()=>`<svg viewBox="0 0 200 170" class="gx-chest" style="overflow:visible"><ellipse cx="100" cy="158" rx="86" ry="9" fill="#000" opacity=".55"/>
 <g class="shk"><path class="beam" d="M44 82L4-40h192l-40 122z" fill="#ffe27a" opacity=".5"/>
 <path d="M30 78h140v70q-70 14-140 0z" fill="#2b2233"/><path d="M30 78h140v70q-70 14-140 0z" fill="url(#cy)"/><path d="M170 78l12-8v66l-12 12z" fill="#150f1c"/>
 <path d="M30 78h140v10H30zM30 136q70 14 140 0v12q-70 14-140 0z" fill="url(#ggo)"/><path d="M48 78h13v75l-13-3zM139 78h13v72l-13 3z" fill="url(#ggo)"/>
@@ -2706,10 +2706,10 @@ const chest=()=>`<svg viewBox="0 0 200 170" class="gx-chest" style="overflow:vis
 
 function gachaUI(){
  const d=gd(),odds=[['Zonk',215,'#6b7084'],[LL('Cashback 10 koin','10 coin cashback'),180,'#8a6a2a'],[LL('Cashback 20 koin','20 coin cashback'),90,'#b08a2f'],[LL('Cashback 30 koin','30 coin cashback'),40,'#d0a33a'],[LL('Cashback 50 koin','50 coin cashback'),15,'#f0c04a'],[LL('Skin Langka','Rare skin'),295,RAR.r[1]],[LL('Skin Epik','Epic skin'),115,RAR.e[1]],[LL('Skin Legendaris','Legendary skin'),40,RAR.l[1]],[LL('★◆ Istimewa (Emas/Berlian)','★◆ Special (Gold/Diamond)'),10,RAR.s[1]]];
- $('#gp').innerHTML=`<div class="gx-hero"><h3>${LL('PETI ASTRAL','ASTRAL CHEST')}</h3><small>${ITEMS.length} ${LL('SKIN EKSKLUSIF, TIDAK DIJUAL DI TOKO','EXCLUSIVE SKINS, NOT SOLD IN THE SHOP')}</small>${chest()}<button class="gx-open" id="gxo"${coins<PRICE?' disabled':''}>${LL('BUKA PETI','OPEN CHEST')} <svg class="ic"><use href="#coin"/></svg> ${PRICE}</button></div>
+ $('#gp').innerHTML=`<div class="gx-hero"><h3>${chestName()}</h3><small>${pool().length} ${LL('SKIN EKSKLUSIF, TIDAK DIJUAL DI TOKO','EXCLUSIVE SKINS, NOT SOLD IN THE SHOP')}</small>${chest()}<button class="gx-open" id="gxo"${coins<PRICE?' disabled':''}>${LL('BUKA PETI','OPEN CHEST')} <svg class="ic"><use href="#coin"/></svg> ${PRICE}</button></div>
  <div class="gx-sec">${LL('PELUANG PER BUKA','ODDS PER OPEN')}</div><div class="gx-odds">${odds.map(([n,w,c])=>`<div style="--rc:${c}">${n}<b>${w/10}%</b></div>`).join('')}</div>
  <p style="font-size:12px;color:#a3a9b5;margin:8px 2px">${LL('Skin yang sudah dimiliki otomatis ditukar koin: Langka','Duplicate skins turn into coins: Rare')} ${REFUND.r}, ${LL('Epik','Epic')} ${REFUND.e}, ${LL('Legendaris','Legendary')} ${REFUND.l}, ${LL('Istimewa','Special')} ${REFUND.s}.</p>
- <div class="gx-sec">${LL('ISI PETI','CHEST CONTENTS')}</div><div class="gx-grid">${[...ITEMS].sort((a,b)=>'slerx'.indexOf(a.r)-'slerx'.indexOf(b.r)).map(i=>card(i,'',`<h5>${i.n}</h5><em>${tierName(i)}</em>${owns(i,d)?'<span class="own">✓</span>':''}`)).join('')}</div>`;
+ <div class="gx-sec">${LL('ISI PETI','CHEST CONTENTS')}</div><div class="gx-grid">${pool().sort((a,b)=>'slerx'.indexOf(a.r)-'slerx'.indexOf(b.r)).map(i=>card(i,'',`<h5>${i.n}</h5><em>${tierName(i)}</em>${owns(i,d)?'<span class="own">✓</span>':''}`)).join('')}</div>`;
  fill($('#gp'));$('#gxo').onclick=openChest;
 }
 
@@ -2721,18 +2721,18 @@ async function openChest(){
  const win=draw1();coins-=PRICE;const shown=coins;let refund=0;
  if(win.t==='coin')coins+=win.c;else if(win.t!=='zonk'){if(owns(win)){refund=REFUND[win.r];coins+=refund}else give(win)}
  save();const cv=()=>document.querySelectorAll('.cv').forEach(e=>e.textContent=shown);cv();
- $('#gr')?.remove();document.body.insertAdjacentHTML('beforeend',`<div id="gr"><h3>${LL('PETI ASTRAL','ASTRAL CHEST')}</h3><div class="gr-chest">${chest().replace('class="gx-chest"','style="width:100%;overflow:visible"')}</div></div>`);
+ $('#gr')?.remove();document.body.insertAdjacentHTML('beforeend',`<div id="gr"><h3>${chestName()}</h3><div class="gr-chest">${chest().replace('class="gx-chest"','style="width:100%;overflow:visible"')}</div></div>`);
  const g=$('#gr'),ch=g.querySelector('.gr-chest');
- ch.querySelector('.shk').style.animationName='chs';[0,160,320,480,640].forEach(t=>setTimeout(()=>nz(.08,.12,500,2),t));
- await sleep(900);ch.classList.add('open');[392,523,659,880].forEach((f,i)=>setTimeout(()=>beep(f,.25,'triangle',.08),i*70));nz(.5,.1,2500,1,'highpass');
- await sleep(650);
+ ch.querySelector('.shk').style.animationName='chs';g.classList.toggle('ani-ui',!!CUR);GS.charge();
+ await sleep(900);ch.classList.add('open');ch.querySelector('.c3,div').classList.add('open');GS.open();light(g,CUR?'#ff5f9e':'#ffcf4a');
+ await sleep(1400);
  const N=60,W=52,STEP=120,list=Array.from({length:N},(_,k)=>k===W?win:draw1());
- g.innerHTML=`<h3>${LL('PETI ASTRAL','ASTRAL CHEST')}</h3><div class="gr-win"><div class="gr-mark"></div><div class="gr-strip">${list.map(i=>i.r==='s'?`<div class="gcard s" style="--rc:${RAR.s[1]}"><div class="gart">${art({t:'star'})}</div><h5>${LL('Skin Istimewa','Special skin')}</h5><em>★ ◆ ★</em></div>`:card(i,'',`<h5>${i.n}</h5><em>${i.r?rarN(i.r):i.t==='coin'?'CASHBACK':LL('KOSONG','EMPTY')}</em>`)).join('')}</div></div><button class="gr-skip">${LL('Lewati','Skip')}</button>`;
+ g.innerHTML=`<h3>${chestName()}</h3><div class="gr-win"><div class="gr-mark"></div><div class="gr-strip">${list.map(i=>i.r==='s'?`<div class="gcard s" style="--rc:${RAR.s[1]}"><div class="gart">${art({t:'star'})}</div><h5>${LL('Skin Istimewa','Special skin')}</h5><em>★ ◆ ★</em></div>`:card(i,'',`<h5>${i.n}</h5><em>${i.r?rarN(i.r):i.t==='coin'?'CASHBACK':LL('KOSONG','EMPTY')}</em>`)).join('')}</div></div><button class="gr-skip">${LL('Lewati','Skip')}</button>`;
  fill(g);
  const strip=g.querySelector('.gr-strip'),half=g.querySelector('.gr-win').clientWidth/2,end=W*STEP+56-half+(rint(91)-45),D=6800;
  let skip=false;g.querySelector('.gr-skip').onclick=()=>skip=true;
  await new Promise(done=>{let t0=0,last=-1;const f=now=>{if(!t0)t0=now;const p=skip?1:Math.min(1,(now-t0)/D),x=end*(1-Math.pow(1-p,4.2));
-   strip.style.transform=`translate3d(${-x}px,0,0)`;const c=Math.floor((x+half+4)/STEP);if(c!==last){last=c;beep(980,.025,'square',.045,640)}
+   strip.style.transform=`translate3d(${-x}px,0,0)`;const c=Math.floor((x+half+4)/STEP);if(c!==last){last=c;GS.tick()}
    if(p<1&&g.isConnected)requestAnimationFrame(f);else done()};requestAnimationFrame(f)});
  await sleep(win.r==='s'?900:600);
  if(win.r==='s'){g.querySelector('.gr-win').classList.add('gshake');[180,240,320,430,580].forEach((f,i)=>setTimeout(()=>beep(f,.3,'sawtooth',.07,f*1.5),i*160));await sleep(950);
@@ -2743,9 +2743,9 @@ function reveal(g,w,refund){
  const spec=w.r==='s',isSkin=!!w.r,rc=RC(w);
  const item=isSkin?art(w):w.t==='coin'?`<div><div style="transform:scale(2);margin-bottom:46px">${art(w)}</div><div class="big">+${w.c}</div></div>`:`<div style="transform:scale(2.200)">${art(w)}</div>`;
  g.insertAdjacentHTML('beforeend',`<div id="grv" class="${spec?'s '+(w.x==='dia'?'dia':'gold'):''}" style="--rc:${spec&&w.x==='dia'?'#57c7ff':rc}">${w.t==='zonk'?'':'<div class="rays"></div>'}<div class="box"><div class="tier">${isSkin?tierName(w):w.t==='coin'?'CASHBACK':LL('BELUM BERUNTUNG','NO LUCK')}</div><div class="stage"><div class="item">${item}</div></div><h2>${isSkin?w.n:w.t==='coin'?w.n:'Zonk!'}</h2><p>${isSkin?(refund?LL('Sudah dimiliki, ditukar jadi +','Already owned, converted to +')+refund+LL(' koin',' coins'):LL('Skin baru masuk ke Koleksi','New skin added to your Collection')):w.t==='coin'?LL('Koin sudah ditambahkan','Coins added'):LL('Peti ini kosong. Coba lagi?','This chest was empty. Try again?')}</p><div class="row">${isSkin?`<button class="pri" data-a="eq">${LL('Pakai sekarang','Equip now')}</button>`:''}<button data-a="re"${coins<PRICE?' disabled':''}>${LL('Buka lagi','Open again')} (${PRICE})</button><button data-a="x">${LL('Selesai','Done')}</button></div></div></div>`);
- const v=$('#grv');fill(v);
- if(spec){g.classList.add('gshake');particles(v,w.x==='dia'?['#fff','#9fe4ff','#d9b8ff','#5ab8ff']:['#fff6c8','#ffd24a','#ff9a1f','#fff']);[523,659,784,1047,784,1047,1319,1568].forEach((f,i)=>setTimeout(()=>{beep(f,.4,'triangle',.1);beep(f*2,.25,'sine',.04)},i*140))}
- else if(isSkin){[440,554,659,880].slice(0,w.r==='l'?4:w.r==='e'?3:2).forEach((f,i)=>setTimeout(()=>beep(f,.35,'triangle',.09),i*110));if(w.r==='l')particles(v,['#ff8af0','#fff','#d32ee6'],60)}
+ const v=$('#grv');fill(v);if(isSkin){light(v,RC(w));v.querySelector('.box').style.cssText+=';position:relative;z-index:4'}GS.win(w.r);
+ if(spec){g.classList.add('gshake');particles(v,w.x==='dia'?['#fff','#9fe4ff','#d9b8ff','#5ab8ff']:['#fff6c8','#ffd24a','#ff9a1f','#fff']);0}
+ else if(isSkin){if(w.r==='l')particles(v,['#ff8af0','#fff','#d32ee6'],60)}
  else if(w.t==='coin'){SF.coin();setTimeout(()=>SF.coin(),180)}else{[260,200,150].forEach((f,i)=>setTimeout(()=>beep(f,.28,'sawtooth',.07,f*.8),i*220))}
  v.onclick=e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;if(a==='eq'){equip(w);toast(LL('Dipakai: ','Equipped: ')+w.n,1600)}g.remove();if(a==='re')openChest();else gachaUI();coinUI()};
 }
@@ -2900,6 +2900,69 @@ window.bossEscape=async function(p){
 };
 const sm2=showMenu;showMenu=function(){['#fin2','#esc','#gr','#story'].forEach(q=>$(q)?.remove());sm2()};
 if(acct){const d=gd();if(d.ep!==null&&op.includes(d.ep)){cfg[human()].pk=d.ep}skinApply();menu()}
+/* ===== v14: peti 3D, cahaya, SFX, skin baru, event, album ===== */
+const EVENT={id:'anime',on:true,name:'Anime-Fest Pawn'}; /* on:false = tutup event, item tetap di album */
+let CUR='';
+const css=document.createElement('style');document.head.appendChild(css);
+const rule=s=>css.textContent+=s;
+/* bidak baru: [nama,rarity,warna1,warna2,bentuk,event] */
+const HEAD={cat:'M9 34V6l11 8h8L39 6v28L24 42z',horn:'M12 36C2 20 4 6 12 2q0 10 8 10h8q8 0 8-10 8 4 10 18L36 36 24 42z',crown:'M9 36L6 8l11 10 7-17 7 17L42 8l-3 28-15 7z',orb:'M24 4a18 18 0 1 1-.1 0z',hat:'M3 24l15-4 8-20 8 20 11 4-9 2q0 16-12 16T12 26z',slime:'M6 36Q6 8 24 4q18 4 18 32-18 10-36 0z'};
+[['Kucing Kristal','r','#bff6ff','#2a8fd0','cat'],['Jamur Rimba','r','#ffb0a0','#a3243b','slime'],['Penyihir Senja','e','#d6b0ff','#4b1c8f','hat'],['Banteng Baja','e','#e8eef5','#56657a','horn'],['Ratu Teratai','l','#ffd0f0','#c02a86','crown'],['Bola Badai','l','#c8ffff','#1565c0','orb'],['Dewa Surya','s','#fff6b0','#f08a00','crown'],['Naga Obsidian','s','#8fd8ff','#0a1030','horn'],
+['Shinobi Rubah','r','#ffc48a','#d9480f','cat',1],['Sahabat Slime Daun','e','#d5ff9a','#2b8a3e','slime',1],['Penyihir Bulan','l','#ffd6ff','#7b2cbf','hat',1],['Pendekar Aura Naga','s','#fff3a0','#ff3d6e','horn',1]].forEach(([n,r,a,b,h,ev],i)=>{const k=37+i,g='g14'+k;
+ sym('p'+k,`<defs><linearGradient id="${g}" x2="1" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`+stem(`url(#${g})`)+ext(HEAD[h],`url(#${g})`)+eyes(24,6,'#14081f',2.4)+'<path d="M20 31q4 3 8 0" stroke="#14081f" stroke-width="1.6" fill="none"/>'+sp(14,17,4));
+ PW[k]=n;PCOL[k]=b;ITEMS.push({id:k,t:'pawn',r,n,ev:ev?'anime':'',x:r==='s'?'gold':undefined})});
+const add=(id,t,r,n,ev)=>ITEMS.push({id,t,r,n,ev:ev?'anime':'',x:r==='s'?'gold':undefined});
+[['jeli','Dadu Jeli Laut','r','#aef','#078'],['hutan','Dadu Lumut','r','#cf8','#264'],['senja','Dadu Senja','e','#fb6','#713'],['racun','Dadu Racun','e','#cf0','#306'],['galaksi','Dadu Galaksi','l','#f9f','#124'],['mahkota','Dadu Mahkota','s','#ffc','#a60'],['chakra','Dadu Jurus Api','r','#fd8','#d40',1],['ombak','Dadu Ombak Petualang','e','#9ff','#04a',1],['aura','Dadu Aura Super','l','#ffa','#e06',1]].forEach(([k,n,r,a,b,ev])=>{const id='g_d'+k;add(id,'dice',r,n,ev);DS.push([id,n,0,a,b,'#fff',a]);
+ rule(`[data-gd=${id}]{--gdb:${a}}[data-gd=${id}] .face,.dpv[data-gd=${id}]{background:radial-gradient(circle at 30% 25%,#fff,${a} 25%,${b} 90%)!important}[data-gd=${id}] .pip,.dpv[data-gd=${id}] i{background:#fff!important;box-shadow:0 0 6px ${b}}`)});
+[['pasir','Gurun Pasir','r','#e9b96e','#4a2c12'],['salju','Danau Beku','e','#9fdcff','#10304f'],['lahar','Kawah Naga','l','#ff6a2a','#2a0806'],['zamrud','Kuil Zamrud','s','#5dffb0','#042c1e'],['dojo','Dojo Sakura','r','#ff9ec4','#3a0f2a',1],['kapal','Geladak Samudra','e','#5fd0ff','#06284a',1],['arena','Arena Turnamen Aura','l','#ffd23f','#3b0a57',1]].forEach(([k,n,r,a,b,ev])=>{const id='g_'+k;add(id,'board',r,n,ev);SK[id]=[n,0,'Skin gacha'];
+ rule(`[data-s=${id}]{--fr:conic-gradient(${a},#fff,${a},${b},${a});--fe:repeating-linear-gradient(45deg,#0000 0 18px,${a}33 18px 20px),${b};--ta:#fff6e8;--tb:${a};--tc:${b};--te:${a};--rim:${a}}`)});
+[['laut','Palung Cahaya','r','#021b33','#0a7a8a'],['rimba','Hutan Kunang','e','#06180c','#2f7a3a'],['komet','Hujan Komet','l','#0b0526','#6a2bb8'],['takhta','Langit Para Dewa','s','#4a1d00','#ffb52e'],['festival','Festival Sakura','e','#2b0b3a','#ff6fa5',1],['pahlawan','Fajar Sang Pahlawan','s','#1b1464','#ff7a1f',1]].forEach(([k,n,r,a,b,ev])=>{const id='g_'+k;add(id,'bg',r,n,ev);BG[id]=()=>uri(sky(a,b,a)+'<circle cx="200" cy="230" r="90" fill="#fff" opacity=".16"/>'+scatter(70,(x,y,z)=>sp(x*400,y*800,2+z*7,ev?'#ffd0e4':'#fff'),k.length*31))});
+const pool=()=>ITEMS.filter(i=>(i.ev||'')===CUR);
+draw1=function(){let v=rint(1000);for(const [k,c,w] of POOL){if((v-=w)<0){if(k==='zonk')return{t:'zonk',n:'Zonk'};if(k==='coin')return{t:'coin',n:'+'+c+' Koin',c};const l=pool().filter(i=>i.r===k);return l[rint(l.length)]}}};
+const chestName=()=>CUR?EVENT.name.toUpperCase():LL('PETI ASTRAL','ASTRAL CHEST');
+/* peti 3D */
+chest=()=>`<div class="gx-chest c3${CUR?' ani':''}"><div class="shk"><div class="obj"><i class="f fr"><b></b></i><i class="f bk"></i><i class="f lf"></i><i class="f rt"></i><i class="f in"></i><div class="lid"><i class="f lfr"></i><i class="f lbk"></i><i class="f llf"></i><i class="f lrt"></i><i class="f top"></i></div></div></div></div>`;
+rule(`.c3{--w1:#6b3f8f;--w2:#24123a;height:190px;perspective:650px;position:relative}.c3.ani{--w1:#ff5f9e;--w2:#4a1670}.c3 .shk,.c3 .obj{position:absolute;inset:0;transform-style:preserve-3d}
+.c3 .obj{animation:sway 5s ease-in-out infinite alternate}@keyframes sway{from{transform:rotateX(-18deg) rotateY(-30deg)}to{transform:rotateX(-18deg) rotateY(30deg)}}
+.c3 .f{position:absolute;left:50%;top:50%;box-sizing:border-box;border:5px solid #f4bd3f;box-shadow:inset 0 0 22px #000b,inset 0 0 3px #fff8;background:repeating-linear-gradient(90deg,#0000 0 22px,#0005 22px 25px),linear-gradient(160deg,var(--w1),var(--w2))}
+.c3 .fr,.c3 .bk{width:150px;height:76px;margin:0 -75px}.c3 .fr{transform:translateZ(50px)}.c3 .bk{transform:rotateY(180deg) translateZ(50px)}.c3 .lf,.c3 .rt{width:100px;height:76px;margin:0 -50px;filter:brightness(.65)}.c3 .lf{transform:rotateY(-90deg) translateZ(75px)}.c3 .rt{transform:rotateY(90deg) translateZ(75px)}
+.c3 .in,.c3 .top{width:150px;height:100px;margin:-50px -75px}.c3 .in{transform:translateY(38px) rotateX(90deg);background:radial-gradient(#fff,#ffd54a 45%,#8a4a00)}
+.c3 .fr b{position:absolute;left:52px;top:-5px;width:36px;height:42px;border-radius:4px 4px 18px 18px;background:radial-gradient(circle at 50% 45%,#fff,#6fe0ff 18%,#c98a10 42%,#ffe58a);box-shadow:0 0 14px #ffd54a}
+.c3 .lid{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 50% -50px;transition:transform .7s cubic-bezier(.3,1.5,.5,1)!important}
+.c3 .lfr,.c3 .lbk{width:150px;height:36px;margin:-36px -75px 0}.c3 .lfr{transform:translateZ(50px)}.c3 .lbk{transform:rotateY(180deg) translateZ(50px)}.c3 .llf,.c3 .lrt{width:100px;height:36px;margin:-36px -50px 0}.c3 .llf{transform:rotateY(-90deg) translateZ(75px)}.c3 .lrt{transform:rotateY(90deg) translateZ(75px)}.c3 .top{transform:translateY(-36px) rotateX(90deg);filter:brightness(1.3)}
+.open .c3 .lid,.c3.open .lid{transform:rotateX(112deg)!important}.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;z-index:3}
+.ani-ui,#gr.ani-ui{--ac:#ff5f9e;background-image:radial-gradient(circle at 50% 0,#ff5f9e55,#2a0b4a 65%,#120520)!important}.ani-ui .gx-open{background:linear-gradient(90deg,#ff5f9e,#ff9a3c)!important}
+.al h4{margin:14px 4px 6px}.al .gcard.no{filter:grayscale(.8) brightness(.6)}#gtabs button{font-size:12px}`);
+/* cahaya: sinar volumetrik + bloom + debu */
+function light(host,col){const c=document.createElement('canvas');c.className='fx';host.appendChild(c);const W=c.width=innerWidth,H=c.height=innerHeight,x=c.getContext('2d'),t0=performance.now(),
+ D=Array.from({length:90},()=>[Math.random()-.5,Math.random(),Math.random()*2+.6]);
+ const glow=(X,Y,r,a)=>{const g=x.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,a);g.addColorStop(1,'transparent');x.fillStyle=g;x.fillRect(X-r,Y-r,r*2,r*2)};
+ (function f(now){if(!c.isConnected)return;const t=Math.max(0,now-t0)/1000,k=Math.min(1,t*2.5),X=W/2,Y=H*.44;x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
+  for(let i=0;i<14;i++){const a=i*.449+t*(i%2?.25:-.18),w=.035+.03*Math.sin(t*3+i),L=H*.75*k,g=x.createRadialGradient(X,Y,0,X,Y,L||1);g.addColorStop(0,col+'aa');g.addColorStop(1,col+'00');x.fillStyle=g;x.beginPath();x.moveTo(X,Y);x.arc(X,Y,L,a-w,a+w);x.fill()}
+  glow(X,Y,170*k+1,col+'bb');glow(X,Y,60+8*Math.sin(t*8),'#ffffffcc');
+  D.forEach(([dx,p,s])=>{const q=(p+t*.3)%1;glow(X+dx*W*.8*q,Y-q*H*.4,s*4,q<.8?'#fff':col)});
+  if(t<.5)glow(X,Y,H,`rgba(255,255,255,${.8-t*1.6})`);requestAnimationFrame(f)})(t0)}
+/* SFX sintetis: lonceng kristal, gema, dentum */
+let rv;const tone=(f,at,d,v,type='sine',f2)=>{if(muted)return;try{const a=AC(),n=a.currentTime+at;if(!rv){rv=a.createDelay();rv.delayTime.value=.13;const fb=a.createGain();fb.gain.value=.38;rv.connect(fb);fb.connect(rv);rv.connect(mg)}
+ const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v,n+.012);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(mg);g.connect(rv);o.start(n);o.stop(n+d+.05)}catch(e){}};
+const bell=(f,at,v=.07)=>[1,2.76,5.4].forEach((m,i)=>tone(f*m,at,1.1/(i+1),v/(i*2+1)));
+const GS={charge(){for(let i=0;i<9;i++){tone(70+i*9,i*.09,.12,.2,'triangle',45);bell(500*2**(i/8),i*.09,.02)}tone(120,0,.95,.05,'sawtooth',900)},
+ open(){tone(150,0,.8,.3,'sine',35);[523,659,784,988,1175,1568].forEach((f,i)=>bell(f,i*.05))},
+ tick(){tone(1900,0,.04,.035,'triangle',1200)},
+ win(r){const n={r:3,e:4,l:6,s:9}[r]||2,S=[523,659,784,1047,1175,1319,1568,2093,2637];S.slice(0,n).forEach((f,i)=>bell(f,i*.11,.09));if(n>5){tone(65,0,1.4,.3,'sine',40);[262,330,392].forEach(f=>tone(f,n*.11,1.8,.05,'sawtooth'))}}};
+/* tab event + album */
+$('#gtabs').insertAdjacentHTML('beforeend',(EVENT.on?'<button data-t="ev"></button>':'')+'<button data-t="alb"></button>');
+$('#gp').insertAdjacentHTML('afterend','<div id="ab" class="al" hidden></div>');
+function albUI(){const mine=colList(),has=(t,id)=>mine.some(m=>m.t===t&&m.id===id),
+ all=[];const put=(t,id,n)=>{const g=ITEMS.find(i=>i.id===id&&i.t===t);all.push({t,id,n,r:g?.r,x:g?.x,src:g?(g.ev?EVENT.name:'Gacha'):LL('Toko','Shop')})};
+ PW.forEach((n,k)=>n&&put('pawn',k,n));DS.forEach(d=>put('dice',d[0],d[1]));Object.entries(SK).forEach(([k,v])=>put('board',k,v[0]));ITEMS.filter(i=>i.t==='bg').forEach(i=>put('bg',i.id,i.n));window.LOBBY.list.forEach(s=>put('lobby',s[0],LL(s[2],s[1])));
+ $('#ab').innerHTML=[['pawn',LL('Bidak','Pawns')],['dice',LL('Dadu','Dice')],['board',LL('Papan','Boards')],['bg','Background'],['lobby','Lobby']].map(([t,h])=>{const l=all.filter(i=>i.t===t).sort((a,b)=>'slerx'.indexOf(a.r||'x')-'slerx'.indexOf(b.r||'x'));return `<h4>${h} · ${l.filter(i=>has(t,i.id)).length}/${l.length}</h4><div class="cx-grid">${l.map(i=>`<div class="gcard ${i.r||''}${has(t,i.id)?'':' no'}" style="--rc:${i.r?RAR[i.r][1]:'#7d86a6'}"><div class="gart">${art(i)}</div><h5>${i.n}</h5><em>${i.r?tierName(i):LL('TOKO','SHOP')}</em><small>${i.src} ${has(t,i.id)?'✓':'🔒'}</small></div>`).join('')}</div>`}).join('');fill($('#ab'))}
+const show0=show;show=function(t){CUR=t==='ev'?EVENT.id:'';show0(t==='ev'?'gacha':t==='alb'?'col':t);
+ $('#ab').hidden=t!=='alb';box.classList.toggle('ani-ui',!!CUR);
+ if(t==='alb'){$('#cp2').hidden=true;albUI()}
+ const h=box.querySelector('.sh-h h2');if(t==='alb')h.textContent='ALBUM';if(t==='ev')h.textContent=EVENT.name;
+ $('#gtabs').querySelectorAll('button').forEach(b=>{if(b.dataset.t==='ev')b.textContent='🌸 Anime-Fest';if(b.dataset.t==='alb')b.textContent='Album';b.classList.toggle('on',b.dataset.t===t)})};
+
 })();
 </script>
 </body>
