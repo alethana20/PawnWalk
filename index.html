@@ -983,7 +983,7 @@ let players=[],cur=0,over=false,runId=0,clickRes=null,muted=false,mm=false,rx=-2
 /* koin, skin, timer */
 let room=null,online=false,me=0,pendR,hw=null,reqs=[],armed=null;
 let coins=0,owned=['kayu'],skin='kayu',t0=Date.now(),tmr=0,op=[0,1],roul=-1,ru=0;
-const PWALL=37,PWN=29,NYN=27,PRICE_DICE=15,WIN_COINS=15,WINC={casual:15,dead:20,cosmic:20,bm:200};
+const PWALL=100,PWN=29,NYN=27,PRICE_DICE=15,WIN_COINS=15,WINC={casual:50,dead:75,cosmic:100,bm:200};
 let bmW=0,rec={casual:[],dead:[],cosmic:[]},recTab='casual',plays=0,dOwn=['putih'],dSel='putih',acct=null,newNY=false;
 function defState(){bmW=0;rec={casual:[],dead:[],cosmic:[]};cmOwn=false;coins=0;owned=['kayu'];skin='kayu';op=[0,1];wins=0;mapSel='casual';hideHow=false;plays=0;dOwn=['putih'];dSel='putih'}
 function chkNY(){if(plays>=NYN&&!owned.includes('ny27')){owned.push('ny27');if(!op.includes(12))op.push(12);return true}return false}
@@ -2929,7 +2929,7 @@ const add=(id,t,r,n,ev)=>ITEMS.push({id,t,r,n,ev:ev?'anime':'',x:r==='s'?'gold':
 [['laut','Palung Cahaya','r','#021b33','#0a7a8a'],['rimba','Hutan Kunang','e','#06180c','#2f7a3a'],['komet','Hujan Komet','l','#0b0526','#6a2bb8'],['takhta','Langit Para Dewa','s','#4a1d00','#ffb52e'],['festival','Festival Sakura','e','#2b0b3a','#ff6fa5',1],['pahlawan','Fajar Sang Pahlawan','s','#1b1464','#ff7a1f',1]].forEach(([k,n,r,a,b,ev])=>{const id='g_'+k;add(id,'bg',r,n,ev);BG[id]=()=>uri(sky(a,b,a)+'<circle cx="200" cy="230" r="90" fill="#fff" opacity=".16"/>'+scatter(70,(x,y,z)=>sp(x*400,y*800,2+z*7,ev?'#ffd0e4':'#fff'),k.length*31))});
 const pool=()=>ITEMS.filter(i=>(i.ev||'')===CUR);
 draw1=function(){let v=rint(1000);for(const [k,c,w] of POOL){if((v-=w)<0){if(k==='zonk')return{t:'zonk',n:'Zonk'};if(k==='coin')return{t:'coin',n:'+'+c+' Koin',c};const l=pool().filter(i=>i.r===k);return l[rint(l.length)]}}};
-const chestName=()=>CUR?EVENT.name.toUpperCase():LL('PETI ASTRAL','ASTRAL CHEST');
+let chestName=()=>CUR?EVENT.name.toUpperCase():LL('PETI ASTRAL','ASTRAL CHEST');
 /* peti 3D */
 chest=()=>`<div class="gx-chest c3${CUR?' ani':''}"><div class="shk"><div class="obj"><i class="f fr"><b></b></i><i class="f bk"></i><i class="f lf"></i><i class="f rt"></i><i class="f in"></i><div class="lid"><i class="f lfr"></i><i class="f lbk"></i><i class="f llf"></i><i class="f lrt"></i><i class="f top"></i></div></div></div></div>`;
 rule(`.c3{--w1:#6b3f8f;--w2:#24123a;height:190px;perspective:650px;position:relative}.c3.ani{--w1:#ff5f9e;--w2:#4a1670}.c3 .shk,.c3 .obj{position:absolute;inset:0;transform-style:preserve-3d}
@@ -2964,7 +2964,7 @@ const GS={charge(){for(let i=0;i<9;i++){tone(70+i*9,i*.09,.12,.2,'triangle',45);
 $('#gtabs').insertAdjacentHTML('beforeend',(EVENT.on?'<button data-t="ev"></button>':'')+'<button data-t="alb"></button>');
 $('#gp').insertAdjacentHTML('afterend','<div id="ab" class="al" hidden></div>');
 function albUI(){const mine=colList(),has=(t,id)=>mine.some(m=>m.t===t&&m.id===id),
- all=[];const put=(t,id,n)=>{const g=ITEMS.find(i=>i.id===id&&i.t===t);all.push({t,id,n,r:g?.r,x:g?.x,src:g?(g.ev?EVENT.name:'Gacha'):LL('Toko','Shop')})};
+ all=[];const put=(t,id,n)=>{const g=ITEMS.find(i=>i.id===id&&i.t===t);all.push({t,id,n,r:g?.r,x:g?.x,src:g?(g.ev==='hero'?'Superhero the Rescuer':g.ev?EVENT.name:'Gacha'):LL('Toko','Shop')})};
  PW.forEach((n,k)=>n&&put('pawn',k,n));DS.forEach(d=>put('dice',d[0],d[1]));Object.entries(SK).forEach(([k,v])=>put('board',k,v[0]));ITEMS.filter(i=>i.t==='bg').forEach(i=>put('bg',i.id,i.n));window.LOBBY.list.forEach(s=>put('lobby',s[0],LL(s[2],s[1])));
  $('#ab').innerHTML=[['pawn',LL('Bidak','Pawns')],['dice',LL('Dadu','Dice')],['board',LL('Papan','Boards')],['bg','Background'],['lobby','Lobby']].map(([t,h])=>{const l=all.filter(i=>i.t===t).sort((a,b)=>'slerx'.indexOf(a.r||'x')-'slerx'.indexOf(b.r||'x'));return `<h4>${h} · ${l.filter(i=>has(t,i.id)).length}/${l.length}</h4><div class="cx-grid">${l.map(i=>`<div class="gcard ${i.r||''}${has(t,i.id)?'':' no'}" style="--rc:${i.r?RAR[i.r][1]:'#7d86a6'}"><div class="gart">${art(i)}</div><h5>${i.n}</h5><em>${i.r?tierName(i):LL('TOKO','SHOP')}</em><small>${i.src} ${has(t,i.id)?'✓':'🔒'}</small></div>`).join('')}</div>`}).join('');fill($('#ab'))}
 const show0=show;show=function(t){CUR=t==='ev'?EVENT.id:'';show0(t==='ev'?'gacha':t==='alb'?'col':t);
@@ -2981,39 +2981,98 @@ const g0=gachaUI;gachaUI=function(){CUR=live()&&sel==='ev'?EVENT.id:'';g0();box.
  const o=$('#gxo');o.onclick=()=>{if(CUR&&!live())return gachaUI();openChest()}};
 rule(`.bsw{display:flex;gap:8px;margin:8px 0}.bsw button{flex:1;padding:10px 6px;border-radius:12px;border:2px solid #fff2;background:#0006;color:#fff;font-weight:800}.bsw small{display:block;font-weight:500;font-size:11px;opacity:.8}.bsw .on{border-color:#ffd24a;background:linear-gradient(135deg,#ff5f9e88,#ffb52e55)}
 #ad{position:fixed;inset:0;z-index:9000;background:#000e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;font-weight:700}#ad canvas{width:min(92vw,400px,52vh);border-radius:18px;border:3px solid #ffd24a}#ad button,#adb{padding:12px 20px;border:0;border-radius:14px;font-weight:800;background:#ffd24a;color:#2a1400}#adb{width:100%;margin:8px 0;background:linear-gradient(90deg,#2ee6a6,#3db8ff)}#adb:disabled{filter:grayscale(1);opacity:.6}`);
-/* iklan fiktif: [merek,slogan,3 promo,ikon,warna1,warna2,gerak] */
-const ADS=[['Es Teh Guntur','Segarnya menyambar!',['Beli 2 gratis 1','Ukuran jumbo Rp5.000','Mampir sore ini!'],'🧋','#0aa6a0','#053b4a','bubble'],
-['Burger Bulan','Gigit sampai ke orbit',['Paket hemat Rp19.000','Keju dobel gratis','Antar 15 menit!'],'🍔','#ff7a1f','#6b1400','orbit'],
-['Turbo Siput 3','Pelan? Siapa bilang!',['30 lintasan baru','Balapan 4 pemain','Unduh sekarang!'],'🐌','#5b3df5','#12062e','race'],
-['Sepatu Lompat','Melayang tiap langkah',['Diskon 50%','Sol super empuk','Stok terbatas!'],'👟','#ff3d7f','#4a0428','jump'],
-['Liburan Pelangi','Koper siap, gas!',['Tiket mulai Rp99.000','Hotel + sarapan','Pesan akhir pekan'],'✈️','#3db8ff','#0b3a8a','fly']];
+/* iklan fiktif: [kategori,merek,slogan,promo,tombol,ikon,warna1,warna2] */
+const ADS=[['Elektronik','Voltaro','Earbud yang bikin dunia hening','Diskon 40% minggu ini','Lihat produk','🎧','#1b2a6b','#05070f'],
+['Makanan','Mie Nyala','Pedasnya pas, gurihnya nagih','Beli 2 gratis 1','Pesan sekarang','🍜','#c2371b','#4a0d05'],
+['Wisata','Jelajah Pulau','Bangun tidur, lihat laut','Paket 3 hari mulai Rp899.000','Cek jadwal','🏝️','#0b8fb0','#043248'],
+['Transportasi umum','TransKota','Berangkat tepat, tiba santai','Naik bus Rp3.500','Lihat rute','🚌','#177a4c','#052a1b'],
+['Aplikasi','Catatku','Rapikan harimu dalam semenit','Gratis diunduh','Unduh','📱','#6540d9','#1a0c46'],
+['Fashion','Larasa','Kain ringan, gaya santai','Koleksi baru sudah hadir','Belanja','🧥','#a8456b','#2d0c1c'],
+['Elektronik','Pixelia TV','Warna hidup di ruang tamu','Cicilan 0%','Lihat produk','📺','#26313f','#07090d'],
+['Makanan','Kopi Pagi','Seduh, hirup, mulai','Gratis ongkir','Pesan sekarang','☕','#8a5a34','#2a170a'],
+['Transportasi umum','Kereta Lintas','Lewati macet','Tiket harian Rp10.000','Lihat rute','🚆','#1f5fae','#07203f'],
+['Fashion','Langkah','Sepatu empuk seharian','Diskon 30%','Belanja','👟','#d9622b','#491604']];
 const adKey=()=>'da_ad_'+acct.id,today=()=>new Date().toDateString();
 const used=()=>{try{const z=JSON.parse(LS.get(adKey())||'{}');return z.d===today()?z.n|0:0}catch(e){return 0}};
-$('#sl').insertAdjacentHTML('beforebegin','<button id="adb"></button>');
-const adBtn=()=>{const b=$('#adb');b.hidden=tab!=='shop';if(!acct)return;const n=used();b.disabled=n>=25;b.textContent=`▶ ${LL('Nonton iklan 30 dtk: +5 koin','Watch a 30s ad: +5 coins')} (${25-n}/25)`};
+$('#sl').insertAdjacentHTML('afterend','<button id="adb"></button>');
+const adBtn=()=>{const b=$('#adb');b.hidden=tab!=='shop';if(!acct)return;const n=used();b.disabled=n>=25;b.textContent=`▶ ${LL('Nonton iklan 20 dtk: +5 koin','Watch a 20s ad: +5 coins')} (${25-n}/25)`};
 const s1=show;show=function(t){s1(t);adBtn()};
-$('#adb').onclick=()=>{if($('#ad')||used()>=25)return;const me=acct.id,[name,tag,promo,ico,c1,c2,move]=ADS[used()%ADS.length];
- document.body.insertAdjacentHTML('beforeend',`<div id="ad"><span>${LL('IKLAN SIMULASI','SIMULATED AD')}</span><canvas width="400" height="500"></canvas><span id="adt"></span><button>${LL('Tutup (tanpa koin)','Close (no coins)')}</button></div>`);
- const el=$('#ad'),x=el.querySelector('canvas').getContext('2d'),btn=el.querySelector('button');let t=0,last=performance.now(),done=false;
+rule(`#ad .cd{width:min(90vw,380px);border-radius:24px;overflow:hidden;text-align:center;background:linear-gradient(160deg,var(--a),var(--b));box-shadow:0 20px 60px #000}#ad .st{height:min(34vh,230px);display:grid;place-items:center;background:radial-gradient(circle,#fff5 0 26%,#fff1 27% 42%,#0000 43%)}#ad .st i{font-size:96px;font-style:normal;animation:adf 2.6s ease-in-out infinite;filter:drop-shadow(0 14px 10px #0008)}@keyframes adf{50%{transform:translateY(-12px) rotate(4deg) scale(1.06)}}#ad .cd small{opacity:.7}#ad h2{margin:4px 0;font-size:30px}#ad p{margin:4px 16px}#ad .pr{display:inline-block;margin:10px;padding:8px 14px;border:1px solid #fff6;border-radius:99px}#ad .ct{margin:0 20px 18px;padding:12px;border-radius:12px;background:#fff;color:#111}#ad .br{height:5px;width:0;background:#ffd24a}`);
+$('#adb').onclick=()=>{if($('#ad')||used()>=25)return;const me=acct.id,[cat,name,tag,promo,cta,ico,c1,c2]=ADS[used()%ADS.length];
+ document.body.insertAdjacentHTML('beforeend',`<div id="ad"><div class="cd" style="--a:${c1};--b:${c2}"><div class="br"></div><div class="st"><i>${ico}</i></div><small>${cat}</small><h2>${name}</h2><p>${tag}</p><span class="pr">${promo}</span><div class="ct">${cta}</div></div><span id="adt"></span><button>${LL('Tutup (tanpa koin)','Close (no coins)')}</button></div>`);
+ const el=$('#ad'),btn=el.querySelector('button'),bar=el.querySelector('.br');let t=0,last=performance.now(),done=false;
  btn.onclick=()=>{el.remove();adBtn()};
- const tx=(s,y,z,c='#fff',X=200)=>{x.font=`900 ${z}px system-ui`;x.textAlign='center';x.textBaseline='middle';x.fillStyle=c;x.fillText(s,X,y,370)};
- const dot=(X,Y,r,c)=>{x.fillStyle=c;x.beginPath();x.arc(X,Y,r,0,7);x.fill()};
- (function f(now){if(!el.isConnected)return;t+=Math.max(0,Math.min(.1,(now-last)/1000));last=now;
-  const g=x.createLinearGradient(0,0,0,500);g.addColorStop(0,c1);g.addColorStop(1,c2);x.fillStyle=g;x.fillRect(0,0,400,500);
-  const sc=Math.min(2,Math.floor(t/10));let X=200,Y=250,a=0,z=120;
-  if(move==='bubble'){for(let i=0;i<30;i++)dot(i*67%400,500-(t*(40+i%5*15)+i*53)%520,4+i%6,'#fff4');a=Math.sin(t*3)*.15}
-  if(move==='orbit'){for(let i=0;i<40;i++)dot(i*97%400,i*61%380,1+Math.sin(t*4+i),'#fff');dot(200,250,75,'#ffe9a8');X+=Math.cos(t*2)*130;Y+=Math.sin(t*2)*65;z=90}
-  if(move==='race'){x.fillStyle='#222';x.fillRect(0,285,400,90);for(let i=0;i<6;i++){x.fillStyle='#fff';x.fillRect(440-(t*260+i*80)%480,327,40,7)}X=190+Math.sin(t*1.7)*90;Y=290+Math.sin(t*30)*2;for(let i=0;i<5;i++)dot(X+75+i*22,Y+10,10-i*2,'#ffb52e')}
-  if(move==='jump'){const h=Math.abs(Math.sin(t*3));Y=320-h*130;a=-h*.4;x.fillStyle='#0005';x.beginPath();x.ellipse(200,385,80-h*40,10,0,0,7);x.fill()}
-  if(move==='fly'){for(let i=0;i<7;i++){const cx=500-(t*(50+i*9)+i*90)%600,cy=120+i*40;dot(cx,cy,24,'#fff6');dot(cx+25,cy+5,18,'#fff6')}Y=240+Math.sin(t*2)*40;a=.7}
-  x.save();x.translate(X,Y);if(move==='fly')x.rotate(-a);else x.rotate(a);if(move==='race')x.scale(1,1);tx(ico,0,z,'#fff',0);x.restore();
-  tx(name,55,40);tx(tag,100,20,'#ffe66b');const k=Math.min(1,(t%10)*3);x.save();x.translate(200,420);x.scale(k,k);x.fillStyle='#ffd24a';x.beginPath();x.roundRect?x.roundRect(-170,-30,340,60,30):x.rect(-170,-30,340,60);x.fill();tx(promo[sc],0,24,'#2a1400',0);x.restore();
-  x.fillStyle='#fff';x.fillRect(0,492,400*Math.min(1,t/30),8);
-  if(t<30)$('#adt').textContent=LL('Hadiah dalam','Reward in')+' '+Math.ceil(30-t)+' '+LL('detik','s');
-  else if(!done){done=true;if(acct&&acct.id===me){const n=used();if(n<25){LS.set(adKey(),JSON.stringify({d:today(),n:n+1}));coins+=5;save();coinUI();SF.coin()}}$('#adt').textContent='+5 '+LL('koin diterima!','coins received!');btn.textContent=LL('Tutup','Close')}
+ (function f(now){if(!el.isConnected)return;t+=Math.max(0,Math.min(.1,(now-last)/1000));last=now;bar.style.width=Math.min(100,t*5)+'%';
+  if(t<20)$('#adt').textContent=LL('Hadiah dalam','Reward in')+' '+Math.ceil(20-t)+' '+LL('detik','s');
+  else if(!done){done=true;if(acct&&acct.id===me){const n=used();if(n<25){LS.set(adKey(),JSON.stringify({d:today(),n:n+1}));coins+=5;save();coinUI();SF.coin()}}$('#adt').textContent='+5 '+LL('koin diterima!','coins received!');btn.textContent=LL('Tutup','Close');return}
   requestAnimationFrame(f)})(last)};
 
 
+/* ===== v16: hero event, skin baru, info event, bahasa, cara main ===== */
+const EN=[],pair=(id,en)=>{EN.push([id,en]);return id};
+const gdice=(id,a,b)=>rule(`[data-gd=${id}] .face,.dpv[data-gd=${id}]{background:radial-gradient(circle at 30% 25%,#fff,${a} 25%,${b} 90%)!important}[data-gd=${id}] .pip,.dpv[data-gd=${id}] i{background:#fff!important;box-shadow:0 0 6px ${b}}`);
+const theme=(id,a,b,d=45)=>rule(`[data-s=${id}]{--fr:conic-gradient(${a},#fff,${a},${b},${a});--fe:repeating-linear-gradient(${d}deg,#0000 0 18px,${a}33 18px 20px),${b};--ta:#fff6e8;--tb:${a};--tc:${b};--te:${a};--rim:${a}}`);
+const CREST={bolt:'M10 34L6 6l12 9 8-13-2 11 18-7-8 14 4 14-14 8z',leaf:'M24 2C42 8 44 30 24 40 4 30 6 8 24 2z',fin:'M10 36C8 18 16 8 34 2q-6 9 2 14 8 10 2 20-19 8-28 0z',flame:'M24 2q3 10 11 13l5-7q8 22-4 30-12 7-24 0Q2 28 12 12q0 9 6 10-3-12 6-20z',gem:'M24 2l18 15-7 21H13L6 17z',gear:'M20 3h8l2 6 7-2 5 7-5 5 5 6-5 8-7-2-6 8-6-8-7 2-5-8 5-6-5-5 5-7 7 2z',star:'M24 1l6 12 14 1-10 9 4 14-14-7-14 7 4-14L4 14l14-1z',hood:'M24 2C40 8 44 24 40 40q-16-8-32 0C4 24 8 8 24 2z'};
+function pawn(k,n,a,b,h,cape){const g='v16'+k;
+ sym('p'+k,`<defs><linearGradient id="${g}" x2="1" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`+(cape?`<path d="M17 33Q4 46 3 60q10-7 16-3l5-20 5 20q6-4 16 3-1-14-14-27z" fill="${b}"/>`:'')+stem(`url(#${g})`)+ext(CREST[h],`url(#${g})`)+(cape?`<path d="M11 18q13-6 26 0l-3 9q-5 2-10-3-5 5-10 3z" fill="#141028"/>`+eyes(22,6,'#fff',2)+sp(24,45,6,'#fff'):eyes(22,6,'#14081f',2.4)+'<path d="M20 29q4 3 8 0" stroke="#14081f" stroke-width="1.6" fill="none"/>')+'<ellipse cx="17" cy="12" rx="4" ry="2" fill="#fff" opacity=".7"/>');
+ PW[k]=n;PCOL[k]=b}
+const gItem=(ev,id,t,r,n)=>ITEMS.push({id,t,r,n,ev,x:r==='s'?'gold':undefined});
+function drop(ev,pawns,dice,boards,bgs,base){
+ pawns.forEach(([id,en,r,a,b,h],i)=>{const k=base+i;pawn(k,pair(id,en),a,b,h,ev==='hero');gItem(ev,k,'pawn',r,id);if(r==='s')rule(`svg:has(>use[href="#p${k}"]){animation:spg 2.4s ease-in-out infinite}`)});
+ dice.forEach(([id,en,r,a,b],i)=>{const k=`g_v${ev}d${i}`;gItem(ev,k,'dice',r,pair(id,en));DS.push([k,id,0,a,b,'#fff',a]);gdice(k,a,b);if(r==='s')rule(`[data-gd=${k}] .face,.dpv[data-gd=${k}]{box-shadow:0 0 10px ${a}}`)});
+ boards.forEach(([id,en,r,a,b],i)=>{const k=`g_v${ev}b${i}`;gItem(ev,k,'board',r,pair(id,en));SK[k]=[id,0,'Skin gacha'];theme(k,a,b,ev==='hero'?115:60)});
+ bgs.forEach(([id,en,r,a,b],i)=>{const k=`g_v${ev}g${i}`;gItem(ev,k,'bg',r,pair(id,en));BG[k]=()=>uri(sky(a,b,'#05030f')+(ev==='hero'?city(b):scatter(60,(x,y,z)=>sp(x*400,y*700,3+z*6))))})}
+const city=c=>`<path d="M200 800L40 0h70zM200 800L290 0h70z" fill="#fff" opacity=".09"/>`+scatter(14,(x,y,z)=>`<rect x="${x*390}" y="${560+y*160}" width="${28+z*30}" height="300" fill="#0a0820"/><rect x="${x*390+8}" y="${580+y*160}" width="7" height="9" fill="${c}"/>`,19);
+drop('hero',[['Penjaga Volt','Volt Warden','e','#fff27a','#3b2bd6','bolt'],['Sentinel Lumut','Moss Sentinel','r','#c8ff8a','#146c43','leaf'],['Sirip Samudra','Tide Keeper','r','#8ff3ff','#0a4f8f','fin'],['Kurir Bara','Ember Courier','e','#ffd27a','#c2261b','flame'],['Peramal Prisma','Prism Oracle','l','#ffc4f2','#5a1fa8','gem'],['Tabib Roda Gigi','Gear Medic','r','#e9f1f7','#2b8c8a','gear'],['Penempa Bintang','Starforge','s','#fff6b0','#d97400','star'],['Biksu Gravitasi','Gravity Monk','l','#b9a6ff','#1b1145','hood']],
+ [['Dadu Sinyal Darurat','Signal Die','r','#ff8a70','#8f1020'],['Dadu Inti Reaktor','Reactor Die','e','#8ffff0','#03504a'],['Dadu Komet Pahlawan','Hero Comet Die','l','#c9a6ff','#22105c'],['Dadu Lencana Agung','Grand Badge Die','s','#ffe17a','#8a4a00']],
+ [['Atap Kota Malam','Night Rooftops','r','#ffb347','#141a3a'],['Markas Bawah Laut','Deep Sea Base','e','#4ff0e0','#052b3d'],['Panel Komik Retro','Retro Comic Panel','l','#ffdd33','#a31d3c'],['Menara Penjaga','Guardian Tower','s','#ffe9a0','#24104f']],
+ [['Langit Sinyal','Signal Sky','e','#1a1450','#ffb347'],['Fajar Penyelamat','Rescue Dawn','s','#3b0d4a','#ff6a3d']],80);
+drop('anime',[['Samurai Awan','Cloud Samurai','r','#e8f6ff','#4a78c9','fin'],['Gadis Petir','Thunder Girl','e','#fff59a','#8a2be2','bolt'],['Alkemis Muda','Young Alchemist','r','#ffd9a0','#8a4b22','gear'],['Miko Sakura','Sakura Miko','e','#ffe0ec','#d6336c','leaf'],['Kesatria Kristal','Crystal Knight','l','#c8fff4','#0b7285','gem'],['Raja Iblis Mungil','Tiny Demon King','l','#ffb3b3','#4a0d2e','flame'],['Dewi Rasi','Star Goddess','s','#fff0c2','#7048e8','star'],['Pengelana Sunyi','Silent Wanderer','r','#cfd8e3','#343a55','hood']],
+ [['Dadu Bento','Bento Die','r','#ffb8a8','#a6323a'],['Dadu Kelopak','Petal Die','e','#ffc9e3','#8f2d67'],['Dadu Segel Sihir','Magic Seal Die','l','#b9a0ff','#2c136b']],
+ [['Atap Sekolah Senja','Sunset School Roof','r','#ffa36c','#3d2352'],['Kuil Bulan','Moon Shrine','e','#cdd6ff','#171a4a'],['Arena Turnamen','Tournament Arena','l','#ff7676','#2b0d1f']],
+ [['Jalan Lampion Hujan','Rainy Lantern Street','l','#14103a','#c2416b']],70);
+/* toko biasa */
+[['Kue Ulang Tahun','Birthday Cake',150,'#ff9ecb','#6b2148'],['Hutan Bambu','Bamboo Forest',150,'#b7e36b','#1f4d2b'],['Kolam Koi','Koi Pond',200,'#ff9a5a','#0c4a63'],['Perpustakaan Tua','Old Library',200,'#e2b877','#3b2314'],['Pabrik Permen','Candy Factory',250,'#7ff0ff','#7a2a8c'],['Istana Es','Ice Palace',300,'#e6fbff','#23609c']].forEach(([id,en,pr,a,b],i)=>{SK['v'+i]=[pair(id,en),pr,'Skin toko'];theme('v'+i,a,b,i*30)});
+[['Dadu Semangka','Watermelon Die','#ff7a85','#1f7a3d'],['Dadu Kopi','Coffee Die','#d9b08c','#4a2a17'],['Dadu Mint','Mint Die','#c4ffe6','#178f74'],['Dadu Jingga','Tangerine Die','#ffc46b','#c94f0c'],['Dadu Lavender','Lavender Die','#e3d1ff','#6a4bb5'],['Dadu Baja','Steel Die','#e6edf5','#47556b']].forEach(([id,en,a,b],i)=>{DS.push(['v'+i,pair(id,en),PRICE_DICE+(i>2?10:0),a,b,'#fff','#fff']);gdice('v'+i,a,b)});
+const NEWP=[['Koki Cilik','Little Chef','#fff','#c9763a','orb'],['Penjelajah','Explorer','#e9d29a','#6b7a2a','hood'],['Lebah Madu','Honey Bee','#ffe566','#8a5a00','horn'],['Penyelam','Diver','#9ae8ff','#1c5d99','fin'],['Kaktus','Cactus','#b8f28a','#2f7d32','leaf'],['Mekanik','Mechanic','#d5dde6','#b4532a','gear'],['Balerina','Ballerina','#ffd9ea','#c2457a','crown'],['Kucing Oren','Ginger Cat','#ffc27a','#d65a0f','cat']];
+NEWP.forEach(([id,en,a,b,h],i)=>{CREST[h]=CREST[h]||HEAD[h];pawn(60+i,pair(id,en),a,b,h)});
+rule(`@keyframes spg{50%{filter:drop-shadow(0 0 5px #ffd95e)}}@media(prefers-reduced-motion:reduce){svg{animation:none!important}}`);
+const sh1=shop;shop=function(){sh1();const g=$('#sl .pg');NEWP.forEach((p,i)=>{const k=60+i,has=op.includes(k);g.insertAdjacentHTML('beforeend',`<div class="pk${has?' has':''}"><svg class="ic" style="color:${PCOL[k]}"><use href="#p${k}"/></svg><h3>${PW[k]}</h3><button data-v="${k}" class="buy"${has||coins<50?' disabled':''}>${has?'Dimiliki':'50 koin'}</button></div>`)});
+ g.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const k=+b.dataset.v;if(op.includes(k)||coins<50)return;coins-=50;op.push(k);sf('coin');save();coinUI();shop()});tx($('#sl'))};
+/* tab event: kartu berlatar 2D */
+const art2=s=>`url(&quot;data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 76" preserveAspectRatio="xMaxYMid slice">'+s+'</svg>')}&quot;)`;
+const BAN={hero:art2('<rect width="320" height="76" fill="#14194a"/><circle cx="262" cy="30" r="24" fill="#ffc43d"/><path d="M150 76V50h22V34h20v42h14V46h26v30h18V54h30v22h12V40h28v36z" fill="#080a22"/><path d="M236 34l14-10 6 6 6-6 14 10-14-2-6 8-6-8z" fill="#080a22"/>'),
+ ev:art2('<rect width="320" height="76" fill="#4a1650"/><circle cx="258" cy="34" r="26" fill="#ff9ec4"/><path d="M190 30h110v7H190zM204 44h82v5h-82zM214 30h8v46h-8zm54 0h8v46h-8z" fill="#2a0a30"/><g fill="#ffd6e7"><circle cx="160" cy="18" r="4"/><circle cx="182" cy="58" r="3"/><circle cx="302" cy="14" r="4"/></g>'),
+ rg:art2('<rect width="320" height="76" fill="#0d1030"/><ellipse cx="250" cy="38" rx="56" ry="15" fill="none" stroke="#8c7bff" stroke-width="3"/><circle cx="250" cy="38" r="20" fill="#5b46d9"/><g fill="#fff"><circle cx="160" cy="20" r="2"/><circle cx="190" cy="56" r="1.5"/><circle cx="305" cy="62" r="2"/></g>')};
+const HN='Superhero the Rescuer';
+chestName=()=>CUR==='hero'?HN.toUpperCase():CUR?EVENT.name.toUpperCase():LL('PETI ASTRAL','ASTRAL CHEST');
+gachaUI=function(){const on=live();CUR=!on?'':sel==='hero'?'hero':sel==='ev'?EVENT.id:'';g0();box.classList.toggle('ani-ui',CUR===EVENT.id);box.classList.toggle('hero-ui',CUR==='hero');
+ const until=`${LL('Berakhir 31 Jan','Ends 31 Jan')}, ${Math.ceil((EV_END-Date.now())/864e5)} ${LL('hari lagi','days left')}`;
+ $('#gp').insertAdjacentHTML('afterbegin','<div class="evs">'+[...(on?[['hero',HN,until],['ev',EVENT.name,until]]:[]),['rg',LL('Peti Astral','Astral Chest'),LL('Selalu tersedia','Always open')]].map(([k,n,s])=>`<button data-b="${k}" class="${(on?sel:'rg')===k?'on':''}" style="background-image:linear-gradient(90deg,#000c 35%,#0000),${BAN[k]}"><b>${n}</b><small>${s}</small></button>`).join('')+'</div>');
+ $('#gp').querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{if(!busy){sel=b.dataset.b;gachaUI()}});
+ $('#gxo').onclick=()=>{if(CUR&&!live())return gachaUI();openChest()};tx($('#gp'))};
+rule(`.evs{display:grid;gap:8px;margin:8px 0}.evs button{height:68px;border:1px solid #fff2;border-radius:14px;background-size:cover;background-position:right;text-align:left;padding:0 14px;color:#fff}.evs b{display:block;font-size:15px}.evs small{font-size:11px;opacity:.75}.evs .on{border-color:#ffd24a;box-shadow:0 0 0 1px #ffd24a}
+.hero-ui{background-image:radial-gradient(circle at 50% 0,#ffc43d44,#16205a 55%,#070a20)!important}.hero-ui .gx-open{background:linear-gradient(90deg,#ffc43d,#ff5a36)!important}.hero-ui .c3{--w1:#2746b8;--w2:#0b123a}`);
+/* cara main */
+const HW=[['dice','Dasar permainan','Ketuk dadu untuk mengocok, lalu bidak maju sesuai angka. Yang pertama sampai FINISH menang. Mendarat di petak lawan bisa mengirimnya ke START.','Basics','Tap the die to roll, then your pawn moves that many tiles. First to FINISH wins. Landing on a rival can send them to START.'],
+['pawn','Pemain dan bot','Pilih 2 sampai 4 pemain, atur tiap kursi jadi Manusia atau Bot, ganti nama, dan pilih bidak.','Players and bots','Choose 2 to 4 players, set each seat to Human or Bot, rename them and pick pawns.'],
+['swap','Main bareng teman','Buat room lalu bagikan kodenya, atau gabung dengan kode teman. Tidak ada hadiah koin.','Play with friends','Create a room and share its code, or join with a friend’s code. No coin rewards.'],
+['wh','Petak khusus dan roulette','Petak khusus memberi maju, mundur, kocok lagi, lewat giliran, tukar posisi, atau jurang. Petak roulette memutar hadiah atau hukuman acak, termasuk perisai, koin, dan beku.','Special tiles and roulette','Special tiles move you forward or back, grant another roll, skip a turn, swap places or drop you into a pit. Roulette tiles spin a random reward or penalty, including shields, coins and freezes.'],
+['shd','Perisai','Aktif pada kocokan berikutnya dan menahan satu petak buruk.','Shield','Works on your next roll and blocks one bad tile.'],
+['flag','Peta','Casual: seimbang. Dead-end: terbuka setelah 5 kemenangan. Cosmic-Walk: beli 300 koin, ada portal dan acak peta.','Maps','Casual: balanced. Dead-end: unlocks after 5 wins. Cosmic-Walk: costs 300 coins, with portals and map shuffles.'],
+['skull','Battlemaster','Mode melawan boss. Menang 200 koin, dan 3 kemenangan membuka hadiah boss.','Battlemaster','Fight a boss. A win pays 200 coins, and 3 wins unlock boss rewards.'],
+['mod','Mod Creation','Susun petak, atur roulette, simpan peta, sampai 8 pemain. Tanpa koin dan rekor.','Mod Creation','Place tiles, tune the roulette and save maps for up to 8 players. No coins or records.'],
+['coin','Koin','Menang sendirian melawan bot: Casual 50, Dead-end 75, Cosmic 100, Battlemaster 200. Iklan 20 detik: 5 koin, maksimal 25 kali sehari.','Coins','Win as the only human against bots: Casual 50, Dead-end 75, Cosmic 100, Battlemaster 200. A 20 second ad gives 5 coins, up to 25 a day.'],
+['dice','Toko','Beli skin papan, dadu, dan bidak dengan koin, lalu tekan Pakai.','Shop','Buy board, die and pawn skins with coins, then tap Use.'],
+['wh','Gacha dan koleksi','Buka peti di tab Gacha. Skin ganda ditukar koin. Lihat dan pakai semua milikmu di tab Koleksi.','Gacha and collection','Open chests in the Gacha tab. Duplicates turn into coins. View and equip what you own in Collection.'],
+['info','Akun, rekor, dan pengaturan','Simpan ID akun 8 karaktermu untuk masuk lagi di perangkat ini. Rekor menyimpan waktu tercepat. Atur suara, musik, dan bahasa di menu.','Account, records, settings','Keep your 8 character account ID to log in again on this device. Records hold your fastest times. Set sound, music and language in the menu.']];
+HOW.id.s=HW.map((x,i)=>[x[0],x[1],x[2],(i*47)%360]);HOW.en.s=HW.map((x,i)=>[x[0],x[3],x[4],(i*47)%360]);
+/* bahasa: nama default Inggris */
+const OLD='Ksatria=Knight|Penyihir Senja=Dusk Witch|Penyihir Bulan=Moon Witch|Penyihir=Wizard|Bajak Laut=Pirate|Astronot=Astronaut|Raja Berlian=Diamond King|Raja=King|Golem Giok=Jade Golem|Penyelam Tembaga=Copper Diver|Valkyrie Es=Ice Valkyrie|Peramal Hampa=Void Seer|Kaisar Naga Emas=Golden Dragon Emperor|Phoenix Api=Fire Phoenix|Kucing Kristal=Crystal Cat|Jamur Rimba=Jungle Mushroom|Banteng Baja=Steel Bull|Ratu Teratai=Lotus Queen|Bola Badai=Storm Orb|Dewa Surya=Sun God|Naga Obsidian=Obsidian Dragon|Shinobi Rubah=Fox Shinobi|Sahabat Slime Daun=Leaf Slime Buddy|Pendekar Aura Naga=Dragon Aura Fighter|Dadu Permen=Candy Die|Dadu Sirkuit=Circuit Die|Dadu Inti Magma=Magma Core Die|Dadu Nebula=Nebula Die|Dadu Plasma=Plasma Die|Dadu Berlian=Diamond Die|Dadu Jeli Laut=Sea Jelly Die|Dadu Lumut=Moss Die|Dadu Senja=Dusk Die|Dadu Racun=Poison Die|Dadu Galaksi=Galaxy Die|Dadu Mahkota=Crown Die|Dadu Jurus Api=Fire Art Die|Dadu Ombak Petualang=Adventure Wave Die|Dadu Aura Super=Super Aura Die|Festival Lentera=Lantern Festival|Senja Neon=Neon Dusk|Aurora Kutub=Polar Aurora|Istana Awan=Cloud Palace|Balairung Emas=Golden Hall|Marmer Urat Emas=Gold Vein Marble|Taman Karang=Coral Garden|Sisik Naga=Dragon Scale|Tahta Berlian=Diamond Throne|Gurun Pasir=Sand Desert|Danau Beku=Frozen Lake|Kawah Naga=Dragon Crater|Kuil Zamrud=Emerald Temple|Dojo Sakura=Sakura Dojo|Geladak Samudra=Ocean Deck|Palung Cahaya=Light Trench|Hutan Kunang=Firefly Forest|Hujan Komet=Comet Rain|Langit Para Dewa=Sky of Gods|Festival Sakura=Sakura Festival|Fajar Sang Pahlawan=Hero’s Dawn|Skin toko=Shop skin|Dimiliki=Owned|Earbud yang bikin dunia hening=Earbuds that hush the world|Diskon 40% minggu ini=40% off this week|Lihat produk=View product|Pedasnya pas, gurihnya nagih=Just spicy enough, seriously savory|Beli 2 gratis 1=Buy 2 get 1 free|Pesan sekarang=Order now|Bangun tidur, lihat laut=Wake up to the sea|Paket 3 hari mulai Rp899.000=3 day trips from Rp899,000|Cek jadwal=Check dates|Jelajah Pulau=Island Trips|Berangkat tepat, tiba santai=Leave on time, arrive relaxed|Naik bus Rp3.500=Bus rides Rp3,500|Lihat rute=View routes|Rapikan harimu dalam semenit=Tidy your day in a minute|Gratis diunduh=Free download|Unduh=Download|Kain ringan, gaya santai=Light fabric, easy style|Koleksi baru sudah hadir=New collection is here|Belanja=Shop now|Warna hidup di ruang tamu=Vivid color in your living room|Cicilan 0%=0% installments|Seduh, hirup, mulai=Brew, breathe, begin|Gratis ongkir=Free delivery|Lewati macet=Skip the traffic|Tiket harian Rp10.000=Day pass Rp10,000|Sepatu empuk seharian=All day soft shoes|Diskon 30%=30% off|Transportasi umum=Public transit|Elektronik=Electronics|Makanan=Food|Wisata=Travel|Aplikasi=App';
+OLD.split('|').forEach(s=>{const [a,b]=s.split('=');TR[a]=b});EN.forEach(([a,b])=>TR[a]=b);
+RX=new RegExp(Object.keys(TR).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
+new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1&&!/^(SCRIPT|STYLE|svg)$/.test(n.nodeName))tx(n);else if(n.nodeType===3&&n.parentNode)tx(n.parentNode)}))).observe(document.body,{childList:true,subtree:true});
+tx(document.body);
 })();
 </script>
 <script>
